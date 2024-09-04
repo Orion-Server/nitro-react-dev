@@ -1,5 +1,6 @@
+import { CreateLinkEvent } from '@orion/nitro-renderer';
 import { FC } from 'react';
-import { CreateLinkEvent, LocalizeText } from '../../../../../api';
+import { LocalizeText } from '../../../../../api';
 import { Button, Flex, Grid, Text } from '../../../../../common';
 import { useRoomPromote } from '../../../../../hooks';
 
@@ -18,7 +19,7 @@ export const RoomPromoteMyOwnEventWidgetView: FC<RoomPromoteMyOwnEventWidgetView
     {
         setIsExtended(true);
         CreateLinkEvent('catalog/open/room_event');
-    }
+    };
 
     return (
         <>

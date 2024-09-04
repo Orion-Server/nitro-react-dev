@@ -1,6 +1,6 @@
-import { MouseEventType } from '@nitrots/nitro-renderer';
+import { MouseEventType } from '@orion/nitro-renderer';
 import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
-import { attemptBotPlacement, IBotItem, UnseenItemCategory } from '../../../../api';
+import { IBotItem, UnseenItemCategory, attemptBotPlacement } from '../../../../api';
 import { LayoutAvatarImageView, LayoutGridItem } from '../../../../common';
 import { useInventoryBots, useInventoryUnseenTracker } from '../../../../hooks';
 
@@ -32,7 +32,7 @@ export const InventoryBotItemView: FC<PropsWithChildren<{ botItem: IBotItem }>> 
                 attemptBotPlacement(botItem);
                 return;
         }
-    }
+    };
 
     return (
         <LayoutGridItem itemActive={ (selectedBot === botItem) } itemUnseen={ unseen } onMouseDown={ onMouseEvent } onMouseUp={ onMouseEvent } onMouseOut={ onMouseEvent } onDoubleClick={ onMouseEvent } { ...rest }>
@@ -40,4 +40,4 @@ export const InventoryBotItemView: FC<PropsWithChildren<{ botItem: IBotItem }>> 
             { children }
         </LayoutGridItem>
     );
-}
+};

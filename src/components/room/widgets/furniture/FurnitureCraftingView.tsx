@@ -1,6 +1,6 @@
-import { RoomObjectCategory } from '@nitrots/nitro-renderer';
+import { GetRoomEngine, RoomObjectCategory } from '@orion/nitro-renderer';
 import { FC, ReactElement, useEffect, useMemo, useState } from 'react';
-import { GetRoomEngine, IsOwnerOfFurniture, LocalizeText } from '../../../../api';
+import { IsOwnerOfFurniture, LocalizeText } from '../../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutGridItem, LayoutLoadingSpinnerView, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';
 import { useFurnitureCraftingWidget, useRoom } from '../../../../hooks';
 
@@ -12,15 +12,16 @@ export const FurnitureCraftingView: FC<{}> = props =>
 
     const isOwner = useMemo(() =>
     {
+        if(!roomSession) return false;
         const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, objectId, RoomObjectCategory.FLOOR);
         return IsOwnerOfFurniture(roomObject);
-    }, [ objectId, roomSession.roomId ]);
+    }, [ objectId, roomSession ]);
 
     const canCraft = useMemo(() =>
     {
         if(!requiredIngredients || !requiredIngredients.length) return false;
 
-        for (const ingredient of requiredIngredients) 
+        for (const ingredient of requiredIngredients)
         {
             const ingredientData = ingredients.find(data => (data.name === ingredient.itemName));
 
@@ -33,7 +34,7 @@ export const FurnitureCraftingView: FC<{}> = props =>
 
     const tryCraft = () =>
     {
-        if (!waitingToConfirm) 
+        if (!waitingToConfirm)
         {
             setWaitingToConfirm(true);
 
@@ -112,4 +113,4 @@ export const FurnitureCraftingView: FC<{}> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

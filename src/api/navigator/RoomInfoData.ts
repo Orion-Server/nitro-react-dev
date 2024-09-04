@@ -1,4 +1,4 @@
-import { RoomDataParser } from '@nitrots/nitro-renderer';
+import { RoomDataParser } from '@orion/nitro-renderer';
 
 export class RoomInfoData
 {

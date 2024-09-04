@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { GetConfiguration, ProductTypeEnum } from '../../../../../api';
+import { GetConfigurationValue, ProductTypeEnum } from '../../../../../api';
 import { Column, Flex, Grid, LayoutImage, Text } from '../../../../../common';
 import { useCatalog } from '../../../../../hooks';
 import { CatalogHeaderView } from '../../catalog-header/CatalogHeaderView';
@@ -21,14 +21,14 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = props =>
         <>
             <Grid>
                 <Column size={ 7 } overflow="hidden">
-                    { GetConfiguration('catalog.headers') &&
+                    { GetConfigurationValue('catalog.headers') &&
                         <CatalogHeaderView imageUrl={ currentPage.localization.getImage(0) }/> }
                     <CatalogItemGridWidgetView />
                 </Column>
                 <Column center={ !currentOffer } size={ 5 } overflow="hidden">
                     { !currentOffer &&
                         <>
-                            { !!page.localization.getImage(1) && 
+                            { !!page.localization.getImage(1) &&
                                 <LayoutImage imageUrl={ page.localization.getImage(1) } /> }
                             <Text center dangerouslySetInnerHTML={ { __html: page.localization.getText(0) } } />
                         </> }
@@ -58,4 +58,4 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = props =>
             </Grid>
         </>
     );
-}
+};

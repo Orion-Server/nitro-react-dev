@@ -1,4 +1,4 @@
-import { OpenMysteryTrophyMessageComposer } from '@nitrots/nitro-renderer';
+import { OpenMysteryTrophyMessageComposer } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
@@ -18,8 +18,8 @@ export const FurnitureMysteryTrophyOpenDialogView: FC<FurnitureMysteryTrophyOpen
     {
         SendMessageComposer(new OpenMysteryTrophyMessageComposer(objectId, description));
         onClose();
-    }
-    
+    };
+
     if(objectId === -1) return null;
 
     return (
@@ -47,4 +47,4 @@ export const FurnitureMysteryTrophyOpenDialogView: FC<FurnitureMysteryTrophyOpen
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

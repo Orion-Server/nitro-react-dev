@@ -1,6 +1,6 @@
-import { ChangeUserNameMessageComposer, UserNameChangeMessageEvent } from '@nitrots/nitro-renderer';
+import { ChangeUserNameMessageComposer, GetSessionDataManager, UserNameChangeMessageEvent } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
-import { GetSessionDataManager, LocalizeText, SendMessageComposer } from '../../../../api';
+import { LocalizeText, SendMessageComposer } from '../../../../api';
 import { useMessageEvent } from '../../../../hooks';
 import { NameChangeLayoutViewProps } from './NameChangeView.types';
 
@@ -15,8 +15,8 @@ export const NameChangeConfirmationView:FC<NameChangeLayoutViewProps> = props =>
 
         setIsConfirming(true);
         SendMessageComposer(new ChangeUserNameMessageComposer(username));
-    }
-    
+    };
+
     useMessageEvent<UserNameChangeMessageEvent>(UserNameChangeMessageEvent, event =>
     {
         const parser = event.getParser();
@@ -41,4 +41,4 @@ export const NameChangeConfirmationView:FC<NameChangeLayoutViewProps> = props =>
             </div>
         </div>
     );
-}
+};

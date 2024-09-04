@@ -1,4 +1,4 @@
-import { EditEventMessageComposer } from '@nitrots/nitro-renderer';
+import { EditEventMessageComposer } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../../../api';
 import { Button, Column, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../common';
@@ -21,7 +21,7 @@ export const RoomPromoteEditWidgetView: FC<RoomPromoteEditWidgetViewProps> = pro
     {
         SendMessageComposer(new EditEventMessageComposer(eventId, newEventName, newEventDescription));
         setIsEditingPromote(false);
-    }
+    };
 
     return (
         <NitroCardView className="nitro-guide-tool" theme="primary-slim">

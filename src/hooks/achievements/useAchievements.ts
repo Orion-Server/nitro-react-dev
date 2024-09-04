@@ -1,4 +1,4 @@
-import { AchievementData, AchievementEvent, AchievementsEvent, AchievementsScoreEvent, RequestAchievementsMessageComposer } from '@nitrots/nitro-renderer';
+import { AchievementData, AchievementEvent, AchievementsEvent, AchievementsScoreEvent, RequestAchievementsMessageComposer } from '@orion/nitro-renderer';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useBetween } from 'use-between';
 import { AchievementCategory, AchievementUtilities, CloneObject, SendMessageComposer } from '../../api';
@@ -136,7 +136,7 @@ const useAchievementsState = () =>
     {
         const parser = event.getParser();
         const categories: AchievementCategory[] = [];
-        
+
         for(const achievement of parser.achievements)
         {
             const categoryName = achievement.category;
@@ -180,6 +180,6 @@ const useAchievementsState = () =>
     }, [ selectedCategoryCode, selectedAchievementId, setAchievementSeen ]);
 
     return { achievementCategories, selectedCategoryCode, setSelectedCategoryCode, selectedAchievementId, setSelectedAchievementId, achievementScore, getTotalUnseen, getProgress, getMaxProgress, scaledProgressPercent, selectedCategory, selectedAchievement, setAchievementSeen };
-}
+};
 
 export const useAchievements = () => useBetween(useAchievementsState);

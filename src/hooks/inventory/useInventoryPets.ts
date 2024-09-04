@@ -1,7 +1,7 @@
-import { PetAddedToInventoryEvent, PetData, PetInventoryEvent, PetRemovedFromInventory, RequestPetsComposer } from '@nitrots/nitro-renderer';
+import { PetAddedToInventoryEvent, PetData, PetInventoryEvent, PetRemovedFromInventory, RequestPetsComposer } from '@orion/nitro-renderer';
 import { useEffect, useState } from 'react';
 import { useBetween } from 'use-between';
-import { addSinglePetItem, IPetItem, mergePetFragments, processPetFragment, removePetItemById, SendMessageComposer, UnseenItemCategory } from '../../api';
+import { IPetItem, SendMessageComposer, UnseenItemCategory, addSinglePetItem, mergePetFragments, processPetFragment, removePetItemById } from '../../api';
 import { useMessageEvent } from '../events';
 import { useSharedVisibility } from '../useSharedVisibility';
 import { useInventoryUnseenTracker } from './useInventoryUnseenTracker';
@@ -89,7 +89,7 @@ const useInventoryPetsState = () =>
         return () =>
         {
             resetCategory(UnseenItemCategory.PET);
-        }
+        };
     }, [ isVisible, resetCategory ]);
 
     useEffect(() =>
@@ -102,6 +102,6 @@ const useInventoryPetsState = () =>
     }, [ isVisible, needsUpdate ]);
 
     return { petItems, selectedPet, setSelectedPet, activate, deactivate };
-}
+};
 
 export const useInventoryPets = () => useBetween(useInventoryPetsState);

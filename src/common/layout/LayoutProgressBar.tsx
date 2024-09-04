@@ -1,5 +1,7 @@
 import { FC, useMemo } from 'react';
-import { Base, Column, ColumnProps, Flex } from '..';
+import { Base } from '../Base';
+import { Column, ColumnProps } from '../Column';
+import { Flex } from '../Flex';
 
 interface LayoutProgressBarProps extends ColumnProps
 {
@@ -29,4 +31,4 @@ export const LayoutProgressBar: FC<LayoutProgressBarProps> = props =>
             { children }
         </Column>
     );
-}
+};

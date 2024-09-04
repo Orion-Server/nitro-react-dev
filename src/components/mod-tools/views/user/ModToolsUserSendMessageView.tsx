@@ -1,4 +1,4 @@
-import { ModMessageMessageComposer } from '@nitrots/nitro-renderer';
+import { ModMessageMessageComposer } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
 import { ISelectedUser, SendMessageComposer } from '../../../../api';
 import { Button, DraggableWindowPosition, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
@@ -23,14 +23,14 @@ export const ModToolsUserSendMessageView: FC<ModToolsUserSendMessageViewProps> =
         if(message.trim().length === 0)
         {
             simpleAlert('Please write a message to user.', null, null, null, 'Error', null);
-            
+
             return;
         }
 
         SendMessageComposer(new ModMessageMessageComposer(user.userId, message, -999));
 
         onCloseClick();
-    }
+    };
 
     return (
         <NitroCardView className="nitro-mod-tools-user-message" theme="primary-slim" windowPosition={ DraggableWindowPosition.TOP_LEFT }>
@@ -42,4 +42,4 @@ export const ModToolsUserSendMessageView: FC<ModToolsUserSendMessageViewProps> =
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

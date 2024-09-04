@@ -1,12 +1,12 @@
-import { NitroRectangle, NitroRenderTexture } from '@nitrots/nitro-renderer';
+import { GetRoomEngine, NitroRectangle, NitroTexture } from '@orion/nitro-renderer';
 import { FC, useRef } from 'react';
-import { GetRoomEngine, LocalizeText, PlaySound, SoundNames } from '../../api';
+import { LocalizeText, PlaySound, SoundNames } from '../../api';
 import { DraggableWindow } from '../draggable-window';
 
 interface LayoutMiniCameraViewProps
 {
     roomId: number;
-    textureReceiver: (texture: NitroRenderTexture) => void;
+    textureReceiver: (texture: NitroTexture) => Promise<void>;
     onClose: () => void;
 }
 
@@ -20,16 +20,16 @@ export const LayoutMiniCameraView: FC<LayoutMiniCameraViewProps> = props =>
         if(!elementRef || !elementRef.current) return null;
 
         const frameBounds = elementRef.current.getBoundingClientRect();
-        
+
         return new NitroRectangle(Math.floor(frameBounds.x), Math.floor(frameBounds.y), Math.floor(frameBounds.width), Math.floor(frameBounds.height));
-    }
+    };
 
     const takePicture = () =>
     {
         PlaySound(SoundNames.CAMERA_SHUTTER);
         textureReceiver(GetRoomEngine().createTextureFromRoom(roomId, 1, getCameraBounds()));
-    }
-    
+    };
+
     return (
         <DraggableWindow handleSelector=".nitro-room-thumbnail-camera">
             <div className="nitro-room-thumbnail-camera px-2">

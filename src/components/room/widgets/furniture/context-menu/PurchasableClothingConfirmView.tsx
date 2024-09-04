@@ -1,6 +1,6 @@
-import { RedeemItemClothingComposer, RoomObjectCategory, UserFigureComposer } from '@nitrots/nitro-renderer';
+import { AvatarFigurePartType, GetAvatarRenderManager, GetSessionDataManager, RedeemItemClothingComposer, RoomObjectCategory, UserFigureComposer } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
-import { FigureData, FurniCategory, GetAvatarRenderManager, GetConnection, GetFurnitureDataForRoomObject, GetSessionDataManager, LocalizeText } from '../../../../../api';
+import { FurniCategory, GetFurnitureDataForRoomObject, LocalizeText, SendMessageComposer } from '../../../../../api';
 import { Base, Button, Column, Flex, LayoutAvatarImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../common';
 import { useRoom } from '../../../../../hooks';
 
@@ -17,17 +17,17 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
 {
     const { objectId = -1, onClose = null } = props;
     const [ mode, setMode ] = useState(MODE_DEFAULT);
-    const [ gender, setGender ] = useState<string>(FigureData.MALE);
+    const [ gender, setGender ] = useState<string>(AvatarFigurePartType.MALE);
     const [ newFigure, setNewFigure ] = useState<string>(null);
     const { roomSession = null } = useRoom();
 
     const useProduct = () =>
     {
-        GetConnection().send(new RedeemItemClothingComposer(objectId));
-        GetConnection().send(new UserFigureComposer(gender, newFigure));
+        SendMessageComposer(new RedeemItemClothingComposer(objectId));
+        SendMessageComposer(new UserFigureComposer(gender, newFigure));
 
         onClose();
-    }
+    };
 
     useEffect(() =>
     {
@@ -66,7 +66,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
 
             return;
         }
-        
+
         setGender(gender);
         setNewFigure(GetAvatarRenderManager().getFigureStringWithFigureIds(figure, gender, validSets));
 
@@ -76,7 +76,7 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
     }, [ roomSession, objectId, onClose ]);
 
     if(mode === MODE_DEFAULT) return null;
-    
+
     return (
         <NitroCardView className="nitro-use-product-confirmation">
             <NitroCardHeaderView headerText={ LocalizeText('useproduct.widget.title.bind_clothing') } onCloseClick={ onClose } />
@@ -101,4 +101,4 @@ export const PurchasableClothingConfirmView: FC<PurchasableClothingConfirmViewPr
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

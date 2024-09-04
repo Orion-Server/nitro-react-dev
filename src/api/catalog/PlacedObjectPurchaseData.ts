@@ -1,4 +1,4 @@
-import { IFurnitureData, IProductData } from '@nitrots/nitro-renderer';
+import { IFurnitureData, IProductData } from '@orion/nitro-renderer';
 import { IPurchasableOffer } from './IPurchasableOffer';
 
 export class PlacedObjectPurchaseData
@@ -11,7 +11,7 @@ export class PlacedObjectPurchaseData
         public readonly x: number,
         public readonly y: number,
         public readonly direction: number,
-        public readonly offer: IPurchasableOffer) 
+        public readonly offer: IPurchasableOffer)
     {}
 
     public get offerId(): number

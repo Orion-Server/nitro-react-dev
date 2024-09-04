@@ -1,4 +1,4 @@
-import { IFurnitureData, RoomObjectCategory } from '@nitrots/nitro-renderer';
+import { IFurnitureData, RoomObjectCategory } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { FurniCategory, GetFurnitureDataForRoomObject, LocalizeText } from '../../../../../api';
 import { Base, Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../../common';
@@ -25,7 +25,7 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
         roomSession.useMultistateItem(objectId);
 
         onClose();
-    }
+    };
 
     useEffect(() =>
     {
@@ -57,7 +57,7 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
     }, [ roomSession, objectId, onClose ]);
 
     if(mode === MODE_DEFAULT) return null;
-    
+
     return (
         <NitroCardView className="nitro-use-product-confirmation">
             <NitroCardHeaderView headerText={ LocalizeText('useproduct.widget.title.plant_seed', [ 'name' ], [ furniData.name ]) } onCloseClick={ onClose } />
@@ -82,4 +82,4 @@ export const MonsterPlantSeedConfirmView: FC<MonsterPlantSeedConfirmViewProps> =
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

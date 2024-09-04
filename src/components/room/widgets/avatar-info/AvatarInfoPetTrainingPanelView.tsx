@@ -1,4 +1,4 @@
-import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent } from '@nitrots/nitro-renderer';
+import { IRoomUserData, PetTrainingMessageParser, PetTrainingPanelMessageEvent } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, Column, Flex, Grid, LayoutPetImageView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
@@ -30,7 +30,7 @@ export const AvatarInfoPetTrainingPanelView: FC<{}> = props =>
         if (!petName || !commandName) return;
 
         roomSession?.sendChatMessage(`${ petName } ${ commandName }`, chatStyleId);
-    }
+    };
 
     if(!petData || !petTrainInformation) return null;
 

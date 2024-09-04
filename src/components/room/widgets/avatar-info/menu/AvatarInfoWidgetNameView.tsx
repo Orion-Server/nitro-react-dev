@@ -1,5 +1,6 @@
+import { GetSessionDataManager } from '@orion/nitro-renderer';
 import { FC, useMemo } from 'react';
-import { AvatarInfoName, GetSessionDataManager } from '../../../../../api';
+import { AvatarInfoName } from '../../../../../api';
 import { ContextMenuView } from '../../context-menu/ContextMenuView';
 
 interface AvatarInfoWidgetNameViewProps
@@ -28,4 +29,4 @@ export const AvatarInfoWidgetNameView: FC<AvatarInfoWidgetNameViewProps> = props
             </div>
         </ContextMenuView>
     );
-}
+};

@@ -1,4 +1,4 @@
-import { CfhChatlogData, CfhChatlogEvent, GetCfhChatlogMessageComposer } from '@nitrots/nitro-renderer';
+import { CfhChatlogData, CfhChatlogEvent, GetCfhChatlogMessageComposer } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
 import { NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';
@@ -19,9 +19,9 @@ export const CfhChatlogView: FC<CfhChatlogViewProps> = props =>
     useMessageEvent<CfhChatlogEvent>(CfhChatlogEvent, event =>
     {
         const parser = event.getParser();
-    
+
         if(!parser || parser.data.issueId !== issueId) return;
-    
+
         setChatlogData(parser.data);
     });
 
@@ -38,4 +38,4 @@ export const CfhChatlogView: FC<CfhChatlogViewProps> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

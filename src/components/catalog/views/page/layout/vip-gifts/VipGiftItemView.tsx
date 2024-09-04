@@ -1,4 +1,4 @@
-import { CatalogPageMessageOfferData } from '@nitrots/nitro-renderer';
+import { CatalogPageMessageOfferData } from '@orion/nitro-renderer';
 import { FC, useCallback } from 'react';
 import { LocalizeText, ProductImageUtility } from '../../../../../../api';
 import { Button, LayoutGridItem, LayoutImage, Text } from '../../../../../../common';
@@ -14,7 +14,7 @@ export interface VipGiftItemViewProps
 export const VipGiftItem : FC<VipGiftItemViewProps> = props =>
 {
     const { offer = null, isAvailable = false, daysRequired = 0, onSelect = null } = props;
-    
+
     const getImageUrlForOffer = useCallback( () =>
     {
         if(!offer || !offer.products.length) return '';
@@ -23,7 +23,7 @@ export const VipGiftItem : FC<VipGiftItemViewProps> = props =>
 
         return ProductImageUtility.getProductImageUrl(productData.productType, productData.furniClassId, productData.extraParam);
     }, [ offer ]);
-    
+
     const getItemTitle = useCallback(() =>
     {
         if(!offer || !offer.products.length) return '';
@@ -46,7 +46,7 @@ export const VipGiftItem : FC<VipGiftItemViewProps> = props =>
         return LocalizeText(localizationKey);
     }, [ offer ]);
 
-    const getMonthsRequired = useCallback(() => 
+    const getMonthsRequired = useCallback(() =>
     {
         return Math.floor(daysRequired / 31);
     },[ daysRequired ]);
@@ -60,4 +60,4 @@ export const VipGiftItem : FC<VipGiftItemViewProps> = props =>
             </Button>
         </LayoutGridItem>
     );
-}
+};

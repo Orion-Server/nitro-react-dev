@@ -1,6 +1,6 @@
-import { FriendlyTime, HabboClubLevelEnum } from '@nitrots/nitro-renderer';
+import { CreateLinkEvent, HabboClubLevelEnum } from '@orion/nitro-renderer';
 import { FC, useMemo } from 'react';
-import { CreateLinkEvent, GetConfiguration, LocalizeText } from '../../api';
+import { FriendlyTime, GetConfigurationValue, LocalizeText } from '../../api';
 import { Column, Flex, Grid, LayoutCurrencyIcon, Text } from '../../common';
 import { usePurse } from '../../hooks';
 import { CurrencyView } from './views/CurrencyView';
@@ -10,8 +10,8 @@ export const PurseView: FC<{}> = props =>
 {
     const { purse = null, hcDisabled = false } = usePurse();
 
-    const displayedCurrencies = useMemo(() => GetConfiguration<number[]>('system.currency.types', []), []);
-    const currencyDisplayNumberShort = useMemo(() => GetConfiguration<boolean>('currency.display.number.short', false), []);
+    const displayedCurrencies = useMemo(() => GetConfigurationValue<number[]>('system.currency.types', []), []);
+    const currencyDisplayNumberShort = useMemo(() => GetConfigurationValue<boolean>('currency.display.number.short', false), []);
 
     const getClubText = (() =>
     {
@@ -23,7 +23,7 @@ export const PurseView: FC<{}> = props =>
         if(purse.clubLevel === HabboClubLevelEnum.NO_CLUB) return LocalizeText('purse.clubdays.zero.amount.text');
 
         else if((minutesUntilExpiration > -1) && (minutesUntilExpiration < (60 * 24))) return FriendlyTime.shortFormat(minutesUntilExpiration * 60);
-        
+
         else return FriendlyTime.shortFormat(totalDays * 86400);
     })();
 
@@ -57,7 +57,7 @@ export const PurseView: FC<{}> = props =>
         }
 
         return elements;
-    }
+    };
 
     if(!purse) return null;
 
@@ -87,4 +87,4 @@ export const PurseView: FC<{}> = props =>
             { getCurrencyElements(2, -1, true) }
         </Column>
     );
-}
+};

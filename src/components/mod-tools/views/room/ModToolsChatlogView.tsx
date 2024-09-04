@@ -1,4 +1,4 @@
-import { ChatRecordData, GetRoomChatlogMessageComposer, RoomChatlogEvent } from '@nitrots/nitro-renderer';
+import { ChatRecordData, GetRoomChatlogMessageComposer, RoomChatlogEvent } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
 import { DraggableWindowPosition, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../../../common';
@@ -41,4 +41,4 @@ export const ModToolsChatlogView: FC<ModToolsChatlogViewProps> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

@@ -1,6 +1,6 @@
-import { FriendlyTime, RequestFriendComposer, UserProfileParser } from '@nitrots/nitro-renderer';
+import { GetSessionDataManager, RequestFriendComposer, UserProfileParser } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
-import { GetSessionDataManager, LocalizeText, SendMessageComposer } from '../../../api';
+import { FriendlyTime, LocalizeText, SendMessageComposer } from '../../../api';
 import { Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
 
 interface UserContainerViewProps
@@ -20,12 +20,12 @@ export const UserContainerView: FC<UserContainerViewProps> = props =>
         setRequestSent(true);
 
         SendMessageComposer(new RequestFriendComposer(userProfile.username));
-    }
+    };
 
     useEffect(() =>
     {
         setRequestSent(userProfile.requestSent);
-    }, [ userProfile ])
+    }, [ userProfile ]);
 
     return (
         <Flex gap={ 2 }>
@@ -70,5 +70,5 @@ export const UserContainerView: FC<UserContainerViewProps> = props =>
                 </Flex>
             </Column>
         </Flex>
-    )
-}
+    );
+};

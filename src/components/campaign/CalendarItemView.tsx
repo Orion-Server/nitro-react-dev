@@ -1,5 +1,6 @@
+import { GetRoomEngine, GetSessionDataManager } from '@orion/nitro-renderer';
 import { FC } from 'react';
-import { CalendarItemState, GetConfiguration, GetRoomEngine, GetSessionDataManager, ICalendarItem } from '../../api';
+import { CalendarItemState, GetConfigurationValue, ICalendarItem } from '../../api';
 import { Base, Column, Flex, LayoutImage } from '../../common';
 
 interface CalendarItemViewProps
@@ -14,7 +15,7 @@ interface CalendarItemViewProps
 export const CalendarItemView: FC<CalendarItemViewProps> = props =>
 {
     const { itemId = -1, state = null, product = null, active = false, onClick = null } = props;
-    
+
     const getFurnitureIcon = (name: string) =>
     {
         let furniData = GetSessionDataManager().getFloorItemDataByName(name);
@@ -29,7 +30,7 @@ export const CalendarItemView: FC<CalendarItemViewProps> = props =>
         }
 
         return url;
-    }
+    };
 
     return (
         <Column fit center pointer className={ `campaign-spritesheet campaign-day-generic-bg rounded calendar-item ${ active ? 'active' : '' }` } onClick={ () => onClick(itemId) }>
@@ -37,7 +38,7 @@ export const CalendarItemView: FC<CalendarItemViewProps> = props =>
                 <Flex center className="campaign-spritesheet unlocked-bg">
                     <Flex center className="campaign-spritesheet campaign-opened">
                         { product &&
-                            <LayoutImage imageUrl={ product.customImage ? GetConfiguration<string>('image.library.url') + product.customImage : getFurnitureIcon(product.productName) } /> }
+                            <LayoutImage imageUrl={ product.customImage ? GetConfigurationValue<string>('image.library.url') + product.customImage : getFurnitureIcon(product.productName) } /> }
                     </Flex>
                 </Flex> }
             { (state !== CalendarItemState.STATE_UNLOCKED) &&
@@ -49,4 +50,4 @@ export const CalendarItemView: FC<CalendarItemViewProps> = props =>
                 </Flex> }
         </Column>
     );
-}
+};

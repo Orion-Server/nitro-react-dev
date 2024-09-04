@@ -1,4 +1,4 @@
-import { GuideSessionCreateMessageComposer } from '@nitrots/nitro-renderer';
+import { GuideSessionCreateMessageComposer } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
 import { LocalizeText, SendMessageComposer } from '../../../api';
 import { Button, Column, Text } from '../../../common';
@@ -20,7 +20,7 @@ export const GuideToolUserCreateRequestView: FC<GuideToolUserCreateRequestViewPr
     {
         setIsPending(true);
         SendMessageComposer(new GuideSessionCreateMessageComposer(1, userRequest));
-    }
+    };
 
     return (
         <Column>

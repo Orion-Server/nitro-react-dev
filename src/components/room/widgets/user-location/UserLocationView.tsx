@@ -1,4 +1,4 @@
-import { RoomObjectCategory } from '@nitrots/nitro-renderer';
+import { RoomObjectCategory } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { BaseProps } from '../../../../common';
 import { useRoom } from '../../../../hooks';
@@ -21,4 +21,4 @@ export const UserLocationView: FC<UserLocationViewProps> = props =>
     if(!userData) return null;
 
     return <ObjectLocationView objectId={ userData.roomIndex } category={ RoomObjectCategory.UNIT } { ...rest } />;
-}
+};

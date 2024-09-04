@@ -1,4 +1,4 @@
-import { IssueMessageData } from '@nitrots/nitro-renderer';
+import { IssueMessageData } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { Base, Column, Grid } from '../../../../common';
 
@@ -10,7 +10,7 @@ interface ModToolsPickedIssuesTabViewProps
 export const ModToolsPickedIssuesTabView: FC<ModToolsPickedIssuesTabViewProps> = props =>
 {
     const { pickedIssues = null } = props;
-    
+
     return (
         <Column gap={ 0 } overflow="hidden">
             <Column gap={ 2 }>
@@ -36,4 +36,4 @@ export const ModToolsPickedIssuesTabView: FC<ModToolsPickedIssuesTabViewProps> =
             </Column>
         </Column>
     );
-}
+};

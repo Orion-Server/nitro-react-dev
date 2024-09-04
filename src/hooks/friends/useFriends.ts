@@ -1,7 +1,7 @@
-import { AcceptFriendMessageComposer, DeclineFriendMessageComposer, FollowFriendMessageComposer, FriendListFragmentEvent, FriendListUpdateComposer, FriendListUpdateEvent, FriendParser, FriendRequestsEvent, GetFriendRequestsComposer, MessengerInitComposer, MessengerInitEvent, NewFriendRequestEvent, RequestFriendComposer, SetRelationshipStatusComposer } from '@nitrots/nitro-renderer';
+import { AcceptFriendMessageComposer, DeclineFriendMessageComposer, FollowFriendMessageComposer, FriendListFragmentEvent, FriendListUpdateComposer, FriendListUpdateEvent, FriendParser, FriendRequestsEvent, GetFriendRequestsComposer, GetSessionDataManager, MessengerInitComposer, MessengerInitEvent, NewFriendRequestEvent, RequestFriendComposer, SetRelationshipStatusComposer } from '@orion/nitro-renderer';
 import { useEffect, useMemo, useState } from 'react';
 import { useBetween } from 'use-between';
-import { CloneObject, GetSessionDataManager, MessengerFriend, MessengerRequest, MessengerSettings, SendMessageComposer } from '../../api';
+import { CloneObject, MessengerFriend, MessengerRequest, MessengerSettings, SendMessageComposer } from '../../api';
 import { useMessageEvent } from '../events';
 
 const useFriendsState = () =>
@@ -16,14 +16,7 @@ const useFriendsState = () =>
     {
         const onlineFriends = friends.filter(friend => friend.online);
 
-        onlineFriends.sort((a, b) =>
-        {
-            if( a.name < b.name ) return -1;
-
-            if( a.name > b.name ) return 1;
-
-            return 0;
-        });
+        onlineFriends.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 
         return onlineFriends;
     }, [ friends ]);
@@ -32,14 +25,7 @@ const useFriendsState = () =>
     {
         const offlineFriends = friends.filter(friend => !friend.online);
 
-        offlineFriends.sort((a, b) =>
-        {
-            if( a.name < b.name ) return -1;
-
-            if( a.name > b.name ) return 1;
-
-            return 0;
-        });
+        offlineFriends.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 
         return offlineFriends;
     }, [ friends ]);
@@ -56,12 +42,12 @@ const useFriendsState = () =>
         }
 
         return null;
-    }
+    };
 
     const canRequestFriend = (userId: number) =>
     {
         if(userId === GetSessionDataManager().userId) return false;
-        
+
         if(getFriend(userId)) return false;
 
         if(requests.find(request => (request.requesterUserId === userId))) return false;
@@ -69,7 +55,7 @@ const useFriendsState = () =>
         if(sentRequests.indexOf(userId) >= 0) return false;
 
         return true;
-    }
+    };
 
     const requestFriend = (userId: number, userName: string) =>
     {
@@ -85,7 +71,7 @@ const useFriendsState = () =>
         });
 
         SendMessageComposer(new RequestFriendComposer(userName));
-    }
+    };
 
     const requestResponse = (requestId: number, flag: boolean) =>
     {
@@ -118,7 +104,7 @@ const useFriendsState = () =>
                 return newRequests;
             });
         }
-    }
+    };
 
     useMessageEvent<MessengerInitEvent>(MessengerInitEvent, event =>
     {
@@ -178,7 +164,7 @@ const useFriendsState = () =>
                 {
                     newValue[index].populate(friend);
                 }
-            }
+            };
 
             for(const friend of parser.addedFriends) processUpdate(friend);
 
@@ -257,10 +243,10 @@ const useFriendsState = () =>
         return () =>
         {
             clearInterval(interval);
-        }
+        };
     }, []);
 
     return { friends, requests, sentRequests, dismissedRequestIds, setDismissedRequestIds, settings, onlineFriends, offlineFriends, getFriend, canRequestFriend, requestFriend, requestResponse, followFriend, updateRelationship };
-}
+};
 
 export const useFriends = () => useBetween(useFriendsState);

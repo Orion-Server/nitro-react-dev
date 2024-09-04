@@ -1,4 +1,4 @@
-import { RelationshipStatusEnum, RelationshipStatusInfoMessageParser } from '@nitrots/nitro-renderer';
+import { RelationshipStatusEnum, RelationshipStatusInfoMessageParser } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { GetUserProfile, LocalizeText } from '../../../api';
 import { Column, Flex, LayoutAvatarImageView, Text } from '../../../common';
@@ -50,7 +50,7 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = p
                 </Column>
             </Flex>
         );
-    }
+    };
 
     return (
         <>
@@ -59,4 +59,4 @@ export const RelationshipsContainerView: FC<RelationshipsContainerViewProps> = p
             <RelationshipComponent type={ RelationshipStatusEnum.BOBBA } />
         </>
     );
-}
+};

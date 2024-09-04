@@ -1,7 +1,7 @@
-import { GetTargetedOfferComposer, TargetedOfferData, TargetedOfferEvent } from '@nitrots/nitro-renderer';
+import { GetTargetedOfferComposer, TargetedOfferData, TargetedOfferEvent } from '@orion/nitro-renderer';
 import { useState } from 'react';
 import { SendMessageComposer } from '../../../../api';
-import { useMessageEvent, UseMountEffect } from '../../../../hooks';
+import { UseMountEffect, useMessageEvent } from '../../../../hooks';
 import { OfferBubbleView } from './OfferBubbleView';
 import { OfferWindowView } from './OfferWindowView';
 
@@ -22,11 +22,11 @@ export const OfferView = () =>
     UseMountEffect(() =>
     {
         SendMessageComposer(new GetTargetedOfferComposer());
-    })
+    });
 
     if (!offer) return;
-    
+
     return <>
         { opened ? <OfferWindowView offer={ offer } setOpen={ setOpened } /> : <OfferBubbleView offer={ offer } setOpen={ setOpened } /> }
-    </>
-}
+    </>;
+};

@@ -1,4 +1,4 @@
-import { StringDataType } from '@nitrots/nitro-renderer';
+import { StringDataType } from '@orion/nitro-renderer';
 import { FC, useMemo } from 'react';
 import { BaseProps, LayoutBadgeImageView } from '../../../../../common';
 import { useCatalog } from '../../../../../hooks';
@@ -28,4 +28,4 @@ export const CatalogGuildBadgeWidgetView: FC<CatalogGuildBadgeWidgetViewProps> =
     if(!badgeCode) return null;
 
     return <LayoutBadgeImageView badgeCode={ badgeCode } isGroup={ true } { ...rest } />;
-}
+};

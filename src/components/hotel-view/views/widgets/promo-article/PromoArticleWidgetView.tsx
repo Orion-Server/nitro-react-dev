@@ -1,4 +1,4 @@
-import { GetPromoArticlesComposer, PromoArticleData, PromoArticlesMessageEvent } from '@nitrots/nitro-renderer';
+import { GetPromoArticlesComposer, PromoArticleData, PromoArticlesMessageEvent } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, OpenUrl, SendMessageComposer } from '../../../../../api';
 import { useMessageEvent } from '../../../../../hooks';
@@ -43,4 +43,4 @@ export const PromoArticleWidgetView: FC<{}> = props =>
                 </div> }
         </div>
     );
-}
+};

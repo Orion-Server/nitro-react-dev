@@ -1,4 +1,4 @@
-import { AdvancedMap } from '@nitrots/nitro-renderer';
+import { AdvancedMap } from '@orion/nitro-renderer';
 import { GroupItem } from './GroupItem';
 
 export class TradeUserData
@@ -10,6 +10,6 @@ export class TradeUserData
         public itemCount: number = 0,
         public creditsCount: number = 0,
         public accepts: boolean = false,
-        public canTrade: boolean = false) 
+        public canTrade: boolean = false)
     {}
 }

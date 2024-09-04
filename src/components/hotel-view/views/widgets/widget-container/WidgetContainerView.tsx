@@ -1,4 +1,4 @@
-import { NitroConfiguration } from '@nitrots/nitro-renderer';
+import { GetConfiguration } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { LocalizeText, OpenUrl } from '../../../../../api';
 
@@ -20,11 +20,11 @@ export const WidgetContainerView: FC<WidgetContainerViewProps> = props =>
         switch(key)
         {
             case 'image':
-                return NitroConfiguration.interpolate(option);
+                return GetConfiguration().interpolate(option);
         }
 
         return option;
-    }
+    };
 
   	return (
         <div className="widgetcontainer widget d-flex flex-row overflow-hidden">
@@ -36,4 +36,4 @@ export const WidgetContainerView: FC<WidgetContainerViewProps> = props =>
             </div>
         </div>
   	);
-}
+};

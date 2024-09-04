@@ -1,4 +1,4 @@
-import { MouseEventType } from '@nitrots/nitro-renderer';
+import { MouseEventType } from '@orion/nitro-renderer';
 import { FC, MouseEvent, useMemo, useState } from 'react';
 import { IPurchasableOffer, Offer, ProductTypeEnum } from '../../../../../api';
 import { LayoutAvatarImageView, LayoutGridItem, LayoutGridItemProps } from '../../../../../common';
@@ -44,7 +44,7 @@ export const CatalogGridOfferView: FC<CatalogGridOfferViewProps> = props =>
                 requestOfferToMover(offer);
                 return;
         }
-    }
+    };
 
     const product = offer.product;
 
@@ -56,4 +56,4 @@ export const CatalogGridOfferView: FC<CatalogGridOfferViewProps> = props =>
                 <LayoutAvatarImageView figure={ offer.product.extraParam } headOnly={ true } direction={ 3 } /> }
         </LayoutGridItem>
     );
-}
+};

@@ -1,5 +1,4 @@
-import { HabboClubLevelEnum } from '@nitrots/nitro-renderer';
-import { GetSessionDataManager } from './GetSessionDataManager';
+import { GetSessionDataManager, HabboClubLevelEnum } from '@orion/nitro-renderer';
 
 export function HasHabboVip(): boolean
 {

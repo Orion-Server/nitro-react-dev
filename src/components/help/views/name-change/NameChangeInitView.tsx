@@ -1,5 +1,6 @@
+import { GetSessionDataManager } from '@orion/nitro-renderer';
 import { FC } from 'react';
-import { GetSessionDataManager, LocalizeText } from '../../../../api';
+import { LocalizeText } from '../../../../api';
 import { NameChangeLayoutViewProps } from './NameChangeView.types';
 
 export const NameChangeInitView:FC<NameChangeLayoutViewProps> = props =>
@@ -16,4 +17,4 @@ export const NameChangeInitView:FC<NameChangeLayoutViewProps> = props =>
             </div>
         </div>
     );
-}
+};

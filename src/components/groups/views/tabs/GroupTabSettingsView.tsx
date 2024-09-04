@@ -1,4 +1,4 @@
-import { GroupSavePreferencesComposer } from '@nitrots/nitro-renderer';
+import { GroupSavePreferencesComposer } from '@orion/nitro-renderer';
 import { Dispatch, FC, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { IGroupData, LocalizeText, SendMessageComposer } from '../../../../api';
 import { Column, Flex, HorizontalRule, Text } from '../../../../common';
@@ -56,7 +56,7 @@ export const GroupTabSettingsView: FC<GroupTabSettingsViewProps> = props =>
 
         return () => setCloseAction(null);
     }, [ setCloseAction, saveSettings ]);
-    
+
     return (
         <Column overflow="auto">
             <Column>

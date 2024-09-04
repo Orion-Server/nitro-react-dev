@@ -1,4 +1,4 @@
-import { UnseenItemsEvent, UnseenResetCategoryComposer, UnseenResetItemsComposer } from '@nitrots/nitro-renderer';
+import { UnseenItemsEvent, UnseenResetCategoryComposer, UnseenResetItemsComposer } from '@orion/nitro-renderer';
 import { useCallback, useMemo, useState } from 'react';
 import { useBetween } from 'use-between';
 import { SendMessageComposer } from '../../api';
@@ -127,6 +127,6 @@ const useInventoryUnseenTrackerState = () =>
     });
 
     return { getCount, getFullCount, resetCategory, resetItems, isUnseen, removeUnseen };
-}
+};
 
 export const useInventoryUnseenTracker = () => useBetween(useInventoryUnseenTrackerState);

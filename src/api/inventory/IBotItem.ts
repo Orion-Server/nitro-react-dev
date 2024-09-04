@@ -1,4 +1,4 @@
-import { BotData } from '@nitrots/nitro-renderer';
+import { BotData } from '@orion/nitro-renderer';
 
 export interface IBotItem
 {

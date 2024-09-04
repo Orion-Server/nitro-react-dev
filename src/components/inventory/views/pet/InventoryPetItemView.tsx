@@ -1,6 +1,6 @@
-import { MouseEventType } from '@nitrots/nitro-renderer';
+import { MouseEventType } from '@orion/nitro-renderer';
 import { FC, MouseEvent, PropsWithChildren, useState } from 'react';
-import { attemptPetPlacement, IPetItem, UnseenItemCategory } from '../../../../api';
+import { IPetItem, UnseenItemCategory, attemptPetPlacement } from '../../../../api';
 import { LayoutGridItem, LayoutPetImageView } from '../../../../common';
 import { useInventoryPets, useInventoryUnseenTracker } from '../../../../hooks';
 
@@ -32,7 +32,7 @@ export const InventoryPetItemView: FC<PropsWithChildren<{ petItem: IPetItem }>> 
                 attemptPetPlacement(petItem);
                 return;
         }
-    }
+    };
 
     return (
         <LayoutGridItem itemActive={ (petItem === selectedPet) } itemUnseen={ unseen } onMouseDown={ onMouseEvent } onMouseUp={ onMouseEvent } onMouseOut={ onMouseEvent } onDoubleClick={ onMouseEvent } { ...rest }>
@@ -40,4 +40,4 @@ export const InventoryPetItemView: FC<PropsWithChildren<{ petItem: IPetItem }>> 
             { children }
         </LayoutGridItem>
     );
-}
+};

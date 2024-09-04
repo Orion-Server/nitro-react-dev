@@ -1,4 +1,4 @@
-import { FriendParser } from '@nitrots/nitro-renderer';
+import { FriendParser } from '@orion/nitro-renderer';
 
 export class MessengerFriend
 {

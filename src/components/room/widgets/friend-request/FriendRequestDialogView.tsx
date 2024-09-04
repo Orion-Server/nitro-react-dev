@@ -1,4 +1,4 @@
-import { RoomObjectCategory } from '@nitrots/nitro-renderer';
+import { RoomObjectCategory } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { LocalizeText, MessengerRequest } from '../../../../api';
@@ -25,4 +25,4 @@ export const FriendRequestDialogView: FC<{ roomIndex: number, request: Messenger
             </Base>
         </ObjectLocationView>
     );
-}
+};

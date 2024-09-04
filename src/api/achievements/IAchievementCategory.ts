@@ -1,4 +1,4 @@
-import { AchievementData } from '@nitrots/nitro-renderer';
+import { AchievementData } from '@orion/nitro-renderer';
 
 export interface IAchievementCategory
 {

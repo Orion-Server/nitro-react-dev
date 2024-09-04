@@ -1,9 +1,9 @@
-import { NitroTexture } from '@nitrots/nitro-renderer';
+import { NitroTexture } from '@orion/nitro-renderer';
 
 export class CameraPicture
 {
     constructor(
         public texture: NitroTexture,
-        public imageUrl: string) 
+        public imageUrl: string)
     {}
 }

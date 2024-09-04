@@ -1,4 +1,4 @@
-import { BotRemoveComposer } from '@nitrots/nitro-renderer';
+import { BotRemoveComposer } from '@orion/nitro-renderer';
 import { FC, useMemo } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { AvatarInfoRentableBot, BotSkillsEnum, LocalizeText, SendMessageComposer } from '../../../../../api';
@@ -24,7 +24,7 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
     }, [ avatarInfo ]);
 
     const pickupBot = () => SendMessageComposer(new BotRemoveComposer(avatarInfo.webID));
-    
+
     if(!avatarInfo) return;
 
     return (
@@ -81,4 +81,4 @@ export const InfoStandWidgetRentableBotView: FC<InfoStandWidgetRentableBotViewPr
                 </Flex> }
         </Column>
     );
-}
+};

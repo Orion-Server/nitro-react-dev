@@ -1,4 +1,4 @@
-import { NitroEvent } from '@nitrots/nitro-renderer';
+import { NitroEvent } from '@orion/nitro-renderer';
 
 export class CatalogWidgetEvent extends NitroEvent
 {

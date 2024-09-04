@@ -1,4 +1,4 @@
-import { RoomControllerLevel, RoomObjectOperationType } from '@nitrots/nitro-renderer';
+import { RoomControllerLevel, RoomObjectOperationType } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { FaArrowsAlt, FaSyncAlt, FaTrashRestore } from 'react-icons/fa';
 import { AvatarInfoFurni, ProcessRoomObjectOperation } from '../../../../../api';
@@ -39,7 +39,7 @@ export const AvatarInfoWidgetFurniView: FC<AvatarInfoWidgetFurniViewProps> = pro
                     break;
             }
         }
-    }
+    };
 
     return (
         <ContextMenuView objectId={ avatarInfo.id } category={ avatarInfo.category } onClose={ onClose } collapsable={ true }>
@@ -64,4 +64,4 @@ export const AvatarInfoWidgetFurniView: FC<AvatarInfoWidgetFurniViewProps> = pro
             </Flex>
         </ContextMenuView>
     );
-}
+};

@@ -1,5 +1,4 @@
-import { IRoomSession } from '@nitrots/nitro-renderer';
-import { GetRoomSessionManager } from './GetRoomSessionManager';
+import { GetRoomSessionManager, IRoomSession } from '@orion/nitro-renderer';
 
 export function StartRoomSession(session: IRoomSession): void
 {

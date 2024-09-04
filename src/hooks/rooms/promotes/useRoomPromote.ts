@@ -1,4 +1,4 @@
-import { RoomEventEvent, RoomEventMessageParser } from '@nitrots/nitro-renderer';
+import { RoomEventEvent, RoomEventMessageParser } from '@orion/nitro-renderer';
 import { useState } from 'react';
 import { useBetween } from 'use-between';
 import { useMessageEvent } from '../../events';
@@ -18,6 +18,6 @@ const useRoomPromoteState = () =>
     });
 
     return { promoteInformation, isExtended, setPromoteInformation, setIsExtended };
-}
+};
 
 export const useRoomPromote = () => useBetween(useRoomPromoteState);

@@ -1,4 +1,4 @@
-import { StringDataType } from '@nitrots/nitro-renderer';
+import { StringDataType } from '@orion/nitro-renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
 import { AutoGrid, AutoGridProps, LayoutBadgeImageView, LayoutGridItem } from '../../../../../common';
 import { useCatalog, useInventoryBadges } from '../../../../../hooks';
@@ -66,11 +66,11 @@ export const CatalogBadgeSelectorWidgetView: FC<CatalogBadgeSelectorWidgetViewPr
             { badgeCodes && (badgeCodes.length > 0) && badgeCodes.map((badgeCode, index) =>
             {
                 return (
-                    <LayoutGridItem key={ index } itemActive={ (currentBadgeCode === badgeCode) } onClick={ event => setCurrentBadgeCode(badgeCode) }> 
+                    <LayoutGridItem key={ index } itemActive={ (currentBadgeCode === badgeCode) } onClick={ event => setCurrentBadgeCode(badgeCode) }>
                         <LayoutBadgeImageView badgeCode={ badgeCode } />
                     </LayoutGridItem>
                 );
             }) }
         </AutoGrid>
     );
-}
+};

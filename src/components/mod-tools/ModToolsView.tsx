@@ -1,8 +1,8 @@
-import { ILinkEventTracker, RoomEngineEvent, RoomId, RoomObjectCategory, RoomObjectType } from '@nitrots/nitro-renderer';
+import { AddLinkEventTracker, CreateLinkEvent, ILinkEventTracker, RemoveLinkEventTracker, RoomEngineEvent, RoomId, RoomObjectCategory, RoomObjectType } from '@orion/nitro-renderer';
 import { FC, useEffect, useRef, useState } from 'react';
-import { AddEventLinkTracker, CreateLinkEvent, GetRoomSession, ISelectedUser, RemoveLinkEventTracker } from '../../api';
+import { GetRoomSession, ISelectedUser } from '../../api';
 import { Base, Button, DraggableWindowPosition, NitroCardContentView, NitroCardHeaderView, NitroCardView } from '../../common';
-import { useModTools, useObjectSelectedEvent, useRoomEngineEvent } from '../../hooks';
+import { useModTools, useNitroEvent, useObjectSelectedEvent } from '../../hooks';
 import { ModToolsChatlogView } from './views/room/ModToolsChatlogView';
 import { ModToolsRoomView } from './views/room/ModToolsRoomView';
 import { ModToolsTicketsView } from './views/tickets/ModToolsTicketsView';
@@ -18,7 +18,7 @@ export const ModToolsView: FC<{}> = props =>
     const { openRooms = [], openRoomChatlogs = [], openUserChatlogs = [], openUserInfos = [], openRoomInfo = null, closeRoomInfo = null, toggleRoomInfo = null, openRoomChatlog = null, closeRoomChatlog = null, toggleRoomChatlog = null, openUserInfo = null, closeUserInfo = null, toggleUserInfo = null, openUserChatlog = null, closeUserChatlog = null, toggleUserChatlog = null } = useModTools();
     const elementRef = useRef<HTMLDivElement>(null);
 
-    useRoomEngineEvent<RoomEngineEvent>([
+    useNitroEvent<RoomEngineEvent>([
         RoomEngineEvent.INITIALIZED,
         RoomEngineEvent.DISPOSED
     ], event =>
@@ -57,9 +57,9 @@ export const ModToolsView: FC<{}> = props =>
             linkReceived: (url: string) =>
             {
                 const parts = url.split('/');
-        
+
                 if(parts.length < 2) return;
-        
+
                 switch(parts[1])
                 {
                     case 'show':
@@ -75,7 +75,7 @@ export const ModToolsView: FC<{}> = props =>
                         openRoomInfo(Number(parts[2]));
                         return;
                     case 'close-room-info':
-                        closeRoomInfo(Number(parts[2]));           
+                        closeRoomInfo(Number(parts[2]));
                         return;
                     case 'toggle-room-info':
                         toggleRoomInfo(Number(parts[2]));
@@ -84,7 +84,7 @@ export const ModToolsView: FC<{}> = props =>
                         openRoomChatlog(Number(parts[2]));
                         return;
                     case 'close-room-chatlog':
-                        closeRoomChatlog(Number(parts[2]));             
+                        closeRoomChatlog(Number(parts[2]));
                         return;
                     case 'toggle-room-chatlog':
                         toggleRoomChatlog(Number(parts[2]));
@@ -93,16 +93,16 @@ export const ModToolsView: FC<{}> = props =>
                         openUserInfo(Number(parts[2]));
                         return;
                     case 'close-user-info':
-                        closeUserInfo(Number(parts[2]));             
+                        closeUserInfo(Number(parts[2]));
                         return;
                     case 'toggle-user-info':
                         toggleUserInfo(Number(parts[2]));
                         return;
                     case 'open-user-chatlog':
-                        openUserChatlog(Number(parts[2]));   
+                        openUserChatlog(Number(parts[2]));
                         return;
                     case 'close-user-chatlog':
-                        closeUserChatlog(Number(parts[2]));              
+                        closeUserChatlog(Number(parts[2]));
                         return;
                     case 'toggle-user-chatlog':
                         toggleUserChatlog(Number(parts[2]));
@@ -112,7 +112,7 @@ export const ModToolsView: FC<{}> = props =>
             eventUrlPrefix: 'mod-tools/'
         };
 
-        AddEventLinkTracker(linkTracker);
+        AddLinkEventTracker(linkTracker);
 
         return () => RemoveLinkEventTracker(linkTracker);
     }, [ openRoomInfo, closeRoomInfo, toggleRoomInfo, openRoomChatlog, closeRoomChatlog, toggleRoomChatlog, openUserInfo, closeUserInfo, toggleUserInfo, openUserChatlog, closeUserChatlog, toggleUserChatlog ]);
@@ -144,4 +144,4 @@ export const ModToolsView: FC<{}> = props =>
             { isTicketsVisible && <ModToolsTicketsView onCloseClick={ () => setIsTicketsVisible(false) } /> }
         </>
     );
-}
+};

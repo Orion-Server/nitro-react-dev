@@ -1,4 +1,4 @@
-import { AchievementData } from '@nitrots/nitro-renderer';
+import { AchievementData } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { AchievementUtilities, LocalizeBadgeDescription, LocalizeBadgeName, LocalizeText } from '../../../api';
 import { Column, Flex, LayoutCurrencyIcon, LayoutProgressBar, Text } from '../../../common';
@@ -49,5 +49,5 @@ export const AchievementDetailsView: FC<AchievementDetailsViewProps> = props =>
                     </Column> }
             </Column>
         </Flex>
-    )
-}
+    );
+};

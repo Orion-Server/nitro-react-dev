@@ -1,6 +1,6 @@
-import { ChatRecordData } from '@nitrots/nitro-renderer';
+import { ChatRecordData, CreateLinkEvent } from '@orion/nitro-renderer';
 import { FC, useMemo } from 'react';
-import { CreateLinkEvent, TryVisitRoom } from '../../../../api';
+import { TryVisitRoom } from '../../../../api';
 import { Base, Button, Column, Flex, Grid, InfiniteScroll, Text } from '../../../../common';
 import { useModTools } from '../../../../hooks';
 import { ChatlogRecord } from './ChatlogRecord';
@@ -39,7 +39,7 @@ export const ChatlogView: FC<ChatlogViewProps> = props =>
                 });
             });
         });
-        
+
         return results;
     }, [ records ]);
 
@@ -57,7 +57,7 @@ export const ChatlogView: FC<ChatlogViewProps> = props =>
                 </Flex>
             </Flex>
         );
-    }
+    };
 
     return (
         <>
@@ -88,4 +88,4 @@ export const ChatlogView: FC<ChatlogViewProps> = props =>
             </Column>
         </>
     );
-}
+};

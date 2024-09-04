@@ -1,6 +1,6 @@
-import { RoomObjectType } from '@nitrots/nitro-renderer';
+import { GetSessionDataManager, RoomObjectType } from '@orion/nitro-renderer';
 import { FC, useMemo, useState } from 'react';
-import { ChatEntryType, GetSessionDataManager, IReportedUser, LocalizeText, ReportState } from '../../../api';
+import { ChatEntryType, IReportedUser, LocalizeText, ReportState } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutGridItem, Text } from '../../../common';
 import { useChatHistory, useHelp } from '../../../hooks';
 
@@ -30,7 +30,7 @@ export const SelectReportedUserView: FC<{}> = props =>
         {
             return { ...prevValue, reportedUserId: userId, currentStep: ReportState.SELECT_CHATS };
         });
-    }
+    };
 
     const selectUser = (userId: number) =>
     {
@@ -40,7 +40,7 @@ export const SelectReportedUserView: FC<{}> = props =>
 
             return userId;
         });
-    }
+    };
 
     const back = () =>
     {
@@ -48,7 +48,7 @@ export const SelectReportedUserView: FC<{}> = props =>
         {
             return { ...prevValue, currentStep: (prevValue.currentStep - 1) };
         });
-    }
+    };
 
     return (
         <>
@@ -82,4 +82,4 @@ export const SelectReportedUserView: FC<{}> = props =>
             </Flex>
         </>
     );
-}
+};

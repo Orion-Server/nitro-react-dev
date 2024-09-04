@@ -1,4 +1,4 @@
-import { FurnitureStackHeightComposer } from '@nitrots/nitro-renderer';
+import { FurnitureStackHeightComposer } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import ReactSlider from 'react-slider';
 import { LocalizeText, SendMessageComposer } from '../../../../api';
@@ -19,7 +19,7 @@ export const FurnitureStackHeightView: FC<{}> = props =>
         if(isNaN(newValue) || (newValue === height)) return;
 
         updateHeight(newValue);
-    }
+    };
 
     useEffect(() =>
     {
@@ -55,4 +55,4 @@ export const FurnitureStackHeightView: FC<{}> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

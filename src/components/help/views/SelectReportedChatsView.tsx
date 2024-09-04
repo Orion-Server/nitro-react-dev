@@ -1,4 +1,4 @@
-import { RoomObjectType } from '@nitrots/nitro-renderer';
+import { RoomObjectType } from '@orion/nitro-renderer';
 import { FC, useMemo, useState } from 'react';
 import { ChatEntryType, IChatEntry, LocalizeText, ReportState, ReportType } from '../../../api';
 import { AutoGrid, Button, Column, Flex, LayoutGridItem, Text } from '../../../common';
@@ -36,7 +36,7 @@ export const SelectReportedChatsView: FC<{}> = props =>
 
             return newValue;
         });
-    }
+    };
 
     const submitChats = () =>
     {
@@ -46,7 +46,7 @@ export const SelectReportedChatsView: FC<{}> = props =>
         {
             return { ...prevValue, reportedChats: selectedChats, currentStep: ReportState.SELECT_TOPICS };
         });
-    }
+    };
 
     const back = () =>
     {
@@ -54,7 +54,7 @@ export const SelectReportedChatsView: FC<{}> = props =>
         {
             return { ...prevValue, currentStep: (prevValue.currentStep - 1) };
         });
-    }
+    };
 
     return (
         <>
@@ -87,4 +87,4 @@ export const SelectReportedChatsView: FC<{}> = props =>
             </Flex>
         </>
     );
-}
+};

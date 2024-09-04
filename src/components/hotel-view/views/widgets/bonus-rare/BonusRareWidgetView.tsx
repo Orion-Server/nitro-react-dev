@@ -1,4 +1,4 @@
-import { BonusRareInfoMessageEvent, GetBonusRareInfoMessageComposer } from '@nitrots/nitro-renderer';
+import { BonusRareInfoMessageEvent, GetBonusRareInfoMessageComposer } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../../../../api';
 import { useMessageEvent } from '../../../../../hooks';
@@ -39,4 +39,4 @@ export const BonusRareWidgetView: FC<BonusRareWidgetViewProps> = props =>
             </div>
         </div>
     );
-}
+};

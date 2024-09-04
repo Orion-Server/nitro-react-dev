@@ -1,4 +1,4 @@
-import { IEventDispatcher, NitroEvent } from '@nitrots/nitro-renderer';
+import { IEventDispatcher, NitroEvent } from '@orion/nitro-renderer';
 import { useEffect } from 'react';
 
 export const useEventDispatcher = <T extends NitroEvent>(type: string | string[], eventDispatcher: IEventDispatcher, handler: (event: T) => void, enabled: boolean = true) =>
@@ -26,6 +26,6 @@ export const useEventDispatcher = <T extends NitroEvent>(type: string | string[]
             {
                 eventDispatcher.removeEventListener(type, handler);
             }
-        }
+        };
     }, [ type, eventDispatcher, enabled, handler ]);
-}
+};

@@ -1,4 +1,4 @@
-import { IssueMessageData, PickIssuesMessageComposer } from '@nitrots/nitro-renderer';
+import { IssueMessageData, PickIssuesMessageComposer } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { SendMessageComposer } from '../../../../api';
 import { Base, Button, Column, Grid } from '../../../../common';
@@ -39,4 +39,4 @@ export const ModToolsOpenIssuesTabView: FC<ModToolsOpenIssuesTabViewProps> = pro
             </Column>
         </Column>
     );
-}
+};

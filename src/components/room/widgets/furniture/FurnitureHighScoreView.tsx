@@ -1,4 +1,4 @@
-import { RoomObjectCategory } from '@nitrots/nitro-renderer';
+import { RoomObjectCategory } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
@@ -57,4 +57,4 @@ export const FurnitureHighScoreView: FC<{}> = props =>
             }) }
         </>
     );
-}
+};

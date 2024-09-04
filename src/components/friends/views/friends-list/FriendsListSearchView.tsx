@@ -1,4 +1,4 @@
-import { HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent } from '@nitrots/nitro-renderer';
+import { HabboSearchComposer, HabboSearchResultData, HabboSearchResultEvent } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, OpenMessengerChat, SendMessageComposer } from '../../../../api';
 import { Base, Column, Flex, NitroCardAccordionItemView, NitroCardAccordionSetView, NitroCardAccordionSetViewProps, Text, UserProfileIconView } from '../../../../common';
@@ -65,7 +65,7 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = props =>
                                                     <Base className="nitro-friends-spritesheet icon-chat cursor-pointer" onClick={ event => OpenMessengerChat(result.avatarId) } title={ LocalizeText('friendlist.tip.im') } /> }
                                                 </Flex>
                                             </NitroCardAccordionItemView>
-                                        )
+                                        );
                                     }) }
                                 </Column>
                             </Column> }
@@ -92,7 +92,7 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = props =>
                                                     <Base className="nitro-friends-spritesheet icon-add cursor-pointer" onClick={ event => requestFriend(result.avatarId, result.avatarName) } title={ LocalizeText('friendlist.tip.addfriend') } /> }
                                                 </Flex>
                                             </NitroCardAccordionItemView>
-                                        )
+                                        );
                                     }) }
                                 </Column>
                             </Column> }
@@ -100,4 +100,4 @@ export const FriendsSearchView: FC<FriendsSearchViewProps> = props =>
             </Column>
         </NitroCardAccordionSetView>
     );
-}
+};

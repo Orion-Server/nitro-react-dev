@@ -1,8 +1,8 @@
-import { GiftReceiverNotFoundEvent, PurchaseFromCatalogAsGiftComposer } from '@nitrots/nitro-renderer';
+import { GetSessionDataManager, GiftReceiverNotFoundEvent, PurchaseFromCatalogAsGiftComposer } from '@orion/nitro-renderer';
 import { ChangeEvent, FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { ColorUtils, GetSessionDataManager, LocalizeText, MessengerFriend, ProductTypeEnum, SendMessageComposer } from '../../../../api';
-import { Base, Button, ButtonGroup, classNames, Column, Flex, FormGroup, LayoutCurrencyIcon, LayoutFurniImageView, LayoutGiftTagView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
+import { ColorUtils, LocalizeText, MessengerFriend, ProductTypeEnum, SendMessageComposer } from '../../../../api';
+import { Base, Button, ButtonGroup, Column, Flex, FormGroup, LayoutCurrencyIcon, LayoutFurniImageView, LayoutGiftTagView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text, classNames } from '../../../../common';
 import { CatalogEvent, CatalogInitGiftEvent, CatalogPurchasedEvent } from '../../../../events';
 import { useCatalog, useFriends, useMessageEvent, useUiEvent } from '../../../../hooks';
 
@@ -72,7 +72,7 @@ export const CatalogGiftView: FC<{}> = props =>
     const colourId = useMemo(() =>
     {
         return isBoxDefault ? boxTypes[selectedBoxIndex] : selectedColorId;
-    },[ isBoxDefault, boxTypes, selectedBoxIndex, selectedColorId ])
+    },[ isBoxDefault, boxTypes, selectedBoxIndex, selectedColorId ]);
 
     const allFriends = friends.filter( (friend: MessengerFriend) => friend.id !== -1 );
 
@@ -96,7 +96,7 @@ export const CatalogGiftView: FC<{}> = props =>
     {
         setReceiverName(friendName);
         setIsAutocompleteVisible(false);
-    }
+    };
 
     const handleAction = useCallback((action: string) =>
     {
@@ -169,8 +169,8 @@ export const CatalogGiftView: FC<{}> = props =>
             setMaxRibbonIndex(newPrev.length - 1);
 
             return newPrev;
-        })
-    },[ giftConfiguration ])
+        });
+    },[ giftConfiguration ]);
 
     useEffect(() =>
     {
@@ -201,7 +201,7 @@ export const CatalogGiftView: FC<{}> = props =>
         if (!isVisible) return;
 
         createBoxTypes();
-    },[ createBoxTypes, isVisible ])
+    },[ createBoxTypes, isVisible ]);
 
     if(!giftConfiguration || !giftConfiguration.isEnabled || !isVisible) return null;
 

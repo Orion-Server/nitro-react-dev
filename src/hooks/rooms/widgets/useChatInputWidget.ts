@@ -1,7 +1,7 @@
-import { AvatarExpressionEnum, GetTicker, HabboClubLevelEnum, RoomControllerLevel, RoomEngineObjectEvent, RoomObjectCategory, RoomRotatingEffect, RoomSessionChatEvent, RoomSettingsComposer, RoomShakingEffect, RoomZoomEvent, TextureUtils } from '@nitrots/nitro-renderer';
+import { AvatarExpressionEnum, CreateLinkEvent, GetEventDispatcher, GetRoomEngine, GetSessionDataManager, GetTicker, HabboClubLevelEnum, RoomControllerLevel, RoomEngineObjectEvent, RoomObjectCategory, RoomRotatingEffect, RoomSessionChatEvent, RoomSettingsComposer, RoomShakingEffect, RoomZoomEvent, TextureUtils } from '@orion/nitro-renderer';
 import { useEffect, useState } from 'react';
-import { ChatMessageTypeEnum, CreateLinkEvent, GetClubMemberLevel, GetConfiguration, GetRoomEngine, GetSessionDataManager, LocalizeText, SendMessageComposer } from '../../../api';
-import { useRoomEngineEvent, useRoomSessionManagerEvent } from '../../events';
+import { ChatMessageTypeEnum, GetClubMemberLevel, GetConfigurationValue, LocalizeText, SendMessageComposer } from '../../../api';
+import { useNitroEvent } from '../../events';
 import { useNotification } from '../../notification';
 import { useObjectSelectedEvent } from '../engine';
 import { useRoom } from '../useRoom';
@@ -51,13 +51,13 @@ const useChatInputWidgetState = () =>
                 case ':shake':
                     RoomShakingEffect.init(2500, 5000);
                     RoomShakingEffect.turnVisualizationOn();
-                    
+
                     return null;
 
                 case ':rotate':
                     RoomRotatingEffect.init(2500, 5000);
                     RoomRotatingEffect.turnVisualizationOn();
-                    
+
                     return null;
                 case ':d':
                 case ';d':
@@ -104,22 +104,25 @@ const useChatInputWidgetState = () =>
                     return null;
                 case ':iddqd':
                 case ':flip':
-                    GetRoomEngine().events.dispatchEvent(new RoomZoomEvent(roomSession.roomId, -1, true));
+                    GetEventDispatcher().dispatchEvent(new RoomZoomEvent(roomSession.roomId, -1, true));
 
                     return null;
                 case ':zoom':
-                    GetRoomEngine().events.dispatchEvent(new RoomZoomEvent(roomSession.roomId, parseFloat(secondPart), false));
+                    GetEventDispatcher().dispatchEvent(new RoomZoomEvent(roomSession.roomId, parseInt(secondPart)));
 
                     return null;
                 case ':screenshot':
                     const texture = GetRoomEngine().createTextureFromRoom(roomSession.roomId, 1);
 
-                    const image = new Image();
-                    
-                    image.src = TextureUtils.generateImageUrl(texture);
-                    
-                    const newWindow = window.open('');
-                    newWindow.document.write(image.outerHTML);
+                    (async () =>
+                    {
+                        const image = new Image();
+
+                        image.src = await TextureUtils.generateImageUrl(texture);
+
+                        const newWindow = window.open('');
+                        newWindow.document.write(image.outerHTML);
+                    })();
                     return null;
                 case ':pickall':
                     if(roomSession.isRoomOwner || GetSessionDataManager().isModerator)
@@ -135,7 +138,7 @@ const useChatInputWidgetState = () =>
                 case ':ejectall':
                     if (roomSession.isRoomOwner || GetSessionDataManager().isModerator || roomSession.controllerLevel >= RoomControllerLevel.GUEST)
                     {
-                        showConfirm(LocalizeText('room.confirm.eject_all'), () => 
+                        showConfirm(LocalizeText('room.confirm.eject_all'), () =>
                         {
                             GetSessionDataManager().sendSpecialCommandMessage(':ejectall');
                         },
@@ -151,11 +154,11 @@ const useChatInputWidgetState = () =>
                 case ':floor':
                 case ':bcfloor':
                     if(roomSession.controllerLevel >= RoomControllerLevel.ROOM_OWNER) CreateLinkEvent('floor-editor/show');
-                    
+
                     return null;
                 case ':togglefps': {
                     if(GetTicker().maxFPS > 0) GetTicker().maxFPS = 0;
-                    else GetTicker().maxFPS = GetConfiguration('system.animation.fps');
+                    else GetTicker().maxFPS = GetConfigurationValue('system.animation.fps');
 
                     return null;
                 }
@@ -186,9 +189,9 @@ const useChatInputWidgetState = () =>
                 roomSession.sendWhisperMessage(recipientName, text, styleId);
                 break;
         }
-    }
+    };
 
-    useRoomSessionManagerEvent<RoomSessionChatEvent>(RoomSessionChatEvent.FLOOD_EVENT, event =>
+    useNitroEvent<RoomSessionChatEvent>(RoomSessionChatEvent.FLOOD_EVENT, event =>
     {
         setFloodBlocked(true);
         setFloodBlockedSeconds(parseFloat(event.message));
@@ -205,7 +208,7 @@ const useChatInputWidgetState = () =>
         setSelectedUsername(userData.name);
     });
 
-    useRoomEngineEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.DESELECTED, event => setSelectedUsername(''));
+    useNitroEvent<RoomEngineObjectEvent>(RoomEngineObjectEvent.DESELECTED, event => setSelectedUsername(''));
 
     useEffect(() =>
     {
@@ -244,7 +247,7 @@ const useChatInputWidgetState = () =>
             timeout = setTimeout(() =>
             {
                 setIsIdle(false);
-                setIsTyping(false)
+                setIsTyping(false);
             }, 10000);
         }
 
@@ -274,6 +277,6 @@ const useChatInputWidgetState = () =>
     }, [ roomSession, isTyping, typingStartedSent ]);
 
     return { selectedUsername, floodBlocked, floodBlockedSeconds, setIsTyping, setIsIdle, sendChat };
-}
+};
 
 export const useChatInputWidget = useChatInputWidgetState;

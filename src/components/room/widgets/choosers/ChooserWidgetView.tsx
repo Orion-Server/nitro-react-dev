@@ -1,6 +1,7 @@
+import { GetSessionDataManager } from '@orion/nitro-renderer';
 import { FC, useEffect, useMemo, useState } from 'react';
-import { GetSessionDataManager, LocalizeText, RoomObjectItem } from '../../../../api';
-import { classNames, Flex, InfiniteScroll, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
+import { LocalizeText, RoomObjectItem } from '../../../../api';
+import { Flex, InfiniteScroll, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text, classNames } from '../../../../common';
 
 interface ChooserWidgetViewProps
 {
@@ -47,4 +48,4 @@ export const ChooserWidgetView: FC<ChooserWidgetViewProps> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

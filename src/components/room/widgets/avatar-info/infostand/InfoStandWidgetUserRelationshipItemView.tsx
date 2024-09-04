@@ -1,4 +1,4 @@
-import { RelationshipStatusEnum, RelationshipStatusInfo } from '@nitrots/nitro-renderer';
+import { RelationshipStatusEnum, RelationshipStatusInfo } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { GetUserProfile, LocalizeText } from '../../../../../api';
 import { Flex, Text } from '../../../../../common';
@@ -28,4 +28,4 @@ export const InfoStandWidgetUserRelationshipsRelationshipItemView: FC<InfoStandW
             </Flex>
         </Flex>
     );
-}
+};

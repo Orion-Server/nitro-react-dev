@@ -1,4 +1,4 @@
-import { ConditionDefinition, TriggerDefinition, WiredActionDefinition } from '@nitrots/nitro-renderer';
+import { ConditionDefinition, TriggerDefinition, WiredActionDefinition } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { useWired } from '../../hooks';
 import { WiredActionLayoutView } from './views/actions/WiredActionLayoutView';
@@ -14,8 +14,8 @@ export const WiredView: FC<{}> = props =>
     if(trigger instanceof WiredActionDefinition) return WiredActionLayoutView(trigger.code);
 
     if(trigger instanceof TriggerDefinition) return WiredTriggerLayoutView(trigger.code);
-    
+
     if(trigger instanceof ConditionDefinition) return WiredConditionLayoutView(trigger.code);
-    
+
     return null;
 };

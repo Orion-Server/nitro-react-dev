@@ -1,4 +1,4 @@
-import { WiredActionDefinition } from '@nitrots/nitro-renderer';
+import { WiredActionDefinition } from '@orion/nitro-renderer';
 import { FC, PropsWithChildren, useEffect } from 'react';
 import ReactSlider from 'react-slider';
 import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../api';
@@ -38,4 +38,4 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
             </Column>
         </WiredBaseView>
     );
-}
+};

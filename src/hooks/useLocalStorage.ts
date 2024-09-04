@@ -1,4 +1,4 @@
-import { NitroLogger } from '@nitrots/nitro-renderer';
+import { NitroLogger } from '@orion/nitro-renderer';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { GetLocalStorage, SetLocalStorage } from '../api';
 
@@ -36,9 +36,9 @@ const useLocalStorageState = <T>(key: string, initialValue: T): [ T, Dispatch<Se
         {
             NitroLogger.error(error);
         }
-    }
+    };
 
     return [ storedValue, setValue ];
-}
+};
 
 export const useLocalStorage = useLocalStorageState;

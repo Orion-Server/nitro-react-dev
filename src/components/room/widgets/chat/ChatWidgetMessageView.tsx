@@ -1,6 +1,6 @@
-import { RoomChatSettings, RoomObjectCategory } from '@nitrots/nitro-renderer';
+import { GetRoomEngine, RoomChatSettings, RoomObjectCategory } from '@orion/nitro-renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatBubbleMessage, GetRoomEngine } from '../../../../api';
+import { ChatBubbleMessage } from '../../../../api';
 
 interface ChatWidgetMessageViewProps
 {
@@ -32,7 +32,7 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
     useEffect(() =>
     {
         setIsVisible(false);
-        
+
         const element = elementRef.current;
 
         if(!element) return;
@@ -43,7 +43,7 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
         chat.width = width;
         chat.height = height;
         chat.elementRef = element;
-        
+
         let left = chat.left;
         let top = chat.top;
 
@@ -51,7 +51,7 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
         {
             left = (chat.location.x - (width / 2));
             top = (element.parentElement.offsetHeight - height);
-            
+
             chat.left = left;
             chat.top = top;
         }
@@ -63,13 +63,13 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
             chat.elementRef = null;
 
             setIsReady(false);
-        }
+        };
     }, [ chat ]);
 
     useEffect(() =>
     {
         if(!isReady || !chat || isVisible) return;
-        
+
         if(makeRoom) makeRoom(chat);
 
         setIsVisible(true);
@@ -92,4 +92,4 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
             </div>
         </div>
     );
-}
+};

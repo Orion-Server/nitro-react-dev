@@ -1,6 +1,6 @@
-import { HabboClubLevelEnum, RoomControllerLevel } from '@nitrots/nitro-renderer';
+import { GetAvatarRenderManager, GetSessionDataManager, HabboClubLevelEnum, RoomControllerLevel } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
-import { GetAvatarRenderManager, GetClubMemberLevel, GetRoomSession, GetSessionDataManager, LocalizeText, MannequinUtilities } from '../../../../api';
+import { GetClubMemberLevel, GetRoomSession, LocalizeText, MannequinUtilities } from '../../../../api';
 import { Base, Button, Column, Flex, LayoutAvatarImageView, LayoutCurrencyIcon, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
 import { useFurnitureMannequinWidget } from '../../../../hooks';
 
@@ -29,7 +29,7 @@ export const FurnitureMannequinView: FC<{}> = props =>
 
             return;
         }
-        
+
         if(GetSessionDataManager().gender.toLowerCase() !== gender.toLowerCase())
         {
             setMode(MODE_WRONG_GENDER);
@@ -43,7 +43,7 @@ export const FurnitureMannequinView: FC<{}> = props =>
 
             return;
         }
-        
+
         setMode(MODE_PEER);
     }, [ objectId, gender, clubLevel ]);
 
@@ -141,4 +141,4 @@ export const FurnitureMannequinView: FC<{}> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

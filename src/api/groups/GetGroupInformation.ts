@@ -1,5 +1,5 @@
-import { GroupInformationComposer } from '@nitrots/nitro-renderer';
-import { SendMessageComposer } from '..';
+import { GroupInformationComposer } from '@orion/nitro-renderer';
+import { SendMessageComposer } from '../nitro';
 
 export function GetGroupInformation(groupId: number): void
 {

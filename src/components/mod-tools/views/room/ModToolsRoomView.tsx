@@ -1,6 +1,6 @@
-import { GetModeratorRoomInfoMessageComposer, ModerateRoomMessageComposer, ModeratorActionMessageComposer, ModeratorRoomInfoEvent } from '@nitrots/nitro-renderer';
+import { CreateLinkEvent, GetModeratorRoomInfoMessageComposer, ModerateRoomMessageComposer, ModeratorActionMessageComposer, ModeratorRoomInfoEvent } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
-import { CreateLinkEvent, SendMessageComposer, TryVisitRoom } from '../../../../api';
+import { SendMessageComposer, TryVisitRoom } from '../../../../api';
 import { Button, Column, DraggableWindowPosition, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
 import { useMessageEvent } from '../../../../hooks';
 
@@ -44,7 +44,7 @@ export const ModToolsRoomView: FC<ModToolsRoomViewProps> = props =>
                 SendMessageComposer(new ModerateRoomMessageComposer(roomId, lockRoom ? 1 : 0, changeRoomName ? 1 : 0, kickUsers ? 1 : 0));
                 return;
         }
-    }
+    };
 
     useMessageEvent<ModeratorRoomInfoEvent>(ModeratorRoomInfoEvent, event =>
     {
@@ -63,7 +63,7 @@ export const ModToolsRoomView: FC<ModToolsRoomViewProps> = props =>
     useEffect(() =>
     {
         if(infoRequested) return;
-        
+
         SendMessageComposer(new GetModeratorRoomInfoMessageComposer(roomId));
         setInfoRequested(true);
     }, [ roomId, infoRequested, setInfoRequested ]);
@@ -114,4 +114,4 @@ export const ModToolsRoomView: FC<ModToolsRoomViewProps> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

@@ -1,3 +1,3 @@
-import { NitroVersion } from '@nitrots/nitro-renderer';
+import { NitroVersion } from '@orion/nitro-renderer';
 
 export const GetRendererVersion = () => NitroVersion.RENDERER_VERSION;

@@ -1,4 +1,4 @@
-import { CommunityGoalHallOfFameData, CommunityGoalHallOfFameMessageEvent, GetCommunityGoalHallOfFameMessageComposer } from '@nitrots/nitro-renderer';
+import { CommunityGoalHallOfFameData, CommunityGoalHallOfFameMessageEvent, GetCommunityGoalHallOfFameMessageComposer } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../../../../api';
 import { useMessageEvent } from '../../../../../hooks';
@@ -19,7 +19,7 @@ export const HallOfFameWidgetView: FC<HallOfFameWidgetViewProps> = props =>
 
     useEffect(() =>
     {
-        const campaign: string = conf ? conf['campaign'] : '';  
+        const campaign: string = conf ? conf['campaign'] : '';
         SendMessageComposer(new GetCommunityGoalHallOfFameMessageComposer(campaign));
     }, [ conf ]);
 
@@ -34,4 +34,4 @@ export const HallOfFameWidgetView: FC<HallOfFameWidgetViewProps> = props =>
             ) }
         </div>
     );
-}
+};

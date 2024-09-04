@@ -1,4 +1,4 @@
-import { GetTickerTime, IFurnitureItemData, IObjectData } from '@nitrots/nitro-renderer';
+import { GetTickerTime, IFurnitureItemData, IObjectData } from '@orion/nitro-renderer';
 import { IFurnitureItem } from './IFurnitureItem';
 
 export class FurnitureItem implements IFurnitureItem
@@ -29,7 +29,7 @@ export class FurnitureItem implements IFurnitureItem
     constructor(parser: IFurnitureItemData)
     {
         if(!parser) return;
-        
+
         this._locked = false;
         this._id = parser.itemId;
         this._type = parser.spriteId;

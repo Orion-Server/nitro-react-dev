@@ -1,4 +1,4 @@
-import { RoomFilterSettingsMessageEvent } from '@nitrots/nitro-renderer';
+import { RoomFilterSettingsMessageEvent } from '@orion/nitro-renderer';
 import { useState } from 'react';
 import { useMessageEvent } from '../../events';
 
@@ -18,6 +18,6 @@ const useFilterWordsWidgetState = () =>
     });
 
     return { wordsFilter, isVisible, setWordsFilter, onClose };
-}
+};
 
 export const useFilterWordsWidget = useFilterWordsWidgetState;

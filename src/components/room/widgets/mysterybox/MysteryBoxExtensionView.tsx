@@ -1,9 +1,9 @@
-import { MysteryBoxKeysUpdateEvent } from '@nitrots/nitro-renderer';
+import { MysteryBoxKeysUpdateEvent } from '@orion/nitro-renderer';
 import { FC, useState } from 'react';
 import { FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { ColorUtils, LocalizeText } from '../../../../api';
 import { Base, Column, Flex, LayoutGridItem, Text } from '../../../../common';
-import { useSessionDataManagerEvent } from '../../../../hooks';
+import { useNitroEvent } from '../../../../hooks';
 
 const colorMap = {
     'purple': 9452386,
@@ -14,7 +14,7 @@ const colorMap = {
     'orange': 10841125,
     'turquoise': 2661026,
     'red': 10104881
-}
+};
 
 export const MysteryBoxExtensionView: FC<{}> = props =>
 {
@@ -22,7 +22,7 @@ export const MysteryBoxExtensionView: FC<{}> = props =>
     const [ keyColor, setKeyColor ] = useState<string>('');
     const [ boxColor, setBoxColor ] = useState<string>('');
 
-    useSessionDataManagerEvent<MysteryBoxKeysUpdateEvent>(MysteryBoxKeysUpdateEvent.MYSTERY_BOX_KEYS_UPDATE, event =>
+    useNitroEvent<MysteryBoxKeysUpdateEvent>(MysteryBoxKeysUpdateEvent.MYSTERY_BOX_KEYS_UPDATE, event =>
     {
         setKeyColor(event.keyColor);
         setBoxColor(event.boxColor);
@@ -33,7 +33,7 @@ export const MysteryBoxExtensionView: FC<{}> = props =>
         const colorInt = colorMap[color];
 
         return ColorUtils.int2rgb(colorInt);
-    }
+    };
 
     if(keyColor === '' && boxColor === '') return null;
 
@@ -64,4 +64,4 @@ export const MysteryBoxExtensionView: FC<{}> = props =>
             </Column>
         </Base>
     );
-}
+};

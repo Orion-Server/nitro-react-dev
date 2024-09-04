@@ -1,5 +1,6 @@
+import { CreateLinkEvent } from '@orion/nitro-renderer';
 import { FC } from 'react';
-import { attemptItemPlacement, CreateLinkEvent, LocalizeText } from '../../../../api';
+import { attemptItemPlacement, LocalizeText } from '../../../../api';
 import { Button, Column, Flex, LayoutGiftTagView, LayoutImage, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
 import { useFurniturePresentWidget, useInventoryFurni } from '../../../../hooks';
 
@@ -17,7 +18,7 @@ export const FurnitureGiftOpeningView: FC<{}> = props =>
         if(groupItem) attemptItemPlacement(groupItem);
 
         onClose();
-    }
+    };
 
     return (
         <NitroCardView className="nitro-gift-opening" theme="primary-slim">
@@ -69,4 +70,4 @@ export const FurnitureGiftOpeningView: FC<{}> = props =>
             </NitroCardContentView>
         </NitroCardView>
     );
-}
+};

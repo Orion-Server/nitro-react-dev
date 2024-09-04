@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from 'react';
-import { GetConfiguration, LocalizeText, WiredFurniType, WIRED_STRING_DELIMETER } from '../../../../api';
+import { GetConfigurationValue, LocalizeText, WIRED_STRING_DELIMETER, WiredFurniType } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredActionBaseView } from './WiredActionBaseView';
@@ -15,15 +15,15 @@ export const WiredActionBotTalkView: FC<{}> = props =>
     {
         setStringParam(botName + WIRED_STRING_DELIMETER + message);
         setIntParams([ talkMode ]);
-    }
+    };
 
     useEffect(() =>
     {
         const data = trigger.stringData.split(WIRED_STRING_DELIMETER);
-        
+
         if(data.length > 0) setBotName(data[0]);
         if(data.length > 1) setMessage(data[1].length > 0 ? data[1] : '');
-    
+
         setTalkMode((trigger.intData.length > 0) ? trigger.intData[0] : 0);
     }, [ trigger ]);
 
@@ -35,7 +35,7 @@ export const WiredActionBotTalkView: FC<{}> = props =>
             </Column>
             <Column gap={ 1 }>
                 <Text bold>{ LocalizeText('wiredfurni.params.message') }</Text>
-                <input type="text" className="form-control form-control-sm" maxLength={ GetConfiguration<number>('wired.action.bot.talk.max.length', 64) } value={ message } onChange={ event => setMessage(event.target.value) } />
+                <input type="text" className="form-control form-control-sm" maxLength={ GetConfigurationValue<number>('wired.action.bot.talk.max.length', 64) } value={ message } onChange={ event => setMessage(event.target.value) } />
             </Column>
             <Column gap={ 1 }>
                 <Flex alignItems="center" gap={ 1 }>
@@ -49,4 +49,4 @@ export const WiredActionBotTalkView: FC<{}> = props =>
             </Column>
         </WiredActionBaseView>
     );
-}
+};

@@ -1,4 +1,4 @@
-import { CatalogGroupsComposer } from '@nitrots/nitro-renderer';
+import { CatalogGroupsComposer } from '@orion/nitro-renderer';
 import { FC, useEffect, useState } from 'react';
 import { SendMessageComposer } from '../../../../../api';
 import { Base, Column, Flex, Grid, Text } from '../../../../../common';
@@ -20,7 +20,7 @@ export const CatalogLayouGuildForumView: FC<CatalogLayoutProps> = props =>
     {
         SendMessageComposer(new CatalogGroupsComposer());
     }, [ page ]);
-    
+
     return (
         <>
             <CatalogFirstProductSelectorWidgetView />
@@ -46,4 +46,4 @@ export const CatalogLayouGuildForumView: FC<CatalogLayoutProps> = props =>
             </Grid>
         </>
     );
-}
+};
