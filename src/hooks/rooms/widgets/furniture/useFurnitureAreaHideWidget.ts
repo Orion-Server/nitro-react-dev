@@ -1,6 +1,6 @@
-import { GetRoomEngine, RoomAreaSelectionManager, RoomEngineAreaHideStateEvent, RoomEngineTriggerWidgetEvent, RoomObjectVariable } from '@orion/nitro-renderer';
+import { AreaHideUpdateMessageComposer, GetRoomEngine, RoomEngineTriggerWidgetEvent, RoomObjectVariable, ToggleAreaHideMessageComposer } from '@orion/nitro-renderer';
 import { useEffect, useState } from 'react';
-import { CanManipulateFurniture } from '../../../../api';
+import { CanManipulateFurniture, SendMessageComposer } from '../../../../api';
 import { useNitroEvent } from '../../../events';
 import { useRoom } from '../../useRoom';
 
@@ -14,6 +14,7 @@ const useFurnitureAreaHideWidgetState = () =>
     const [ width, setWidth ] = useState<number>(0);
     const [ length, setLength ] = useState<number>(0);
     const [ invisibility, setInvisibility ] = useState<boolean>(false);
+    const [ selectionButtonDisabled, setSelectionButtonDisabled ] = useState<boolean>(false);
     const [ wallItems, setWallItems ] = useState<boolean>(false);
     const [ inverted, setInverted ] = useState<boolean>(false);
     const { roomSession = null } = useRoom();
@@ -30,9 +31,26 @@ const useFurnitureAreaHideWidgetState = () =>
         setInvisibility(false);
         setWallItems(false);
         setInverted(false);
+        setSelectionButtonDisabled(false);
 
         GetRoomEngine().areaSelectionManager.deactivate();
     };
+
+    const onInteract = () => {
+        setIsOn(!isOn);
+
+        SendMessageComposer(new ToggleAreaHideMessageComposer(objectId));
+    }
+
+    const onSelectionButtonClicked = () => {
+        GetRoomEngine().areaSelectionManager.startSelecting()
+        setSelectionButtonDisabled(true);
+    }
+
+    const onClearButtonClicked = () => {
+        GetRoomEngine().areaSelectionManager.clearHighlight()
+        setSelectionButtonDisabled(false);
+    }
 
     useNitroEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_AREA_HIDE, event =>
     {
@@ -55,13 +73,6 @@ const useFurnitureAreaHideWidgetState = () =>
         setInverted(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_INVERT) === 1);
     });
 
-    useNitroEvent<RoomEngineAreaHideStateEvent>(RoomEngineAreaHideStateEvent.UPDATE_STATE_AREA_HIDE, event =>
-    {
-        setObjectId(event.objectId);
-        setCategory(event.category);
-        setIsOn(event.isOn);
-    });
-
     useEffect(() =>
     {
         if(objectId === -1) return;
@@ -74,9 +85,12 @@ const useFurnitureAreaHideWidgetState = () =>
                 setRootY(rootY);
                 setWidth(width);
                 setLength(height);
+                setSelectionButtonDisabled(false);
+
+                SendMessageComposer(new AreaHideUpdateMessageComposer(objectId, rootX, rootY, width, height, inverted, "model"));
             };
 
-            if(GetRoomEngine().areaSelectionManager.activate(callback, RoomAreaSelectionManager.HIGHLIGHT_BLUE))
+            if(GetRoomEngine().areaSelectionManager.activate(callback))
             {
                 GetRoomEngine().areaSelectionManager.setHighlight(rootX, rootY, width, length);
             }
@@ -87,7 +101,7 @@ const useFurnitureAreaHideWidgetState = () =>
         }
     }, [ objectId, isOn, rootX, rootY, width, length ]);
 
-    return { objectId, category, isOn, setIsOn, rootX, setRootX, rootY, setRootY, width, setWidth, length, setLength, invisibility, setInvisibility, wallItems, setWallItems, inverted, setInverted, onClose };
+    return { objectId, category, isOn, setIsOn, rootX, setRootX, rootY, setRootY, width, setWidth, length, setLength, invisibility, setInvisibility, wallItems, setWallItems, inverted, setInverted, onClose, onInteract, selectionButtonDisabled, onSelectionButtonClicked, onClearButtonClicked };
 };
 
 export const useFurnitureAreaHideWidget = useFurnitureAreaHideWidgetState;

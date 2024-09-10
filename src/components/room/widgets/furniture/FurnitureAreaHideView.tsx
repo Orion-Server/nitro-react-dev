@@ -1,4 +1,3 @@
-import { GetRoomEngine } from '@orion/nitro-renderer';
 import { FC } from 'react';
 import { LocalizeText } from '../../../../api';
 import { Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
@@ -6,7 +5,7 @@ import { useFurnitureAreaHideWidget } from '../../../../hooks';
 
 export const FurnitureAreaHideView: FC<{}> = props =>
 {
-    const { objectId = -1, isOn, setIsOn, wallItems, setWallItems, inverted, setInverted, invisibility, setInvisibility, onClose = null } = useFurnitureAreaHideWidget();
+    const { objectId = -1, isOn, setIsOn, wallItems, setWallItems, inverted, setInverted, invisibility, setInvisibility, onClose = null, onInteract = null, onSelectionButtonClicked, selectionButtonDisabled, onClearButtonClicked } = useFurnitureAreaHideWidget();
 
     if(objectId === -1) return null;
 
@@ -17,13 +16,13 @@ export const FurnitureAreaHideView: FC<{}> = props =>
                 <Column gap={ 2 }>
                     <Column gap={ 1 }>
                         <Text bold>{ LocalizeText('wiredfurni.params.area_selection') }</Text>
-                        <Text bold>{ LocalizeText('wiredfurni.params.area_selection.info') }</Text>
+                        <Text>{ LocalizeText('wiredfurni.params.area_selection.info') }</Text>
                     </Column>
                     <Flex gap={ 1 }>
-                        <Button fullWidth variant="primary" onClick={ event => GetRoomEngine().areaSelectionManager.startSelecting() }>
+                        <Button disabled={ selectionButtonDisabled || isOn } fullWidth variant="primary" onClick={ event => onSelectionButtonClicked() }>
                             { LocalizeText('wiredfurni.params.area_selection.select') }
                         </Button>
-                        <Button fullWidth variant="primary" onClick={ event => GetRoomEngine().areaSelectionManager.clearHighlight() }>
+                        <Button disabled={ isOn } fullWidth variant="primary" onClick={ event => onClearButtonClicked() }>
                             { LocalizeText('wiredfurni.params.area_selection.clear') }
                         </Button>
                     </Flex>
@@ -49,7 +48,7 @@ export const FurnitureAreaHideView: FC<{}> = props =>
                         </Column>
                     </Flex>
                 </Column>
-                <Button fullWidth variant="primary">
+                <Button onClick={ event => onInteract() } fullWidth variant={ isOn ? "danger" : "success" }>
                     { LocalizeText(isOn ? 'widget.dimmer.button.off' : 'widget.dimmer.button.on') }
                 </Button>
             </NitroCardContentView>
