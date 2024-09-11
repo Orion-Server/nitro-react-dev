@@ -13,9 +13,9 @@ const useFurnitureAreaHideWidgetState = () =>
     const [ rootY, setRootY ] = useState<number>(0);
     const [ width, setWidth ] = useState<number>(0);
     const [ length, setLength ] = useState<number>(0);
-    const [ invisibility, setInvisibility ] = useState<boolean>(false);
+    const [ walkable, setWalkable ] = useState<boolean>(false);
     const [ selectionButtonDisabled, setSelectionButtonDisabled ] = useState<boolean>(false);
-    const [ wallItems, setWallItems ] = useState<boolean>(false);
+    const [ hideItems, setHideItems ] = useState<boolean>(false);
     const [ inverted, setInverted ] = useState<boolean>(false);
     const { roomSession = null } = useRoom();
 
@@ -28,8 +28,8 @@ const useFurnitureAreaHideWidgetState = () =>
         setRootY(0);
         setWidth(0);
         setLength(0);
-        setInvisibility(false);
-        setWallItems(false);
+        setHideItems(false);
+        setWalkable(false);
         setInverted(false);
         setSelectionButtonDisabled(false);
 
@@ -52,6 +52,28 @@ const useFurnitureAreaHideWidgetState = () =>
         setSelectionButtonDisabled(false);
     }
 
+    const onCheckboxOptionChanged = (state: string, value: boolean) => {
+        if(objectId === -1 || isOn) return;
+
+        switch(state) {
+            case 'hideItems':
+                setHideItems(value);
+                break;
+            case 'walkable':
+                setWalkable(value);
+                break;
+            case 'inverted':
+                setInverted(value);
+                break;
+        }
+
+        const getCorrectValue = (targetState: string, defaultValue: boolean): number => targetState === state ? (value ? 1 : 0) : (defaultValue ? 1 : 0);
+
+        SendMessageComposer(new AreaHideUpdateMessageComposer(
+            objectId, rootX, rootY, width, length, getCorrectValue('hideItems', hideItems), getCorrectValue('walkable', walkable), getCorrectValue('inverted', inverted)
+        ));
+    }
+
     useNitroEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_AREA_HIDE, event =>
     {
         if(!CanManipulateFurniture(roomSession, event.objectId, event.category)) return;
@@ -68,8 +90,8 @@ const useFurnitureAreaHideWidgetState = () =>
         setRootY(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_ROOT_Y) ?? 0);
         setWidth(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WIDTH) ?? 0);
         setLength(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_LENGTH) ?? 0);
-        setInvisibility(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_INVISIBILITY) === 1);
-        setWallItems(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WALL_ITEMS) === 1);
+        setHideItems(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_HIDE_ITEMS) === 1);
+        setWalkable(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WALKABLE) === 1);
         setInverted(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_INVERT) === 1);
     });
 
@@ -87,7 +109,7 @@ const useFurnitureAreaHideWidgetState = () =>
                 setLength(height);
                 setSelectionButtonDisabled(false);
 
-                SendMessageComposer(new AreaHideUpdateMessageComposer(objectId, rootX, rootY, width, height, inverted, "model"));
+                SendMessageComposer(new AreaHideUpdateMessageComposer(objectId, rootX, rootY, width, height, hideItems ? 1 : 0, walkable ? 1 : 0, inverted ? 1 : 0));
             };
 
             if(GetRoomEngine().areaSelectionManager.activate(callback))
@@ -101,7 +123,7 @@ const useFurnitureAreaHideWidgetState = () =>
         }
     }, [ objectId, isOn, rootX, rootY, width, length ]);
 
-    return { objectId, category, isOn, setIsOn, rootX, setRootX, rootY, setRootY, width, setWidth, length, setLength, invisibility, setInvisibility, wallItems, setWallItems, inverted, setInverted, onClose, onInteract, selectionButtonDisabled, onSelectionButtonClicked, onClearButtonClicked };
+    return { objectId, category, isOn, setIsOn, rootX, setRootX, rootY, setRootY, width, setWidth, length, setLength, walkable, setWalkable, hideItems, setHideItems, inverted, setInverted, onClose, onInteract, selectionButtonDisabled, onSelectionButtonClicked, onClearButtonClicked, onCheckboxOptionChanged };
 };
 
 export const useFurnitureAreaHideWidget = useFurnitureAreaHideWidgetState;
