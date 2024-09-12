@@ -74,25 +74,35 @@ const useFurnitureAreaHideWidgetState = () =>
         ));
     }
 
-    useNitroEvent<RoomEngineTriggerWidgetEvent>(RoomEngineTriggerWidgetEvent.REQUEST_AREA_HIDE, event =>
+    useNitroEvent<RoomEngineTriggerWidgetEvent>([
+        RoomEngineTriggerWidgetEvent.REQUEST_AREA_HIDE,
+        RoomEngineTriggerWidgetEvent.CLOSE_FURNI_CONTEXT_MENU
+    ], event =>
     {
-        if(!CanManipulateFurniture(roomSession, event.objectId, event.category)) return;
+        switch (event.type) {
+            case RoomEngineTriggerWidgetEvent.REQUEST_AREA_HIDE:
+                if(!CanManipulateFurniture(roomSession, event.objectId, event.category)) return;
 
-        setObjectId(event.objectId);
-        setCategory(event.category);
+                setObjectId(event.objectId);
+                setCategory(event.category);
 
-        const roomObject = GetRoomEngine().getRoomObject(event.roomId, event.objectId, event.category);
+                const roomObject = GetRoomEngine().getRoomObject(event.roomId, event.objectId, event.category);
 
-        const model = roomObject.model;
+                const model = roomObject.model;
 
-        setIsOn(roomObject.getState(0) === 1);
-        setRootX(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_ROOT_X) ?? 0);
-        setRootY(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_ROOT_Y) ?? 0);
-        setWidth(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WIDTH) ?? 0);
-        setLength(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_LENGTH) ?? 0);
-        setHideItems(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_HIDE_ITEMS) === 1);
-        setWalkable(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WALKABLE) === 1);
-        setInverted(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_INVERT) === 1);
+                setIsOn(roomObject.getState(0) === 1);
+                setRootX(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_ROOT_X) ?? 0);
+                setRootY(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_ROOT_Y) ?? 0);
+                setWidth(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WIDTH) ?? 0);
+                setLength(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_LENGTH) ?? 0);
+                setHideItems(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_HIDE_ITEMS) === 1);
+                setWalkable(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WALKABLE) === 1);
+                setInverted(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_INVERT) === 1);
+                return;
+            case RoomEngineTriggerWidgetEvent.CLOSE_FURNI_CONTEXT_MENU:
+                if(event.objectId === objectId) onClose();
+                return;
+        }
     });
 
     useEffect(() =>
