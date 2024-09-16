@@ -146,7 +146,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
             }
         }
 
-        if(godMode)
+        if(godMode && roomSession)
         {
             const roomObject = GetRoomEngine().getRoomObject(roomSession.roomId, avatarInfo.id, (avatarInfo.isWallItem) ? RoomObjectCategory.WALL : RoomObjectCategory.FLOOR);
 
@@ -324,7 +324,7 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
         return stringDataType.getValue(2);
     }, [ avatarInfo ]);
 
-    if(!avatarInfo) return null;
+    if(!avatarInfo || !roomSession) return null;
 
     return (
         <Column gap={ 1 } alignItems="end">
@@ -347,9 +347,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
                                 <div className="position-absolute end-0">
                                     <LayoutRarityLevelView level={ avatarInfo.stuffData.rarityLevel } />
                                 </div> }
-                            <Flex fullWidth center>
+                            { roomSession && <Flex fullWidth center>
                                 <LayoutRoomObjectImageView roomId={ roomSession.roomId } objectId={ avatarInfo.id } category={ avatarInfo.category } />
-                            </Flex>
+                            </Flex> }
                         </Flex>
                         <hr className="m-0" />
                     </Column>

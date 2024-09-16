@@ -99,9 +99,6 @@ const useFurnitureAreaHideWidgetState = () =>
                 setWalkable(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_WALKABLE) === 1);
                 setInverted(model.getValue<number>(RoomObjectVariable.FURNITURE_AREA_HIDE_INVERT) === 1);
                 return;
-            case RoomEngineTriggerWidgetEvent.CLOSE_FURNI_CONTEXT_MENU:
-                if(event.objectId === objectId) onClose();
-                return;
         }
     });
 
