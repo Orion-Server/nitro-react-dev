@@ -24,6 +24,7 @@ import { WiredActionResetView } from './WiredActionResetView';
 import { WiredActionSetFurniStateToView } from './WiredActionSetFurniStateToView';
 import { WiredActionTeleportView } from './WiredActionTeleportView';
 import { WiredActionToggleFurniStateView } from './WiredActionToggleFurniStateView';
+import { WiredActionToggleFurniStateRandomlyView } from './WiredActionToggleFurniStateRandomlyView';
 
 export const WiredActionLayoutView = (code: number) =>
 {
@@ -79,6 +80,9 @@ export const WiredActionLayoutView = (code: number) =>
             return <WiredActionTeleportView />;
         case WiredActionLayoutCode.TOGGLE_FURNI_STATE:
             return <WiredActionToggleFurniStateView />;
+
+        case WiredActionLayoutCode.TOGGLE_TO_RANDOM_STATE:
+            return <WiredActionToggleFurniStateRandomlyView />;
     }
 
     return null;

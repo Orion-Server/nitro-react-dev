@@ -16,7 +16,7 @@
 
 .nitro-alert {
     min-height: 150px;
-    max-height: 350px;
+    max-height: 550px;
 
     .notification-frank {
         background-image: url('@/assets/images/notifications/frank.gif');
@@ -38,7 +38,7 @@
 
     &.nitro-alert-moderation,
     &.nitro-alert-alert {
-        width: 250px;
+        min-width: 250px;
         .notification-text {
             min-width: 225px;
         }
