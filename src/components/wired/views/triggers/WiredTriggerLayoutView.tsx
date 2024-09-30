@@ -13,6 +13,7 @@ import { WiredTriggeExecutePeriodicallyView } from './WiredTriggerExecutePeriodi
 import { WiredTriggerFurniClicked } from './WiredTriggerFurniClicked';
 import { WiredTriggerGameEndsView } from './WiredTriggerGameEndsView';
 import { WiredTriggerGameStartsView } from './WiredTriggerGameStartsView';
+import { WiredTriggerItemStateUpdated } from './WiredTriggerItemStateUpdated';
 import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 
@@ -24,6 +25,8 @@ export const WiredTriggerLayoutView = (code: number) =>
             return <WiredTriggerAvatarLeavesRoomView />;
         case WiredTriggerLayout.FURNI_CLICKED:
             return <WiredTriggerFurniClicked />;
+        case WiredTriggerLayout.ITEM_STATE_UPDATED:
+            return <WiredTriggerItemStateUpdated />;
 
         case WiredTriggerLayout.AVATAR_ENTERS_ROOM:
             return <WiredTriggerAvatarEnterRoomView />;
