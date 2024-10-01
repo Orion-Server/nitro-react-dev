@@ -133,8 +133,6 @@ const useChatInputWidgetState = () =>
                         },
                         null, null, null, LocalizeText('generic.alert.title'));
                     }
-
-                    console.log("passou aqui fora do if")
                     return null;
                 case ':ejectall':
                     if (roomSession.isRoomOwner || GetSessionDataManager().isModerator || roomSession.controllerLevel >= RoomControllerLevel.GUEST)
