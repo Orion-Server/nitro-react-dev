@@ -9,15 +9,17 @@ export const WiredActionSetFurniStateToView: FC<{}> = props =>
     const [ stateFlag, setStateFlag ] = useState(0);
     const [ directionFlag, setDirectionFlag ] = useState(0);
     const [ positionFlag, setPositionFlag ] = useState(0);
+    const [ heightFlag, setHeightFlag ] = useState(0);
     const { trigger = null, setIntParams = null } = useWired();
 
-    const save = () => setIntParams([ stateFlag, directionFlag, positionFlag ]);
+    const save = () => setIntParams([ stateFlag, directionFlag, positionFlag, heightFlag ]);
 
     useEffect(() =>
     {
         setStateFlag(trigger.getBoolean(0) ? 1 : 0);
         setDirectionFlag(trigger.getBoolean(1) ? 1 : 0);
         setPositionFlag(trigger.getBoolean(2) ? 1 : 0);
+        setHeightFlag(trigger.getBoolean(3) ? 1 : 0);
     }, [ trigger ]);
 
     return (
@@ -35,6 +37,10 @@ export const WiredActionSetFurniStateToView: FC<{}> = props =>
                 <Flex alignItems="center" gap={ 1 }>
                     <input className="form-check-input" type="checkbox" id="positionFlag" checked={ !!positionFlag } onChange={ event => setPositionFlag(event.target.checked ? 1 : 0) } />
                     <Text>{ LocalizeText('wiredfurni.params.condition.position') }</Text>
+                </Flex>
+                <Flex alignItems="center" gap={ 1 }>
+                    <input className="form-check-input" type="checkbox" id="heightFlag" checked={ !!heightFlag } onChange={ event => setHeightFlag(event.target.checked ? 1 : 0) } />
+                    <Text>{ LocalizeText('wiredfurni.params.condition.height') }</Text>
                 </Flex>
             </Column>
         </WiredActionBaseView>

@@ -18,4 +18,5 @@ export class WiredTriggerLayout
     public static AVATAR_LEAVES_ROOM: number = 15;
     public static FURNI_CLICKED: number = 16;
     public static ITEM_STATE_UPDATED: number = 17;
+    public static USER_PERFORMS_ACTION: number = 18;
 }

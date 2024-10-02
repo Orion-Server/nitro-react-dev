@@ -366,9 +366,9 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
                         </Flex>
                         { (avatarInfo.purchaseOfferId > 0) &&
                             <Flex>
-                                <Text variant="white" small underline pointer onClick={ event => processButtonAction('buy_one') }>
+                                <Button variant="white" size="sm" onClick={ event => processButtonAction('buy_one') }>
                                     { LocalizeText('infostand.button.buy') }
-                                </Text>
+                                </Button>
                             </Flex> }
                     </Column>
                     { (isJukeBox || isSongDisk) &&
