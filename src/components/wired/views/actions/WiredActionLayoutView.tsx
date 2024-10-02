@@ -13,6 +13,7 @@ import { WiredActionFleeView } from './WiredActionFleeView';
 import { WiredActionGiveRewardView } from './WiredActionGiveRewardView';
 import { WiredActionGiveScoreToPredefinedTeamView } from './WiredActionGiveScoreToPredefinedTeamView';
 import { WiredActionGiveScoreView } from './WiredActionGiveScoreView';
+import { WiredActionItemAltitude } from './WiredActionItemAltitude';
 import { WiredActionJoinTeamView } from './WiredActionJoinTeamView';
 import { WiredActionKickFromRoomView } from './WiredActionKickFromRoomView';
 import { WiredActionLeaveTeamView } from './WiredActionLeaveTeamView';
@@ -86,6 +87,8 @@ export const WiredActionLayoutView = (code: number) =>
             return <WiredActionToggleFurniStateRandomlyView />;
         case WiredActionLayoutCode.USER_TO_ITEM:
             return <WiredActionUserToItem />;
+        case WiredActionLayoutCode.ITEM_ALTITUDE:
+            return <WiredActionItemAltitude />;
     }
 
     return null;

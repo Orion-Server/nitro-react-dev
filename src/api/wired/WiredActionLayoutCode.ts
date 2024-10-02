@@ -28,4 +28,5 @@ export class WiredActionLayoutCode
     public static BOT_TALK_DIRECT_TO_AVTR: number = 27;
 
     public static USER_TO_ITEM: number = 28;
+    public static ITEM_ALTITUDE: number = 29;
 }
