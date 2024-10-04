@@ -4,4 +4,6 @@ export class WiredAddonLayout
     public static INEDITED_ACTION: number = 1;
     public static ANIMATION_TIME: number = 2;
     public static CARRY_HABBOS: number = 3;
+    public static CANCEL_ANIMATION_TIME: number = 4;
+    public static CONDITIONS_EVAL: number = 5;
 }

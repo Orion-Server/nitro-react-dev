@@ -3,6 +3,8 @@ import { WiredAddonAnimationTime } from './WiredAddonAnimationTime';
 import { WiredAddonIneditedActionView } from './WiredAddonIneditedActionView';
 import { WiredAddonRandomActionView } from './WiredAddonRandomActionView';
 import { WiredAddonCarryHabbos } from './WiredAddonCarryHabbos';
+import { WiredAddonCancelAnimationTime } from './WiredAddonCancelAnimationTime';
+import { WiredAddonConditionsEvalView } from './WiredAddonConditionsEvalView';
 
 export const WiredAddonLayoutView = (code: number) =>
 {
@@ -16,6 +18,12 @@ export const WiredAddonLayoutView = (code: number) =>
             return <WiredAddonAnimationTime />;
         case WiredAddonLayout.CARRY_HABBOS:
             return <WiredAddonCarryHabbos />;
+        case WiredAddonLayout.CANCEL_ANIMATION_TIME:
+            return <WiredAddonCancelAnimationTime />;
+        case WiredAddonLayout.CANCEL_ANIMATION_TIME:
+            return <WiredAddonCancelAnimationTime />;
+        case WiredAddonLayout.CONDITIONS_EVAL:
+            return <WiredAddonConditionsEvalView />;
     }
 
     return null;
