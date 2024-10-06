@@ -27,6 +27,8 @@ import { WiredActionTeleportView } from './WiredActionTeleportView';
 import { WiredActionToggleFurniStateRandomlyView } from './WiredActionToggleFurniStateRandomlyView';
 import { WiredActionToggleFurniStateView } from './WiredActionToggleFurniStateView';
 import { WiredActionUserToItem } from './WiredActionUserToItem';
+import { WiredActionFreezeUserView } from './WiredActionFreezeUserView';
+import { WiredActionUnfreezeUserView } from './WiredActionUnfreezeUserView';
 
 export const WiredActionLayoutView = (code: number) =>
 {
@@ -89,6 +91,10 @@ export const WiredActionLayoutView = (code: number) =>
             return <WiredActionUserToItem />;
         case WiredActionLayoutCode.ITEM_ALTITUDE:
             return <WiredActionItemAltitude />;
+        case WiredActionLayoutCode.FREEZE_USER:
+            return <WiredActionFreezeUserView />;
+        case WiredActionLayoutCode.UNFREEZE_USER:
+            return <WiredActionUnfreezeUserView />;
     }
 
     return null;

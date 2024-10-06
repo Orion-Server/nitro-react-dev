@@ -29,4 +29,6 @@ export class WiredActionLayoutCode
 
     public static USER_TO_ITEM: number = 28;
     public static ITEM_ALTITUDE: number = 29;
+    public static FREEZE_USER: number = 30;
+    public static UNFREEZE_USER: number = 31;
 }
