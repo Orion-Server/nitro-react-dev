@@ -6,4 +6,5 @@ export class WiredAddonLayout
     public static CARRY_HABBOS: number = 3;
     public static CANCEL_ANIMATION_TIME: number = 4;
     public static CONDITIONS_EVAL: number = 5;
+    public static EXECUTION_LIMIT: number = 6;
 }

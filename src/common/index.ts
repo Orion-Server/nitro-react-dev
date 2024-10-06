@@ -7,6 +7,7 @@ export * from './Flex';
 export * from './FormGroup';
 export * from './Grid';
 export * from './GridContext';
+export * from './WiredAdvancedSlider';
 export * from './HorizontalRule';
 export * from './InfiniteGrid';
 export * from './InfiniteScroll';

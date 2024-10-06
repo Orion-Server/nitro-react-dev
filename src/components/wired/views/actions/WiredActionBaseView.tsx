@@ -1,5 +1,5 @@
 import { WiredActionDefinition } from '@orion/nitro-renderer';
-import { FC, PropsWithChildren, useEffect } from 'react';
+import { FC, PropsWithChildren, ReactNode, useEffect } from 'react';
 import ReactSlider from 'react-slider';
 import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../api';
 import { Column, Text } from '../../../../common';
@@ -9,13 +9,14 @@ import { WiredBaseView } from '../WiredBaseView';
 export interface WiredActionBaseViewProps
 {
     hasSpecialInput: boolean;
+    advancedSettings?: ReactNode;
     requiresFurni: number;
     save: () => void;
 }
 
 export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>> = props =>
 {
-    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null } = props;
+    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null, advancedSettings = null } = props;
     const { trigger = null, actionDelay = 0, setActionDelay = null } = useWired();
 
     useEffect(() =>
@@ -24,18 +25,25 @@ export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>
     }, [ trigger, setActionDelay ]);
 
     return (
-        <WiredBaseView wiredType="action" requiresFurni={ requiresFurni } save={ save } hasSpecialInput={ hasSpecialInput }>
+        <WiredBaseView
+            wiredType="action"
+            requiresFurni={ requiresFurni }
+            save={ save }
+            hasSpecialInput={ hasSpecialInput }
+            advancedSettings={ advancedSettings }
+            extraContent={
+                <Column>
+                    <Text bold>{ LocalizeText('wiredfurni.params.delay', [ 'seconds' ], [ GetWiredTimeLocale(actionDelay) ]) }</Text>
+                    <ReactSlider
+                        className={ 'nitro-slider' }
+                        min={ 0 }
+                        max={ 20 }
+                        value={ actionDelay }
+                        onChange={ event => setActionDelay(event) } />
+                </Column>
+            }
+        >
             { children }
-            { !!children && <hr className="m-0 bg-dark" /> }
-            <Column>
-                <Text bold>{ LocalizeText('wiredfurni.params.delay', [ 'seconds' ], [ GetWiredTimeLocale(actionDelay) ]) }</Text>
-                <ReactSlider
-                    className={ 'nitro-slider' }
-                    min={ 0 }
-                    max={ 20 }
-                    value={ actionDelay }
-                    onChange={ event => setActionDelay(event) } />
-            </Column>
         </WiredBaseView>
     );
 };

@@ -5,6 +5,7 @@ import { WiredAddonRandomActionView } from './WiredAddonRandomActionView';
 import { WiredAddonCarryHabbos } from './WiredAddonCarryHabbos';
 import { WiredAddonCancelAnimationTime } from './WiredAddonCancelAnimationTime';
 import { WiredAddonConditionsEvalView } from './WiredAddonConditionsEvalView';
+import { WiredAddonExecutionLimitView } from './WiredAddonExecutionLimitView';
 
 export const WiredAddonLayoutView = (code: number) =>
 {
@@ -24,6 +25,8 @@ export const WiredAddonLayoutView = (code: number) =>
             return <WiredAddonCancelAnimationTime />;
         case WiredAddonLayout.CONDITIONS_EVAL:
             return <WiredAddonConditionsEvalView />;
+        case WiredAddonLayout.EXECUTION_LIMIT:
+            return <WiredAddonExecutionLimitView />;
     }
 
     return null;

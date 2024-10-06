@@ -1,5 +1,5 @@
 import { GetSessionDataManager } from '@orion/nitro-renderer';
-import { FC, PropsWithChildren, useEffect, useState } from 'react';
+import { FC, PropsWithChildren, ReactNode, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType, WiredSelectionVisualizer } from '../../../api';
 import { Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../common';
 import { useWired } from '../../../hooks';
@@ -10,13 +10,15 @@ export interface WiredBaseViewProps
     wiredType: string;
     requiresFurni: number;
     hasSpecialInput: boolean;
+    advancedSettings?: ReactNode;
+    extraContent?: ReactNode;
     save: () => void;
     validate?: () => boolean;
 }
 
 export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
 {
-    const { wiredType = '', requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, validate = null, children = null, hasSpecialInput = false } = props;
+    const { wiredType = '', requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, validate = null, children = null, hasSpecialInput = false, advancedSettings = false, extraContent = null } = props;
     const [ wiredName, setWiredName ] = useState<string>(null);
     const [ wiredDescription, setWiredDescription ] = useState<string>(null);
     const [ needsSave, setNeedsSave ] = useState<boolean>(false);
@@ -104,6 +106,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
                         <hr className="m-0 bg-dark" />
                         <WiredFurniSelectorView />
                     </> }
+                { !!extraContent && <hr className="m-0 bg-dark" /> }
+                { extraContent && extraContent }
+                { advancedSettings && advancedSettings }
                 <Flex alignItems="center" gap={ 1 }>
                     <Button fullWidth variant="success" onClick={ onSave }>{ LocalizeText('wiredfurni.ready') }</Button>
                     <Button fullWidth variant="secondary" onClick={ onClose }>{ LocalizeText('cancel') }</Button>

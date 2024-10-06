@@ -10,6 +10,7 @@ const useWiredState = () =>
 {
     const [ trigger, setTrigger ] = useState<Triggerable>(null);
     const [ intParams, setIntParams ] = useState<number[]>([]);
+    const [ advancedParams, setAdvancedParams ] = useState<number[]>([]);
     const [ stringParam, setStringParam ] = useState<string>('');
     const [ furniIds, setFurniIds ] = useState<number[]>([]);
     const [ actionDelay, setActionDelay ] = useState<number>(0);
@@ -24,22 +25,22 @@ const useWiredState = () =>
 
             if(trigger instanceof WiredActionDefinition)
             {
-                SendMessageComposer(new UpdateActionMessageComposer(trigger.id, intParams, stringParam, furniIds, actionDelay, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateActionMessageComposer(trigger.id, intParams, stringParam, furniIds, actionDelay, trigger.stuffTypeSelectionCode, advancedParams));
             }
 
             else if(trigger instanceof TriggerDefinition)
             {
-                SendMessageComposer(new UpdateTriggerMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateTriggerMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode, advancedParams));
             }
 
             else if(trigger instanceof ConditionDefinition)
             {
-                SendMessageComposer(new UpdateConditionMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateConditionMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode, advancedParams));
             }
 
             else if(trigger instanceof AddonDefinition)
             {
-                SendMessageComposer(new UpdateAddonMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode));
+                SendMessageComposer(new UpdateAddonMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode, advancedParams));
             }
         };
 
@@ -144,10 +145,11 @@ const useWiredState = () =>
                 return [];
             });
             setAllowsFurni(WiredFurniType.STUFF_SELECTION_OPTION_NONE);
+            setAdvancedParams([]);
         };
     }, [ trigger ]);
 
-    return { trigger, setTrigger, intParams, setIntParams, stringParam, setStringParam, furniIds, setFurniIds, actionDelay, setActionDelay, setAllowsFurni, saveWired, selectObjectForWired };
+    return { trigger, setTrigger, intParams, setIntParams, stringParam, setStringParam, furniIds, setFurniIds, actionDelay, setActionDelay, setAllowsFurni, saveWired, selectObjectForWired, advancedParams, setAdvancedParams };
 };
 
 export const useWired = () => useBetween(useWiredState);

@@ -29,6 +29,8 @@ import { WiredActionToggleFurniStateView } from './WiredActionToggleFurniStateVi
 import { WiredActionUserToItem } from './WiredActionUserToItem';
 import { WiredActionFreezeUserView } from './WiredActionFreezeUserView';
 import { WiredActionUnfreezeUserView } from './WiredActionUnfreezeUserView';
+import { WiredActionItemToUser } from './WiredActionItemToUser';
+import { WiredActionItemToItem } from './WiredActionItemToItem';
 
 export const WiredActionLayoutView = (code: number) =>
 {
@@ -95,6 +97,10 @@ export const WiredActionLayoutView = (code: number) =>
             return <WiredActionFreezeUserView />;
         case WiredActionLayoutCode.UNFREEZE_USER:
             return <WiredActionUnfreezeUserView />;
+        case WiredActionLayoutCode.ITEM_TO_USER:
+            return <WiredActionItemToUser />;
+        case WiredActionLayoutCode.ITEM_TO_ITEM:
+            return <WiredActionItemToItem />;
     }
 
     return null;
