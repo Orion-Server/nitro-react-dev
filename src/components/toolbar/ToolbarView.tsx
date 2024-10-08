@@ -75,7 +75,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                         <ToolbarMeView useGuideTool={ useGuideTool } unseenAchievementCount={ getTotalUnseen } setMeExpanded={ setMeExpanded } />
                     </motion.div> }
             </AnimatePresence>
-            <Flex alignItems="center" justifyContent="between" gap={ 2 } className="nitro-toolbar py-1 px-3">
+            <Flex alignItems="center" justifyContent="between" gap={ 2 } className="nitro-toolbar px-3">
                 <Flex gap={ 2 } alignItems="center">
                     <Flex alignItems="center" gap={ 2 }>
                         <Flex center pointer className={ 'navigation-item item-avatar ' + (isMeExpanded ? 'active ' : '') } onClick={ event =>
