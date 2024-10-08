@@ -3,7 +3,7 @@ export class WiredActionLayoutCode
     public static TOGGLE_FURNI_STATE: number = 0;
     public static RESET: number = 1;
     public static SET_FURNI_STATE: number = 3;
-    public static MOVE_FURNI: number = 4;
+    public static MOVE_AND_ROTATE_FURNI: number = 4;
     public static GIVE_SCORE: number = 6;
     public static CHAT: number = 7;
     public static TELEPORT: number = 8;
@@ -11,7 +11,7 @@ export class WiredActionLayoutCode
     public static LEAVE_TEAM: number = 10;
     public static CHASE: number = 11;
     public static FLEE: number = 12;
-    public static MOVE_AND_ROTATE_FURNI: number = 13;
+    public static MOVE_FURNI: number = 13;
     public static GIVE_SCORE_TO_PREDEFINED_TEAM: number = 14;
     public static TOGGLE_TO_RANDOM_STATE: number = 15;
     public static MOVE_FURNI_TO: number = 16;
