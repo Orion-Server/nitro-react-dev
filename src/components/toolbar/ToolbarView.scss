@@ -5,10 +5,14 @@
     width: 100%;
     height: $toolbar-height;
     z-index: $toolbar-zindex;
-    pointer-events: all;
-    background: rgba($dark, 0.95);
-    box-shadow: inset 0px 5px lighten(rgba($dark, 0.6), 2.5),
-        inset 0 -4px darken(rgba($dark, 0.6), 4);
+    pointer-events: none;
+    background: rgba($dark, 0.6);
+    border-top: 1px solid #10101066;
+    box-shadow: inset 0px 2px rgba(white, 0.15), inset 0 -2px rgba(white, 0.15);
+
+    & > * {
+        pointer-events: auto;
+    }
 
     .navigation-item {
         position: relative;
@@ -17,7 +21,7 @@
             width: 50px;
             height: 45px;
             overflow: hidden;
-    
+
             .avatar-image {
                 margin-left: -5px;
                 margin-top: 25px;
@@ -39,11 +43,10 @@
     }
 
     #toolbar-chat-input-container {
-
-        @include media-breakpoint-down(sm) {
+        // @include media-breakpoint-down(sm) {
             width: 0px;
             height: 0px;
-        }
+        // }
     }
 }
 
@@ -52,13 +55,14 @@
     bottom: 60px;
     left: 15px;
     z-index: $toolbar-memenu-zindex;
-    background: rgba(20, 20, 20, .95);
+    background: rgba(20, 20, 20, 0.95);
     border: 1px solid #101010;
-    box-shadow: inset 2px 2px rgba(255, 255, 255, .1), inset -2px -2px rgba(255, 255, 255, .1);
+    box-shadow: inset 2px 2px rgba(255, 255, 255, 0.1),
+        inset -2px -2px rgba(255, 255, 255, 0.1);
     border-radius: $border-radius;
 
     .navigation-item {
-        transition: filter .2s ease-out;
+        transition: filter 0.2s ease-out;
         filter: grayscale(1);
 
         &:hover {
