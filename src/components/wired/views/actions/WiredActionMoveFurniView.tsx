@@ -49,8 +49,8 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
     {
         if(trigger.intData.length >= 2)
         {
-            setMovement(trigger.intData[1]);
-            setRotation(trigger.intData[0]);
+            setMovement(trigger.intData[0]);
+            setRotation(trigger.intData[1]);
         }
         else
         {

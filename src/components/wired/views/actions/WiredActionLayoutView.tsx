@@ -70,9 +70,9 @@ export const WiredActionLayoutView = (code: number) =>
             return <WiredActionKickFromRoomView />;
         case WiredActionLayoutCode.LEAVE_TEAM:
             return <WiredActionLeaveTeamView />;
-        case WiredActionLayoutCode.MOVE_FURNI:
-            return <WiredActionMoveFurniView />;
         case WiredActionLayoutCode.MOVE_AND_ROTATE_FURNI:
+            return <WiredActionMoveFurniView />;
+        case WiredActionLayoutCode.MOVE_FURNI:
             return <WiredActionMoveAndRotateFurniView />;
         case WiredActionLayoutCode.MOVE_FURNI_TO:
             return <WiredActionMoveFurniToView />;
