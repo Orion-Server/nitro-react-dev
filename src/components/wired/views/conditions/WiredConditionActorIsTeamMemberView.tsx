@@ -4,7 +4,7 @@ import { Column, Flex, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-const teamIds: number[] = [ 1, 2, 3, 4 ];
+const teamIds: number[] = [ 5, 1, 2, 3, 4 ];
 
 export const WiredConditionActorIsTeamMemberView: FC<{}> = props =>
 {
