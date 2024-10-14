@@ -12,15 +12,17 @@ export const FriendBarView: FC<{ onlineFriends: MessengerFriend[] }> = props =>
     const [ indexOffset, setIndexOffset ] = useState(0);
     const elementRef = useRef<HTMLDivElement>();
 
+    const hasAnyFriendOnline = onlineFriends.length > 0;
+
     return (
         <Flex innerRef={ elementRef } alignItems="center" className="friend-bar">
-            <Button variant="black" className="friend-bar-button" disabled={ (indexOffset <= 0) } onClick={ event => setIndexOffset(indexOffset - 1) }>
+            {hasAnyFriendOnline && <Button variant="black" className="friend-bar-button" disabled={ (indexOffset <= 0) } onClick={ event => setIndexOffset(indexOffset - 1) }>
                 <FaChevronLeft className="fa-icon" />
-            </Button>
+            </Button>}
             { Array.from(Array(MAX_DISPLAY_COUNT), (e, i) => <FriendBarItemView key={ i } friend={ (onlineFriends[ indexOffset + i ] || null) } />) }
-            <Button variant="black" className="friend-bar-button" disabled={ !((onlineFriends.length > MAX_DISPLAY_COUNT) && ((indexOffset + MAX_DISPLAY_COUNT) <= (onlineFriends.length - 1))) } onClick={ event => setIndexOffset(indexOffset + 1) }>
+            {hasAnyFriendOnline && <Button variant="black" className="friend-bar-button" disabled={ !((onlineFriends.length > MAX_DISPLAY_COUNT) && ((indexOffset + MAX_DISPLAY_COUNT) <= (onlineFriends.length - 1))) } onClick={ event => setIndexOffset(indexOffset + 1) }>
                 <FaChevronRight className="fa-icon" />
-            </Button>
+            </Button>}
         </Flex>
     );
 };
