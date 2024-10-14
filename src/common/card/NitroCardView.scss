@@ -20,7 +20,8 @@ $nitro-card-tabs-height: 33px;
             .nitro-card-header-text {
                 color: $white;
                 text-shadow: 0px 4px 4px rgba($black, 0.25);
-                @include font-size($h4-font-size);
+                @include font-size($h6-font-size);
+                font-weight: bold;
             }
 
             .nitro-card-header-close {
@@ -118,7 +119,8 @@ $nitro-card-tabs-height: 33px;
             position: relative;
             min-height: 28px;
             max-height: 28px;
-            background: repeating-linear-gradient($tertiary, $tertiary 50%, $quaternary 50%, $quaternary 100%);
+            // background: repeating-linear-gradient($tertiary, $tertiary 50%, $quaternary 50%, $quaternary 100%);
+            background: $primary;
             border-bottom: 2px solid darken($quaternary, 5);
             box-shadow: 0 2px white;
             width: 100%;
@@ -138,7 +140,8 @@ $nitro-card-tabs-height: 33px;
             .nitro-card-header-text {
                 color: $white;
                 text-shadow: 0px 4px 4px rgba($black, 0.25);
-                @include font-size($h5-font-size);
+                @include font-size($h6-font-size);
+                font-weight: bold;
                 min-height: 21px;
             }
 
