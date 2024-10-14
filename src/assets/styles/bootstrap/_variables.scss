@@ -70,12 +70,13 @@ $colors: (
 // scss-docs-end colors-map
 
 // scss-docs-start theme-color-variables
-$primary:       #1E7295 !default;
+$main-background: #0e151c !default;
+$primary:       #367897 !default;
 $secondary:     #185D79 !default;
 $tertiary:      #2DABC2 !default;
 $quaternary:    #2B91A7 !default;
-$mirage:        #131e25 !default;
-$aztec:         #0d171d !default;
+// $mirage:        #131e25 !default;
+// $aztec:         #0d171d !default;
 $cello-light:   #21516e !default;
 $cello-dark:    #1e465e !default;
 $pale-sky:      #677181 !default;
@@ -93,7 +94,17 @@ $danger:        $red !default;
 
 $light:         #DFDFDF !default;
 $dark:          rgba(28,28,32,.9803921568627451) !default;
-$light-dark:    $gray-800 !default;
+$light-dark:    #3D3D3D !default;
+
+$base100:   #656565 !default;
+$base150: #504C48 !default;
+$base200: #3D3D3D !default;
+$base400:   #2c2b2a !default;
+$base450: #2B2725 !default;
+$base500: #272321 !default;
+
+$mirage: $base450 !default;
+$aztec: $base500 !default;
 // scss-docs-end theme-color-variables
 
 $bg-tertiary-split-background: repeating-linear-gradient($tertiary, $tertiary 50%, $quaternary 50%, $quaternary 100%) !default;
@@ -620,7 +631,7 @@ $font-family-code:            var(--#{$variable-prefix}font-monospace) !default;
 // $font-size-base affects the font size of the body text
 $font-size-root:              null !default;
 $font-size-base:              .9rem !default; // Assumes the browser default, typically `16px`
-$font-size-sm:                $font-size-base * .875 !default;
+$font-size-sm:                $font-size-base * .8 !default;
 $font-size-lg:                $font-size-base * 1.25 !default;
 
 $font-weight-lighter:         lighter !default;

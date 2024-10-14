@@ -77,16 +77,8 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
             </AnimatePresence>
             <Flex alignItems="center" justifyContent="between" gap={ 2 } className="nitro-toolbar px-3">
                 <Flex gap={ 2 } alignItems="center">
-                    <Flex alignItems="center" gap={ 2 }>
-                        <Flex center pointer className={ 'navigation-item item-avatar ' + (isMeExpanded ? 'active ' : '') } onClick={ event =>
-                        {
-                            setMeExpanded(!isMeExpanded);
-                            event.stopPropagation();
-                        } }>
-                            <LayoutAvatarImageView figure={ userFigure } direction={ 2 } position="absolute" />
-                            { (getTotalUnseen > 0) &&
-                                <LayoutItemCountView count={ getTotalUnseen } /> }
-                        </Flex>
+                    <Flex alignItems="center" gap={ 3 }>
+
                         { isInRoom &&
                             <Base pointer className="navigation-item icon icon-habbo" onClick={ event => VisitDesktop() } /> }
                         { !isInRoom &&
@@ -98,6 +90,15 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                             { (getFullCount > 0) &&
                                 <LayoutItemCountView count={ getFullCount } /> }
                         </Base>
+                        <Flex center pointer className={ 'navigation-item item-avatar ' + (isMeExpanded ? 'active ' : '') } onClick={ event =>
+                        {
+                            setMeExpanded(!isMeExpanded);
+                            event.stopPropagation();
+                        } }>
+                            <LayoutAvatarImageView figure={ userFigure } direction={ 2 } position="absolute" />
+                            { (getTotalUnseen > 0) &&
+                                <LayoutItemCountView count={ getTotalUnseen } /> }
+                        </Flex>
                         { isInRoom &&
                             <Base pointer className="navigation-item icon icon-camera" onClick={ event => CreateLinkEvent('camera/toggle') } /> }
                         { isMod &&

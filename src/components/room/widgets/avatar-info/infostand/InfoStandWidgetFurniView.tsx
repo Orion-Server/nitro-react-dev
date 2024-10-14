@@ -327,12 +327,12 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
     if(!avatarInfo) return null;
 
     return (
-        <Column gap={ 1 } alignItems="end">
+        <Column gap={ 2 } alignItems="end">
             <Column className="nitro-infostand rounded">
                 <Column overflow="visible" className="container-fluid content-area" gap={ 1 }>
                     <Column gap={ 1 }>
                         <Flex alignItems="center" justifyContent="between" gap={ 1 }>
-                            <Text variant="white" small wrap>{ avatarInfo.name }</Text>
+                            <Text variant="white" bold wrap>{ avatarInfo.name }</Text>
                             <FaTimes className="cursor-pointer fa-icon" onClick={ onClose } />
                         </Flex>
                         <hr className="m-0" />
@@ -354,21 +354,18 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
                         <hr className="m-0" />
                     </Column>
                     <Column gap={ 1 }>
-                        <Text fullWidth wrap textBreak variant="white" small>{ avatarInfo.description }</Text>
+                        <Text fullWidth wrap textBreak variant="white">{ avatarInfo.description }</Text>
                         <hr className="m-0" />
                     </Column>
-                    <Column gap={ 1 }>
+                    <Column gap={ 2 }>
                         <Flex alignItems="center" gap={ 1 }>
-                            <UserProfileIconView userId={ avatarInfo.ownerId } />
-                            <Text variant="white" small wrap>
-                                { LocalizeText('furni.owner', [ 'name' ], [ avatarInfo.ownerName ]) }
-                            </Text>
+                            <UserProfileIconView userId={ avatarInfo.ownerId } userName={avatarInfo.ownerName}/>
                         </Flex>
                         { (avatarInfo.purchaseOfferId > 0) &&
                             <Flex>
-                                <Button variant="white" size="sm" onClick={ event => processButtonAction('buy_one') }>
+                                <Flex className='buy-one-button' onClick={ event => processButtonAction('buy_one') }>
                                     { LocalizeText('infostand.button.buy') }
-                                </Button>
+                                </Flex>
                             </Flex> }
                     </Column>
                     { (isJukeBox || isSongDisk) &&
@@ -443,31 +440,31 @@ export const InfoStandWidgetFurniView: FC<InfoStandWidgetFurniViewProps> = props
                     </Column>
                 </Column>
             </Column>
-            <Flex gap={ 1 } justifyContent="end">
+            <Flex gap={ 2 } justifyContent="end">
                 { canMove &&
-                    <Button variant="dark" onClick={ event => processButtonAction('move') }>
+                    <Flex className='infostand-button' onClick={ event => processButtonAction('move') }>
                         { LocalizeText('infostand.button.move') }
-                    </Button> }
+                    </Flex> }
                 { canRotate &&
-                    <Button variant="dark" onClick={ event => processButtonAction('rotate') }>
+                    <Flex className='infostand-button' onClick={ event => processButtonAction('rotate') }>
                         { LocalizeText('infostand.button.rotate') }
-                    </Button> }
+                    </Flex> }
                 { (pickupMode !== PICKUP_MODE_NONE) &&
-                    <Button variant="dark" onClick={ event => processButtonAction('pickup') }>
+                    <Flex className='infostand-button' onClick={ event => processButtonAction('pickup') }>
                         { LocalizeText((pickupMode === PICKUP_MODE_EJECT) ? 'infostand.button.eject' : 'infostand.button.pickup') }
-                    </Button> }
+                    </Flex> }
                 { canUse &&
-                    <Button variant="dark" onClick={ event => processButtonAction('use') }>
+                    <Flex className='infostand-button' onClick={ event => processButtonAction('use') }>
                         { LocalizeText('infostand.button.use') }
-                    </Button> }
+                    </Flex> }
                 { ((furniKeys.length > 0 && furniValues.length > 0) && (furniKeys.length === furniValues.length)) &&
-                    <Button variant="dark" onClick={ () => processButtonAction('save_branding_configuration') }>
+                    <Flex className='infostand-button' onClick={ () => processButtonAction('save_branding_configuration') }>
                         { LocalizeText('save') }
-                    </Button> }
+                    </Flex> }
                 { ((customKeys.length > 0 && customValues.length > 0) && (customKeys.length === customValues.length)) &&
-                    <Button variant="dark" onClick={ () => processButtonAction('save_custom_variables') }>
+                    <Flex className='infostand-button' onClick={ () => processButtonAction('save_custom_variables') }>
                         { LocalizeText('save') }
-                    </Button> }
+                    </Flex> }
             </Flex>
         </Column>
     );

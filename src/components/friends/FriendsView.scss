@@ -34,6 +34,11 @@
             width: 13px; height: 11px;
             background-position: -74px -91px;
         }
+
+        &.hover {
+            width: 13px; height: 11px;
+            background-position: -74px -91px;
+        }
     }
 
     &.icon-smile {
@@ -112,12 +117,16 @@
     }
 
     .friend-bar-item {
+        height: 34px;
         width: 130px;
         margin: 0 3px;
         z-index: 0;
         position: relative;
         padding-left:38px;
         text-align: left;
+        color: white;
+        font-weight: bold;
+        font-size: 13px;
 
         &.friend-bar-item-active {
             margin-bottom:21px;
@@ -137,6 +146,9 @@
         }
 
         &.friend-bar-search {
+            padding-top: 0px;
+            padding-bottom: 0px;
+
             .friend-bar-item-head {
                 top: -3px;
                 left: 5px;

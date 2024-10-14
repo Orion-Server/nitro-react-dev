@@ -2,3 +2,18 @@
     font-family: Ubuntu;
     src: url('@/assets/webfonts/Ubuntu.Leet.ttf');
 }
+
+@font-face {
+    font-family: Goldfish;
+    src: url('@/assets/webfonts/volter-goldfish.ttf');
+}
+
+@font-face {
+    font-family: Goldfish;
+    src: url('@/assets/webfonts/volter-bold-goldfish.ttf');
+    font-weight: bold;
+}
+
+.text-gray {
+    color: #9f9f9e;
+}

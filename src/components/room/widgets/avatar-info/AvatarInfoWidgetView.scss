@@ -7,7 +7,8 @@
         align-items: center;
         width: 122px;
         height: 130px;
-        background: url('@/assets/images/room-widgets/avatar-info/preview-background.png') no-repeat center;
+        background: url("@/assets/images/room-widgets/avatar-info/preview-background.png")
+            no-repeat center;
 
         .pet-image {
             width: 122px;
@@ -17,12 +18,21 @@
         .monsterplant-image {
             width: 122px;
             height: 130px;
-            background: url('@/assets/images/room-widgets/furni-context-menu/monsterplant-preview.png') no-repeat center;
+            background: url("@/assets/images/room-widgets/furni-context-menu/monsterplant-preview.png")
+                no-repeat center;
         }
     }
 }
 
 .nitro-infostand-container {
+    * {
+        -webkit-font-smoothing: none;
+        font-smooth: never;
+    }
+
+    font-family: Goldfish, Ubuntu, sans-serif;
+    font-size: 9px;
+
     position: absolute;
     right: 10px;
     bottom: $toolbar-height + 10px;
@@ -36,8 +46,8 @@
         max-width: 190px;
         z-index: $infostand-zindex;
         pointer-events: auto;
-        background: rgba($dark, .95);
-        box-shadow: inset 0px 5px lighten(rgba($dark, .6), 2.5), inset 0 -4px darken(rgba($dark, .6), 4);
+        background: rgba($base200, 1);
+        // box-shadow: inset 0px 5px lighten(rgba($base200, .6), 2.5), inset 0 -4px darken(rgba($base200, .6), 4);
 
         .form-control-sm {
             height: 25px;
@@ -49,7 +59,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: rgba($light-dark, 1);
+            background-color: rgba($base100, 1);
+            border: 1px solid rgba($base400, 1);
             width: 100%;
             max-width: 68px;
             border-radius: $border-radius;
@@ -59,7 +70,7 @@
             }
 
             &.bot {
-                background-image: url('@/assets/images/infostand/bot_background.png');
+                background-image: url("@/assets/images/infostand/bot_background.png");
                 background-repeat: no-repeat;
                 background-position: center;
             }
@@ -86,6 +97,12 @@
             height: 45px;
         }
 
+        .motto-container {
+            background-color: $base100;
+            border: 1px solid rgba($base400, 1);
+            font-weight: normal;
+        }
+
         .motto-content {
             min-height: 18px;
         }
@@ -93,7 +110,7 @@
         .motto-input {
             width: 100%;
             height: 100%;
-            font-size: 12px;
+            font-size: 9px;
             padding: 0;
             outline: 0;
             border: 0;
@@ -107,13 +124,11 @@
             }
         }
 
-        .flex-tags
-        {
+        .flex-tags {
             flex-wrap: wrap;
             margin-bottom: -10px;
 
-            .text-tags
-            {
+            .text-tags {
                 padding: 2px;
                 border-radius: 3px;
                 background: #333;
@@ -121,6 +136,64 @@
                 margin-bottom: 10px;
                 cursor: pointer;
             }
+        }
+    }
+
+    .infostand-button {
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        pointer-events: all;
+        background-color: rgba($base200, 1);
+        font-family: Goldfish, Ubuntu, sans-serif;
+        font-size: 9px;
+        line-height: normal;
+        box-sizing: border-box;
+        min-height: 26px;
+        transition: none;
+        padding: 4px 12px;
+        border-radius: 2px;
+
+        border-image-source: url(@/flashUI/assets/flash/room/infostand_buttons.png);
+        border-image-slice: 3 3 3 3 fill;
+        border-image-width: 3px 3px 3px 3px;
+        color: #ffffff;
+        height: 25px;
+
+        &:hover {
+            border-image-source: url(@/flashUI/assets/flash/room/infostand_buttons_hover.png);
+        }
+
+        &:active {
+            border-image-source: url(@/flashUI/assets/flash/room/infostand_buttons_active.png);
+        }
+    }
+
+    .buy-one-button {
+        color: black;
+        justify-content: center;
+        align-items: center;
+        font-size: 9px;
+        line-height: normal;
+        min-height: 20px;
+        padding: 0px 12px;
+        height: 20px;
+        box-sizing: border-box;
+        transition: none;
+        cursor: pointer;
+        pointer-events: all;
+
+        border-image-source: url(@/flashUI/assets/flash/buttons/volter_normal_btn.png);
+        border-image-slice: 4 4 4 4 fill;
+        border-image-width: 4px 4px 4px 4px;
+        margin-top: 5px;
+
+        &:hover {
+            border-image-source: url(@/flashUI/assets/flash/buttons/volter_normal_btn_hover.png);
+        }
+
+        &:active {
+            border-image-source: url(@/flashUI/assets/flash/buttons/volter_normal_btn_active.png);
         }
     }
 

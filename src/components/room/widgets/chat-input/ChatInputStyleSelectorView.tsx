@@ -2,18 +2,23 @@ import { FC, MouseEvent, useEffect, useState } from 'react';
 import { Overlay, Popover } from 'react-bootstrap';
 import { Base, Flex, Grid, NitroCardContentView } from '../../../../common';
 
-interface ChatInputStyleSelectorViewProps
-{
+interface ChatInputStyleSelectorViewProps {
     chatStyleId: number;
     chatStyleIds: number[];
     selectChatStyleId: (styleId: number) => void;
 }
 
-export const ChatInputStyleSelectorView: FC<ChatInputStyleSelectorViewProps> = props =>
+export const ChatInputStyleSelectorView: FC<ChatInputStyleSelectorViewProps> = (
+    props,
+) =>
 {
-    const { chatStyleId = 0, chatStyleIds = null, selectChatStyleId = null } = props;
-    const [ target, setTarget ] = useState<(EventTarget & HTMLElement)>(null);
-    const [ selectorVisible, setSelectorVisible ] = useState(false);
+    const {
+        chatStyleId = 0,
+        chatStyleIds = null,
+        selectChatStyleId = null,
+    } = props;
+    const [target, setTarget] = useState<EventTarget & HTMLElement>(null);
+    const [selectorVisible, setSelectorVisible] = useState(false);
 
     const selectStyle = (styleId: number) =>
     {
@@ -25,40 +30,64 @@ export const ChatInputStyleSelectorView: FC<ChatInputStyleSelectorViewProps> = p
     {
         let visible = false;
 
-        setSelectorVisible(prevValue =>
+        setSelectorVisible((prevValue) =>
         {
             visible = !prevValue;
 
             return visible;
         });
 
-        if(visible) setTarget((event.target as (EventTarget & HTMLElement)));
+        if (visible) setTarget(event.target as EventTarget & HTMLElement);
     };
 
     useEffect(() =>
     {
-        if(selectorVisible) return;
+        if (selectorVisible) return;
 
         setTarget(null);
-    }, [ selectorVisible ]);
+    }, [selectorVisible]);
 
     return (
         <>
-            <Base style={{ width: '50px', backgroundColor: "#A1A1A1", height: "100%", borderRight: "1px solid #626262" }} pointer className="icon chatstyles-icon" onClick={ toggleSelector } />
-            <Overlay show={ selectorVisible } target={ target } placement="top">
+            <Base
+                pointer
+                className="chatstyles-selector"
+                onClick={toggleSelector}
+            />
+            <Overlay show={selectorVisible} target={target} placement="top">
                 <Popover className="nitro-chat-style-selector-container image-rendering-pixelated">
-                    <NitroCardContentView overflow="hidden" className="bg-transparent">
-                        <Grid columnCount={ 3 } overflow="auto">
-                            { chatStyleIds && (chatStyleIds.length > 0) && chatStyleIds.map((styleId) =>
-                            {
-                                return (
-                                    <Flex center pointer key={ styleId } className="bubble-parent-container" onClick={ event => selectStyle(styleId) }>
-                                        <Base key={ styleId } className="bubble-container">
-                                            <Base className={ `chat-bubble bubble-${ styleId }` }>&nbsp;</Base>
-                                        </Base>
-                                    </Flex>
-                                );
-                            }) }
+                    <NitroCardContentView
+                        overflow="hidden"
+                        className="bg-transparent"
+                    >
+                        <Grid columnCount={3} overflow="auto">
+                            {chatStyleIds &&
+                                chatStyleIds.length > 0 &&
+                                chatStyleIds.map((styleId) =>
+                                {
+                                    return (
+                                        <Flex
+                                            center
+                                            pointer
+                                            key={styleId}
+                                            className="bubble-parent-container"
+                                            onClick={(event) =>
+                                                selectStyle(styleId)
+                                            }
+                                        >
+                                            <Base
+                                                key={styleId}
+                                                className="bubble-container"
+                                            >
+                                                <Base
+                                                    className={`chat-bubble bubble-${styleId}`}
+                                                >
+                                                    &nbsp;
+                                                </Base>
+                                            </Base>
+                                        </Flex>
+                                    );
+                                })}
                         </Grid>
                     </NitroCardContentView>
                 </Popover>
