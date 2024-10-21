@@ -176,7 +176,6 @@ const RoomToolItem = ({ actionKey, iconClassname, localizationTooltipKey, locali
         <Text
             variant="gray"
             underline
-            small
         >
             {LocalizeText(
                 localizationStringKey
@@ -369,10 +368,10 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                             key="room-tools1"
                             gap={0}
                             center
-                            className="nitro-room-tools p-3 px-3"
+                            className="nitro-room-tools"
                         >
                             <Flex>
-                                <Column center className="margin-icons p-2">
+                                <Column center className="margin-icons p-2" gap={1}>
                                     <RoomToolItem actionKey="settings" iconClassname="icon-cog" localizationTooltipKey="room.settings.button.text" localizationStringKey="room.settings.button.text" handleToolClick={handleToolClick} />
                                     <RoomToolItem actionKey="zoom" iconClassname={classNames(!isZoomedIn && 'icon-zoom-less', isZoomedIn && 'icon-zoom-more')} localizationTooltipKey="room.zoom.button.text" localizationStringKey="room.zoom.button.text" handleToolClick={handleToolClick} />
                                     <RoomToolItem actionKey="chat_history" iconClassname="icon-chat-history" localizationTooltipKey="room.chathistory.button.text" localizationStringKey="room.chathistory.button.text" handleToolClick={handleToolClick} />
@@ -380,7 +379,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                                     <RoomToolItem actionKey="toggle_room_link" iconClassname="icon-room-link" localizationTooltipKey="navigator.embed.caption" localizationStringKey="navigator.embed.caption" handleToolClick={handleToolClick} />
                                 </Column>
                             </Flex>
-                            <Flex justifyContent="center">
+                            <Flex justifyContent="center" className={"pt-2"}>
                                 <Base
                                     pointer={
                                         hasMoreThanOneRoomInHistory &&
