@@ -1,7 +1,7 @@
-import { AddLinkEventTracker, ILinkEventTracker, RemoveLinkEventTracker } from '@orion/nitro-renderer';
+import { ILinkEventTracker, AddLinkEventTracker, RemoveLinkEventTracker } from '@orion/nitro-renderer';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
-import { ChatEntryType, LocalizeText } from '../../api';
-import { Flex, InfiniteScroll, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../common';
+import { ChatEntryType } from '../../api';
+import { Column, Flex, InfiniteScroll, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../common';
 import { useChatHistory } from '../../hooks';
 
 export const ChatHistoryView: FC<{}> = props =>
@@ -58,39 +58,44 @@ export const ChatHistoryView: FC<{}> = props =>
     if(!isVisible) return null;
 
     return (
-        <NitroCardView uniqueKey="chat-history" className="nitro-chat-history" theme="primary-slim">
-            <NitroCardHeaderView headerText={ LocalizeText('room.chathistory.button.text') } onCloseClick={ event => setIsVisible(false) }/>
-            <NitroCardContentView innerRef={ elementRef } overflow="hidden" gap={ 2 }>
-                <input type="text" className="form-control form-control-sm" placeholder={ LocalizeText('generic.search') } value={ searchText } onChange={ event => setSearchText(event.target.value) } />
-                <InfiniteScroll rows={ filteredChatHistory } scrollToBottom={ true } rowRender={ row =>
-                {
-                    return (
-                        <Flex alignItems="center" className="p-1" gap={ 2 }>
-                            <Text variant="muted">{ row.timestamp }</Text>
-                            { (row.type === ChatEntryType.TYPE_CHAT) &&
-                                <div className="bubble-container" style={ { position: 'relative' } }>
-                                    { (row.style === 0) &&
-                                    <div className="user-container-bg" style={ { backgroundColor: row.color } } /> }
-                                    <div className={ `chat-bubble bubble-${ row.style } type-${ row.chatType }` } style={ { maxWidth: '100%' } }>
-                                        <div className="user-container">
-                                            { row.imageUrl && (row.imageUrl.length > 0) &&
-                                <div className="user-image" style={ { backgroundImage: `url(${ row.imageUrl })` } } /> }
-                                        </div>
-                                        <div className="chat-content">
-                                            <b className="username mr-1" dangerouslySetInnerHTML={ { __html: `${ row.name }: ` } } />
-                                            <span className="message" dangerouslySetInnerHTML={ { __html: `${ row.message }` } } />
-                                        </div>
-                                    </div>
-                                </div> }
-                            { (row.type === ChatEntryType.TYPE_ROOM_INFO) &&
-                                <>
-                                    <i className="icon icon-small-room" />
-                                    <Text textBreak wrap grow>{ row.name }</Text>
-                                </> }
-                        </Flex>
-                    );
-                } } />
-            </NitroCardContentView>
-        </NitroCardView>
+        <>
+            { isVisible &&
+                <Flex gap={ 2 } className="nitro-chat-history">
+                    <Column className="chat-history-content h-100">
+                        <Column className="h-100">
+                            <InfiniteScroll scrollToBottom rows={ filteredChatHistory } rowRender={ row =>
+                            {
+                                return (
+                                    <Flex alignItems="center" className="p-1" gap={ 2 }>
+                                        <Text variant="muted" small>{ row.timestamp }</Text>
+                                        { (row.type === ChatEntryType.TYPE_CHAT) &&
+                                            <div className="bubble-container" style={ { position: 'relative' } }>
+                                                { (row.style === 0) &&
+                                                    <div className="user-container-bg" style={ { backgroundColor: row.color } } /> }
+                                                <div className={ `chat-bubble bubble-${ row.style } type-${ row.chatType }` } style={ { maxWidth: '100%' } }>
+                                                    <div className="user-container">
+                                                        { row.imageUrl && (row.imageUrl.length > 0) &&
+                                                            <div className="user-image" style={ { backgroundImage: `url(${ row.imageUrl })` } } /> }
+                                                    </div>
+                                                    <div className="chat-content">
+                                                        <b className="username mr-1" dangerouslySetInnerHTML={ { __html: `${ row.name }: ` } } />
+                                                        <span className="message" dangerouslySetInnerHTML={ { __html: `${ row.message }` } } />
+                                                    </div>
+                                                </div>
+                                            </div> }
+                                        { (row.type === ChatEntryType.TYPE_ROOM_INFO) &&
+                                            <>
+                                                <i className="icon icon-small-room" />
+                                                <Text textBreak wrap grow>{ row.name }</Text>
+                                            </> }
+                                    </Flex>
+                                )
+                            } } />
+                        </Column>
+                    </Column>
+                    <Flex className="chat-toggle" onClick={ event => setIsVisible(false) } />
+                </Flex>
+            }
+        </>
     );
-};
+}
