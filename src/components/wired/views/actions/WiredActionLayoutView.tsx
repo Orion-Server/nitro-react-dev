@@ -31,6 +31,7 @@ import { WiredActionFreezeUserView } from './WiredActionFreezeUserView';
 import { WiredActionUnfreezeUserView } from './WiredActionUnfreezeUserView';
 import { WiredActionItemToUser } from './WiredActionItemToUser';
 import { WiredActionItemToItem } from './WiredActionItemToItem';
+import { WiredNegativeActionCallAnotherStackView } from './WiredNegativeActionCallAnotherStackView';
 
 export const WiredActionLayoutView = (code: number) =>
 {
@@ -101,6 +102,8 @@ export const WiredActionLayoutView = (code: number) =>
             return <WiredActionItemToUser />;
         case WiredActionLayoutCode.ITEM_TO_ITEM:
             return <WiredActionItemToItem />;
+        case WiredActionLayoutCode.NEGATIVE_CALL_ANOTHER_STACK:
+            return <WiredNegativeActionCallAnotherStackView />;
     }
 
     return null;

@@ -33,4 +33,5 @@ export class WiredActionLayoutCode
     public static UNFREEZE_USER: number = 31;
     public static ITEM_TO_USER: number = 32;
     public static ITEM_TO_ITEM: number = 33;
+    public static NEGATIVE_CALL_ANOTHER_STACK: number = 34;
 }
