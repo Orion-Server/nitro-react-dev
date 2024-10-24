@@ -27,7 +27,7 @@
 
 .bubble-container {
     position: absolute;
-    width: fit-content;
+    width: max-content;
     transition: top 0.2s ease 0s;
     user-select: none;
     pointer-events: all;
@@ -134,11 +134,11 @@
             }
 
             .username {
-                color: rgba($white, 1);
+                color: #999 !important;
             }
 
             .message {
-                color: rgba($white, 1) !important;
+                color: #999 !important;
             }
 
             .pointer {

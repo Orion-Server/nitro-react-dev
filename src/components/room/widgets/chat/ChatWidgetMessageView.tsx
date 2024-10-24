@@ -21,7 +21,7 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
         switch(bubbleWidth)
         {
             case RoomChatSettings.CHAT_BUBBLE_WIDTH_NORMAL:
-                return 350;
+                return 600;
             case RoomChatSettings.CHAT_BUBBLE_WIDTH_THIN:
                 return 240;
             case RoomChatSettings.CHAT_BUBBLE_WIDTH_WIDE:
@@ -79,7 +79,7 @@ export const ChatWidgetMessageView: FC<ChatWidgetMessageViewProps> = props =>
         <div ref={ elementRef } className={ `bubble-container ${ isVisible ? 'visible' : 'invisible' }` } onClick={ event => GetRoomEngine().selectRoomObject(chat.roomId, chat.senderId, RoomObjectCategory.UNIT) }>
             { (chat.styleId === 0) &&
                 <div className="user-container-bg" style={ { backgroundColor: chat.color } } /> }
-            <div className={ `chat-bubble bubble-${ chat.styleId } type-${ chat.type }` } style={ { maxWidth: getBubbleWidth } }>
+            <div className={ `chat-bubble bubble-${ chat.styleId } type-${ chat.type }` } style={ { maxWidth: 'max-content' } }>
                 <div className="user-container">
                     { chat.imageUrl && (chat.imageUrl.length > 0) &&
                         <div className="user-image" style={ { backgroundImage: `url(${ chat.imageUrl })` } } /> }

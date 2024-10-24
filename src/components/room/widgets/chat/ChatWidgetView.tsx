@@ -142,7 +142,7 @@ export const ChatWidgetView: FC<{}> = props =>
 
         const worker = new WorkerBuilder(IntervalWebWorker);
 
-        worker.onmessage = () => moveAllChatsUp(15);
+        worker.onmessage = () => moveAllChatsUp(30);
 
         worker.postMessage({ action: 'START', content: getScrollSpeed });
 
