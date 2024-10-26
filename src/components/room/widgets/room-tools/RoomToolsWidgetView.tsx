@@ -135,7 +135,8 @@ import {
 } from '../../../../common';
 import { useMessageEvent, useNavigator, useRoom } from '../../../../hooks';
 
-const RoomToolItem = ({ actionKey, iconClassname, localizationTooltipKey, localizationStringKey, handleToolClick }: {
+const RoomToolItem = ({ actionKey, disabled = false, iconClassname, localizationTooltipKey, localizationStringKey, handleToolClick }: {
+    disabled?: boolean,
     iconClassname: string;
     localizationTooltipKey: string;
     localizationStringKey: string;
@@ -146,8 +147,10 @@ const RoomToolItem = ({ actionKey, iconClassname, localizationTooltipKey, locali
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isActive, setIsActive] = useState<boolean>(false);
     return (<Flex
-        gap={2}
-        className='w-100'
+        className={classNames(
+            'w-100',
+            disabled && 'room-tool-item-disabled'
+        )}
         onClick={() => handleToolClick(actionKey)}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -156,6 +159,10 @@ const RoomToolItem = ({ actionKey, iconClassname, localizationTooltipKey, locali
         justifyContent='start'
         alignItems='center'
         pointer
+        style={{
+            height: '21px',
+            gap: '12px'
+        }}
     >
         <Flex
             justifyContent='center'
@@ -169,7 +176,7 @@ const RoomToolItem = ({ actionKey, iconClassname, localizationTooltipKey, locali
                     localizationTooltipKey
                 )}
                 className={classNames(
-                    'icon', iconClassname, isHovered && !isActive && 'icon-bright', isActive && 'icon-active-darker'
+                    'icon', disabled? "" : (isActive? 'icon-active-darker' : (isHovered? 'icon-bright' : 'icon-dark')), iconClassname
                 )}
             />
         </Flex>
@@ -375,11 +382,11 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                                     <RoomToolItem actionKey="settings" iconClassname="icon-cog" localizationTooltipKey="room.settings.button.text" localizationStringKey="room.settings.button.text" handleToolClick={handleToolClick} />
                                     <RoomToolItem actionKey="zoom" iconClassname={classNames(!isZoomedIn && 'icon-zoom-less', isZoomedIn && 'icon-zoom-more')} localizationTooltipKey="room.zoom.button.text" localizationStringKey="room.zoom.button.text" handleToolClick={handleToolClick} />
                                     <RoomToolItem actionKey="chat_history" iconClassname="icon-chat-history" localizationTooltipKey="room.chathistory.button.text" localizationStringKey="room.chathistory.button.text" handleToolClick={handleToolClick} />
-                                    {navigatorData.canRate && <RoomToolItem actionKey="like_room" iconClassname="icon-like-room" localizationTooltipKey="room.like.button.text" localizationStringKey="room.like.button.text" handleToolClick={handleToolClick} />}
+                                    {!navigatorData.currentRoomOwner && <RoomToolItem disabled={!navigatorData.canRate} actionKey="like_room" iconClassname="icon-like-room" localizationTooltipKey="room.like.button.text" localizationStringKey="room.like.button.text" handleToolClick={handleToolClick} />}
                                     <RoomToolItem actionKey="toggle_room_link" iconClassname="icon-room-link" localizationTooltipKey="navigator.embed.caption" localizationStringKey="navigator.embed.caption" handleToolClick={handleToolClick} />
                                 </Column>
                             </Flex>
-                            <Flex justifyContent="center" className={"pt-2"}>
+                            <Flex justifyContent="center">
                                 <Base
                                     pointer={
                                         hasMoreThanOneRoomInHistory &&
@@ -443,7 +450,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                         <Flex
                             className="nitro-room-tools-history"
                             style={{
-                                bottom: !navigatorData.canRate ? '180px' : '210px',
+                                bottom: navigatorData.currentRoomOwner ? '155px' : '180px',
                             }}
                         >
 
@@ -453,8 +460,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                         > */}
                             {isOpenHistory && (
                                 <Column center>
-                                    <Column className="nitro-room-history rounded py-2 px-3">
-                                        <Column gap={1}>
+                                    <Column className="nitro-room-history" style={{padding: '10px'}}>
+                                        <Column gap={null} style={{gap: '12px'}}>
                                             {roomHistory.length > 0 &&
                                             roomHistory.map((history) =>
                                             {
@@ -498,13 +505,13 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
 
                             <AnimatePresence>
                                 {isOpen && <motion.div key="room-info" initial={{ x: 0, opacity: 1 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -400, opacity: 0 }} transition={{ ease: 'easeOut', duration: 0.15 }}>
-                                    <Column center>
+                                    <Column justifyContent={"end"}>
                                         <Column className="nitro-room-tools-info rounded py-2 px-3">
                                             <Column gap={1}>
-                                                <Text wrap variant="white" fontSize={4}>
+                                                <Text wrap variant="white" bold fontSize={5}>
                                                     {roomName}
                                                 </Text>
-                                                <Text variant="muted" fontSize={5}>
+                                                <Text variant="gray" bold fontSize={5}>
                                                     por {roomOwner}
                                                 </Text>
                                             </Column>

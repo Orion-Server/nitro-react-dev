@@ -1,21 +1,23 @@
 .nitro-room-tools-container {
     position: absolute;
-    bottom: $toolbar-height + 5px;
+    bottom: $toolbar-height + 4px;
     left: 0;
 
     font-size: 11px;
 
     .nitro-room-tools {
-        border-image-source: url('@/flashUI/assets/flash/boxes/card/room_info_bg.png');
-        border-image-slice: 6 6 6 6 fill;
-        border-image-width: 6px 6px 6px 6px;
+        //border-image-source: url('@/flashUI/assets/flash/boxes/card/room_info_bg.png');
+        //border-image-slice: 6 6 6 6 fill;
+        //border-image-width: 6px 6px 6px 6px;
+        background: rgba($darker-dark, 0.8);
+        border-radius: 0 8px 8px 0;
         transition: all .2s ease;
         z-index: 2;
         margin-left: -20px;
-        min-width: 150px;
+        min-width: 148px;
         color: #9f9f9e;
 
-        padding: 14px 14px 0 14px;
+        padding: 14px 7px 0 14px;
 
         .icon-width {
             min-width: 25px;
@@ -53,14 +55,21 @@
                 }
             }
         }
+
+        .room-tool-item-disabled {
+            pointer-events: none;
+            opacity: 0.2;
+        }
     }
 
     .nitro-room-history {
-        background: rgba($base200, .6);
+        background: rgba($darker-dark, .8);
         transition: all .2s ease;
-        width: 168px;
+        width: 147px;
         overflow: hidden;
         z-index: 3;
+        font-size: 12px;
+        border-radius: 8px;
 
         .room-history-item {
             &:active {
@@ -72,9 +81,11 @@
     }
 
     .nitro-room-tools-info {
-        border-image-source: url('@/flashUI/assets/flash/boxes/card/room_info_bg.png');
-        border-image-slice: 6 6 6 6 fill;
-        border-image-width: 6px 6px 6px 6px;
+        //border-image-source: url('@/flashUI/assets/flash/boxes/card/room_info_bg.png');
+        //border-image-slice: 6 6 6 6 fill;
+        //border-image-width: 6px 6px 6px 6px;
+        background: rgba($light-dark, 0.4);
+        border-radius: 8px;
         color: #9f9f9e;
         transition: all .2s ease;
         max-width: 250px;

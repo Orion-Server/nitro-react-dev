@@ -1,18 +1,22 @@
 import { useVirtualizer, defaultRangeExtractor } from '@tanstack/react-virtual';
 import React, { FC, Fragment, ReactElement, useEffect, useRef, useState } from 'react';
 import { Base } from './Base';
+import {BaseProps} from "./Base";
+import {FlexProps} from "common/Flex";
+import {Flex} from "common/Flex";
 
-interface InfiniteScrollProps<T = any>
+interface InfiniteScrollProps<T = any> extends FlexProps
 {
     rows: T[];
     overscan?: number;
     scrollToBottom?: boolean;
     rowRender: (row: T) => ReactElement;
+    fit?: boolean;
 }
 
 export const InfiniteScroll: FC<InfiniteScrollProps> = props =>
 {
-    const { rows = [], overscan = 5, scrollToBottom = false, rowRender = null } = props;
+    const { rows = [], overscan = 5, fit = true, scrollToBottom = false, rowRender = null, ...rest } = props;
     const [ scrollIndex, setScrollIndex ] = useState<number>(rows.length - 1);
     const elementRef = useRef<HTMLDivElement>(null);
     const rangeRef = React.useRef(null);
@@ -34,6 +38,7 @@ export const InfiniteScroll: FC<InfiniteScrollProps> = props =>
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
+                if (!rangeRef.current) return;
                 const { startIndex: start, endIndex: end } = rangeRef.current;
 
                 if ([start, end].some(v => typeof v === "undefined")) return;
@@ -65,7 +70,7 @@ export const InfiniteScroll: FC<InfiniteScrollProps> = props =>
     }, [ ]);
 
     return (
-        <Base fit innerRef={ elementRef } position="relative" overflow="auto">
+        <Flex fit={fit} innerRef={ elementRef } position="relative" overflow="auto" {...rest}>
             { (paddingTop > 0) &&
                 <div
                     style={ { minHeight: `${ paddingTop }px` } } /> }
@@ -82,6 +87,7 @@ export const InfiniteScroll: FC<InfiniteScrollProps> = props =>
                     <div
                         key={ item.key }
                         data-index={ item.index }
+                        style={item.index === 0? {marginTop: "auto"} : {}}
                         // ref={ item.measureRef }
                     >
                         { rowRender(row) }
@@ -91,6 +97,6 @@ export const InfiniteScroll: FC<InfiniteScrollProps> = props =>
             { (paddingBottom > 0) &&
                 <div
                     style={ { minHeight: `${ paddingBottom }px` } } /> }
-        </Base>
+        </Flex>
     );
 }

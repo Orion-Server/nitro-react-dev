@@ -3,13 +3,14 @@
     justify-content: space-between;
     align-items: center;
     // position: relative;
-    height: 34px;
+    height: 36px;
     border-radius: 8px;
     border: 2px solid rgb(0, 0, 0);
     background: #EDEDED;
     padding-right: 10px;
     width: 100%;
     overflow: hidden;
+    box-sizing: content-box;
 
     // @include media-breakpoint-down(sm) {
         display: flex;
@@ -50,7 +51,7 @@
         .chat-input {
             width: 100%;
         }
-        
+
         &::after,
         input,
         textarea {
@@ -64,7 +65,7 @@
             border: none;
             outline: none;
         }
-        
+
         // &::after {
         //     content: attr(data-value) '  ';
         //     visibility: hidden;
@@ -82,7 +83,8 @@
     background: url(@/flashUI/assets/flash/room/chatstyles_selector.png);
     background-repeat: no-repeat;
     min-width: 59px;
-    height: 34px;
+    height: 100%;
+    background-size: cover;
 }
 
 .nitro-chat-style-selector-container {

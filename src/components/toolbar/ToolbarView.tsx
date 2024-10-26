@@ -75,7 +75,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                         <ToolbarMeView useGuideTool={ useGuideTool } unseenAchievementCount={ getTotalUnseen } setMeExpanded={ setMeExpanded } />
                     </motion.div> }
             </AnimatePresence>
-            <Flex alignItems="center" justifyContent="between" gap={ 2 } className="nitro-toolbar px-3">
+            <Flex alignItems="center" justifyContent="between" gap={ 2 } className={"nitro-toolbar px-3" + (!isInRoom? "no-transparency" : "")}>
                 <Flex gap={ 2 } alignItems="center">
                     <Flex alignItems="center" gap={ 3 }>
 
