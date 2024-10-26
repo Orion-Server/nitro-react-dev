@@ -9,6 +9,8 @@
 
         &:not(.clear-bg) {
             background-color: $grid-active-bg-color  !important;
+            color: white;
+            font-weight: bold;
         }
     }
 

@@ -8,6 +8,7 @@ import { CatalogGiftView } from './views/gift/CatalogGiftView';
 import { CatalogNavigationView } from './views/navigation/CatalogNavigationView';
 import { GetCatalogLayout } from './views/page/layout/GetCatalogLayout';
 import { MarketplacePostOfferView } from './views/page/layout/marketplace/MarketplacePostOfferView';
+import {CatalogHeaderView} from "components/catalog/views/catalog-header/CatalogHeaderView";
 
 export const CatalogView: FC<{}> = props =>
 {
@@ -69,7 +70,7 @@ export const CatalogView: FC<{}> = props =>
     return (
         <>
             { isVisible &&
-                <NitroCardView uniqueKey="catalog" className="nitro-catalog" style={ GetConfigurationValue('catalog.headers') ? { width: 710 } : {} }>
+                <NitroCardView uniqueKey="catalog" className="nitro-catalog" style={ GetConfigurationValue('catalog.headers') ? { width: 570 } : {} }>
                     <NitroCardHeaderView headerText={ LocalizeText('catalog.title') } onCloseClick={ event => setIsVisible(false) } />
                     <NitroCardTabsView>
                         { rootNode && (rootNode.children.length > 0) && rootNode.children.map(child =>
@@ -91,14 +92,16 @@ export const CatalogView: FC<{}> = props =>
                             );
                         }) }
                     </NitroCardTabsView>
+                    {GetConfigurationValue('catalog.headers') &&
+                        <CatalogHeaderView imageUrl={currentPage? currentPage.localization.getImage(0) : ''}/>}
                     <NitroCardContentView>
                         <Grid>
                             { !navigationHidden &&
-                                <Column size={ 3 } overflow="hidden">
+                                <Column size={ 4 } overflow="hidden">
                                     { activeNodes && (activeNodes.length > 0) &&
                                         <CatalogNavigationView node={ activeNodes[0] } /> }
                                 </Column> }
-                            <Column size={ !navigationHidden ? 9 : 12 } overflow="hidden">
+                            <Column size={ !navigationHidden ? 8 : 12 } overflow="hidden">
                                 { GetCatalogLayout(currentPage, () => setNavigationHidden(true)) }
                             </Column>
                         </Grid>

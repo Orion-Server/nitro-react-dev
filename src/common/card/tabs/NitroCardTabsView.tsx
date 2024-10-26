@@ -1,13 +1,17 @@
 import { FC, useMemo } from 'react';
 import { Flex, FlexProps } from '../..';
 
-export const NitroCardTabsView: FC<FlexProps> = props =>
+interface NitroCardTabsProps extends FlexProps
 {
-    const { justifyContent = 'center', gap = 1, classNames = [], children = null, ...rest } = props;
+    subClassName?: string;
+}
+export const NitroCardTabsView: FC<NitroCardTabsProps> = props =>
+{
+    const { justifyContent = 'center', gap = 1, classNames = [], children = null,subClassName = '', ...rest } = props;
 
     const getClassNames = useMemo(() =>
     {
-        const newClassNames: string[] = [ 'container-fluid', 'nitro-card-tabs', 'pt-1' ];
+        const newClassNames: string[] = [ 'container-fluid', 'nitro-card-tabs', 'position-relative' ];
 
         if(classNames.length) newClassNames.push(...classNames);
 
@@ -15,8 +19,10 @@ export const NitroCardTabsView: FC<FlexProps> = props =>
     }, [ classNames ]);
 
     return (
-        <Flex justifyContent={ justifyContent } gap={ gap } classNames={ getClassNames } { ...rest }>
-            { children }
+        <Flex classNames={ getClassNames } { ...rest }>
+            <ul className={ 'nav nav-tabs border-0 ' + subClassName }>
+                { children }
+            </ul>
         </Flex>
     );
-};
+}

@@ -95,5 +95,5 @@ export const CatalogViewProductWidgetView: FC<{}> = props =>
         );
     }
 
-    return <LayoutRoomPreviewerView roomPreviewer={ roomPreviewer } height={ 200 } />;
+    return <LayoutRoomPreviewerView roomPreviewer={ roomPreviewer } height={ 240 } />;
 };
