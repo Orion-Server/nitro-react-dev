@@ -13,7 +13,7 @@ export const FurnitureExternalImageView: FC<{}> = props =>
     if((objectId === -1) || (currentPhotoIndex === -1)) return null;
 
     return (
-        <NitroCardView className="nitro-external-image-widget" theme="primary-slim">
+        <NitroCardView className="nitro-external-image-widget" theme="primary">
             <NitroCardHeaderView headerText="" isGalleryPhoto={ true } onReportPhoto={ () => report(ReportType.PHOTO, { extraData: currentPhotos[currentPhotoIndex].w, roomId: currentPhotos[currentPhotoIndex].s, reportedUserId: GetSessionDataManager().userId, roomObjectId: Number(currentPhotos[currentPhotoIndex].u) }) } onCloseClick={ onClose } />
             <NitroCardContentView>
                 <CameraWidgetShowPhotoView currentIndex={ currentPhotoIndex } currentPhotos={ currentPhotos } />

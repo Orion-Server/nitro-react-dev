@@ -129,7 +129,7 @@ export const HcCenterView: FC<{}> = props =>
     );
 
     return (
-        <NitroCardView theme="primary-slim" className="nitro-hc-center">
+        <NitroCardView theme="primary" className="nitro-hc-center">
             <NitroCardHeaderView headerText={ LocalizeText('generic.hccenter') } onCloseClick={ () => setIsVisible(false) } />
             <Flex position="relative" className="bg-muted p-2">
                 <Column gap={ 1 }>

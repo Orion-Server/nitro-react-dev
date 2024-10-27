@@ -2,12 +2,16 @@
     line-height: 0 !important;
 }
 
+.icon-dark {
+    filter: brightness(0.8);
+}
+
 .icon-bright-on-hover:hover, .icon-bright {
-    filter: brightness(1.5);
+    filter: brightness(1.3);
 }
 
 .icon-active-darker {
-    filter: brightness(0.8);
+    filter: brightness(0.6);
     transform: scale(0.97);
 }
 

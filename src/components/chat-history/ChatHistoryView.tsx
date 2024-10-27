@@ -57,17 +57,19 @@ export const ChatHistoryView: FC<{}> = props =>
 
     if(!isVisible) return null;
 
+    console.debug({filteredChatHistory})
+
     return (
         <>
             { isVisible &&
                 <Flex gap={ 2 } className="nitro-chat-history">
                     <Column className="chat-history-content h-100">
                         <Column className="h-100">
-                            <InfiniteScroll scrollToBottom rows={ filteredChatHistory } rowRender={ row =>
+                            <InfiniteScroll column={true} scrollToBottom rows={ filteredChatHistory } rowRender={ row =>
                             {
                                 return (
-                                    <Flex alignItems="center" className="p-1" gap={ 2 }>
-                                        <Text variant="muted" small>{ row.timestamp }</Text>
+                                    <Flex alignItems="center" className="p-0" gap={ 2 }>
+                                        <Text variant="muted" small italics>{ row.timestamp }</Text>
                                         { (row.type === ChatEntryType.TYPE_CHAT) &&
                                             <div className="bubble-container" style={ { position: 'relative' } }>
                                                 { (row.style === 0) &&
@@ -81,13 +83,14 @@ export const ChatHistoryView: FC<{}> = props =>
                                                         <b className="username mr-1" dangerouslySetInnerHTML={ { __html: `${ row.name }: ` } } />
                                                         <span className="message" dangerouslySetInnerHTML={ { __html: `${ row.message }` } } />
                                                     </div>
+                                                    {/*<div className={"pointer"}></div>*/}
                                                 </div>
                                             </div> }
                                         { (row.type === ChatEntryType.TYPE_ROOM_INFO) &&
-                                            <>
+                                            <div className={"py-1"}>
                                                 <i className="icon icon-small-room" />
-                                                <Text textBreak wrap grow>{ row.name }</Text>
-                                            </> }
+                                                <Text variant={"danger"} textBreak wrap grow>{ row.name }</Text>
+                                            </div> }
                                     </Flex>
                                 )
                             } } />

@@ -17,6 +17,8 @@ export const LayoutCurrencyIcon: FC<CurrencyIconProps> = props =>
 
         if(classNames.length) newClassNames.push(...classNames);
 
+        newClassNames.push(`nitro-currency-icon-${ type }`);
+
         return newClassNames;
     }, [ classNames ]);
 
@@ -33,7 +35,7 @@ export const LayoutCurrencyIcon: FC<CurrencyIconProps> = props =>
     {
         let newStyle: CSSProperties = {};
 
-        newStyle.backgroundImage = urlString;
+        // newStyle.backgroundImage = urlString;
 
         if(Object.keys(style).length) newStyle = { ...newStyle, ...style };
 

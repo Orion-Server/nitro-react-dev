@@ -21,7 +21,7 @@ export const FurnitureGiftOpeningView: FC<{}> = props =>
     };
 
     return (
-        <NitroCardView className="nitro-gift-opening" theme="primary-slim">
+        <NitroCardView className="nitro-gift-opening" theme="primary">
             <NitroCardHeaderView headerText={ LocalizeText(senderName ? 'widget.furni.present.window.title_from' : 'widget.furni.present.window.title', [ 'name' ], [ senderName ]) } onCloseClick={ onClose } />
             <NitroCardContentView>
                 { (placedItemId === -1) &&

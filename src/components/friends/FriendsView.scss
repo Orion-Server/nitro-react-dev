@@ -117,16 +117,16 @@
     }
 
     .friend-bar-item {
-        height: 34px;
-        width: 130px;
-        margin: 0 3px;
+        height: 36px;
+        width: 127px;
+        margin: 0 2px;
         z-index: 0;
         position: relative;
         padding-left:38px;
         text-align: left;
         color: white;
         font-weight: bold;
-        font-size: 13px;
+        font-size: 12.375px;
 
         &.friend-bar-item-active {
             margin-bottom:21px;
@@ -146,6 +146,16 @@
         }
 
         &.friend-bar-search {
+            border-image-source: url(@/flashUI/assets/flash/toolbar/findfriend-bg.png);
+            border-image-slice:17 17 17 17 fill;
+            border-image-width:17px 17px 17px 17px;
+            border-image-repeat:repeat repeat;
+            color: #fff;
+
+            &:hover {
+                border-image-source: url(@/flashUI/assets/flash/toolbar/findfriend-bg-hover.png);
+            }
+
             padding-top: 0px;
             padding-bottom: 0px;
 

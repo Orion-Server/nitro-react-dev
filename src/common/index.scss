@@ -9,6 +9,8 @@
 
         &:not(.clear-bg) {
             background-color: $grid-active-bg-color  !important;
+            color: white;
+            font-weight: bold;
         }
     }
 
@@ -41,6 +43,50 @@
             background-color: $white;
             opacity: 0.1;
         }
+    }
+}
+.catalog-grid-active {
+    min-height: 65px;
+    padding: 2px;
+
+    &.active {
+        border-image-source: url(@/flashUI/assets/flash/catalogue/item_grid_highlight.png);
+        border-image-slice: 6 6 6 6 fill;
+        border-image-width: 6px 6px 6px 6px;
+
+        &:not(.clear-bg) {
+            background-color: $grid-active-bg-color !important;
+            border-radius: 5px;
+        }
+    }
+}
+
+.layout-catalog-grid-item {
+    height: 38px;
+    background-position: center top 6px;
+    background-repeat: no-repeat;
+
+    &.active {
+        border-image-source: url(@/flashUI/assets/flash/catalogue/item_grid_highlight.png);
+        border-image-slice: 6 6 6 6 fill;
+        border-image-width: 6px 6px 6px 6px;
+
+        &:not(.clear-bg) {
+            background-color: $grid-active-bg-color !important;
+        }
+    }
+
+    &.disabled {
+        cursor: not-allowed;
+
+        img {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+    }
+
+    .avatar-image {
+        background-position-y: -35px;
     }
 }
 
@@ -227,9 +273,27 @@
 .nitro-currency-icon {
     background-position: center;
     background-repeat: no-repeat;
-    width: 15px;
-    height: 15px;
+    width: 11px;
+    height: 11px;
+    background-size: contain;
 }
+
+.nitro-currency-icon--1 {
+    background-image: url('@/flashUI/assets/flash/catalogue/small_coin.png');
+}
+
+.nitro-currency-icon-5 {
+    background-image: url('@/flashUI/assets/flash/catalogue/small_diamond.png');
+}
+
+.nitro-currency-icon-0 {
+    background-image: url('@/flashUI/assets/flash/catalogue/small_ducket.png');
+}
+
+.nitro-currency-icon-hc {
+    background-image: url('@/flashUI/assets/flash/catalogue/hc.png');
+}
+
 
 .nitro-item-count {
     top: 2px;

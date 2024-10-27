@@ -1,8 +1,10 @@
 import { MouseEventType } from '@orion/nitro-renderer';
 import { FC, MouseEvent, useMemo, useState } from 'react';
 import { IPurchasableOffer, Offer, ProductTypeEnum } from '../../../../../api';
-import { LayoutAvatarImageView, LayoutGridItem, LayoutGridItemProps } from '../../../../../common';
+import { LayoutAvatarImageView, LayoutGridItem, LayoutGridItemProps, Column, Flex } from '../../../../../common';
 import { useCatalog, useInventoryFurni } from '../../../../../hooks';
+import {CatalogPriceDisplayWidgetView} from "components/catalog/views/page/widgets/CatalogPriceDisplayWidgetView";
+import {LayoutCatalogGridItem} from "common/layout/LayoutCatalogGridItem";
 
 interface CatalogGridOfferViewProps extends LayoutGridItemProps
 {
@@ -50,10 +52,25 @@ export const CatalogGridOfferView: FC<CatalogGridOfferViewProps> = props =>
 
     if(!product) return null;
 
+    // return (
+    //     <LayoutGridItem itemImage={ iconUrl } itemCount={ ((offer.pricingModel === Offer.PRICING_MODEL_MULTI) ? product.productCount : 1) } itemUniqueSoldout={ (product.uniqueLimitedItemSeriesSize && !product.uniqueLimitedItemsLeft) } itemUniqueNumber={ product.uniqueLimitedItemSeriesSize } itemActive={ itemActive } onMouseDown={ onMouseEvent } onMouseUp={ onMouseEvent } onMouseOut={ onMouseEvent } { ...rest }>
+    //         { (offer.product.productType === ProductTypeEnum.ROBOT) &&
+    //             <LayoutAvatarImageView figure={ offer.product.extraParam } headOnly={ true } direction={ 3 } /> }
+    //
+    //     </LayoutGridItem>
+    // );
+
     return (
-        <LayoutGridItem itemImage={ iconUrl } itemCount={ ((offer.pricingModel === Offer.PRICING_MODEL_MULTI) ? product.productCount : 1) } itemUniqueSoldout={ (product.uniqueLimitedItemSeriesSize && !product.uniqueLimitedItemsLeft) } itemUniqueNumber={ product.uniqueLimitedItemSeriesSize } itemActive={ itemActive } onMouseDown={ onMouseEvent } onMouseUp={ onMouseEvent } onMouseOut={ onMouseEvent } { ...rest }>
-            { (offer.product.productType === ProductTypeEnum.ROBOT) &&
+        <Column className="catalog-grid-active cursor-pointer" gap={ 0 } itemActive={ itemActive } onMouseDown={ onMouseEvent } onMouseUp={ onMouseEvent } onMouseOut={ onMouseEvent }>
+            <LayoutCatalogGridItem itemImage={ iconUrl } itemCount={ ((offer.pricingModel === Offer.PRICING_MODEL_MULTI) ? product.productCount : 1) } itemUniqueSoldout={ (product.uniqueLimitedItemSeriesSize && !product.uniqueLimitedItemsLeft) } itemUniqueNumber={ product.uniqueLimitedItemSeriesSize } { ...rest }>
+                { (offer.product.productType === ProductTypeEnum.ROBOT) &&
                 <LayoutAvatarImageView figure={ offer.product.extraParam } headOnly={ true } direction={ 3 } /> }
-        </LayoutGridItem>
+            </LayoutCatalogGridItem>
+            <Flex alignItems="end" justifyContent="end" fullWidth gap={ 0 } style={{padding: '0 1px'}} >
+                <Column gap={ 0 } style={{fontSize: '0.9em', fontWeight: 500}}>
+                    <CatalogPriceDisplayWidgetView vertical offer={ offer } />
+                </Column>
+            </Flex>
+        </Column>
     );
 };

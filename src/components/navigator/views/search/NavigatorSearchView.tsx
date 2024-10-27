@@ -3,6 +3,10 @@ import { FaSearch } from 'react-icons/fa';
 import { INavigatorSearchFilter, LocalizeText, SearchFilterOptions } from '../../../../api';
 import { Button, Flex } from '../../../../common';
 import { useNavigator } from '../../../../hooks';
+import {Select} from "common/Select";
+import {ChangeEvent} from "react";
+import {Base} from "../../../../common";
+import {FaTimes} from "react-icons/fa";
 
 export interface NavigatorSearchViewProps
 {
@@ -64,20 +68,31 @@ export const NavigatorSearchView: FC<NavigatorSearchViewProps> = props =>
     }, [ searchResult ]);
 
     return (
-        <Flex fullWidth gap={ 1 }>
+        <Flex fullWidth gap={3}>
             <Flex shrink>
-                <select className="form-select form-select-sm" value={ searchFilterIndex } onChange={ event => setSearchFilterIndex(parseInt(event.target.value)) }>
-                    { SearchFilterOptions.map((filter, index) =>
-                    {
-                        return <option key={ index } value={ index }>{ LocalizeText('navigator.filter.' + filter.name) }</option>;
-                    }) }
-                </select>
+                <Select className="form-select form-select-sm" value={searchFilterIndex} style={{width: '116px'}}
+                        onChange={event => setSearchFilterIndex(parseInt((event as ChangeEvent<HTMLSelectElement>).target.value))}>
+                    {SearchFilterOptions.map((filter, index) => {
+                        return <option key={index}
+                                       value={index}>{LocalizeText('navigator.filter.' + filter.name)}</option>;
+                    })}
+                </Select>
             </Flex>
-            <Flex fullWidth gap={ 1 }>
-                <input type="text" className="form-control form-control-sm" placeholder={ LocalizeText('navigator.filter.input.placeholder') } value={ searchValue } onChange={ event => setSearchValue(event.target.value) } onKeyDown={ event => handleKeyDown(event) } />
-                <Button variant="primary" onClick={ processSearch }>
-                    <FaSearch className="fa-icon" />
-                </Button>
+            <Flex gap={1} className={'navigator-search-input-wrapper'}>
+                <Flex fullWidth alignItems="center" position="relative">
+                    <input type="text" className="navigator-search-input form-control form-control-sm"
+                           placeholder={LocalizeText('navigator.filter.input.placeholder')} value={searchValue}
+                           onChange={event => setSearchValue(event.target.value)}
+                           onKeyDown={event => handleKeyDown(event)}/>
+                </Flex>
+                <Flex className={'navigator-search-input-button'} alignItems="center" justifyContent="center">
+                    {(!searchValue || !searchValue.length) &&
+                        <Base className="icon icon-pen">
+                        </Base>}
+                    {searchValue && !!searchValue.length &&
+                        <FaTimes className="cursor-pointer fa-icon" color={"#333333"}
+                                 onClick={event => setSearchValue('')}/>}
+                </Flex>
             </Flex>
         </Flex>
     );

@@ -6,17 +6,73 @@
         font-size: 20px;
     }
 
+    .grid-bg {
+        border-image-source: url(@/flashUI/assets/flash/catalogue/cata_bg.png);
+        border-image-slice: 6 6 6 6 fill;
+        border-image-width: 6px 6px 6px 6px;
+    }
+
+    .credits-bg {
+        border-image-source: url(@/flashUI/assets/flash/catalogue/credits_bg.png);
+        border-image-slice: 6 6 6 6 fill;
+        border-image-width: 6px 6px 6px 6px;
+    }
+
+    .credits-default-layout {
+        position: absolute;
+        bottom: 10px;
+        right: 8px;
+        font-size: 1.1em;
+        font-weight: 300 !important;
+        height: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .catalog-search-input-wrapper {
+        width: 100%;
+        height: 22px;
+        box-sizing: border-box;
+        background: #ececec;
+        border-radius: 5px;
+        border: 0.5px solid $base100;
+        padding: 4px;
+        font-size: 12px !important;
+
+        .catalog-search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 2px 2px 2px 0px;
+            color: $dark;
+            font-weight: 100;
+
+            &:active, &:focus {
+                border: none;
+                outline: none;
+            }
+
+            &::placeholder {
+                color: $oslo-gray;
+            }
+        }
+    }
     .catalog-search-button {
         min-width: 30px;
         width: 30px;
     }
 
     .quantity-input {
-        min-height: 17px;
-        height: 17px;
+        min-height: 23px;
+        height: 23px;
         width: 28px;
-        padding: 0 4px;
-        text-align: right;
+        padding: 4px;
+        text-align: left;
+        border: 0.1px solid $dark !important;
+        border-radius: 7px;
+        vertical-align: middle;
+        font-size: 0.9em;
     }
 }
 
@@ -40,9 +96,7 @@
 }
 
 .nitro-catalog-navigation-grid-container {
-    border-color: #b6bec5 !important;
-    background-color: #cdd3d9;
-    border: 2px solid;
+    @extend .grid-bg;
 
     .nitro-catalog-navigation-section {
         display: grid;
@@ -57,7 +111,7 @@
         font-size: $font-size-sm;
         height: 23px !important;
         border-color: unset !important;
-        background-color: #cdd3d9;
+        background-color: #D2D1CB;
         border: 0 !important;
         padding: 1px 3px;
 
@@ -65,6 +119,28 @@
             color: $black;
             font-size: 10px;
             padding: 1px;
+        }
+
+        &:hover, &.active {
+            border-color: $grid-active-border-color !important;
+
+            &:not(.clear-bg) {
+                background-color: #63C5E9 !important;
+                color: white !important;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+.catalog-item-grid-widget-view {
+    .layout-grid-item {
+        border-color: unset !important;
+        background-color: unset !important;
+        border: 0 !important;
+
+        &.active {
+            border: 2px solid #63C5E9 !important;
         }
     }
 }
@@ -92,8 +168,7 @@
         .icon-hc-banner {
             width: 68px;
             height: 40px;
-            background: url('@/assets/images/catalog/hc_big.png') center
-                no-repeat;
+            background: url('@/assets/images/catalog/hc_big.png') center no-repeat;
         }
     }
 }
@@ -149,6 +224,7 @@
     .autocomplete-gift-item {
         width: 100%;
         box-sizing: border-box;
+
         &:hover {
             background-color: #ebf4ff;
         }
