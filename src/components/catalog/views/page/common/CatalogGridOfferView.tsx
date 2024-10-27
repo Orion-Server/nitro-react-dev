@@ -68,7 +68,7 @@ export const CatalogGridOfferView: FC<CatalogGridOfferViewProps> = props =>
             </LayoutCatalogGridItem>
             <Flex alignItems="end" justifyContent="end" fullWidth gap={ 0 } style={{padding: '0 1px'}} >
                 <Column gap={ 0 } style={{fontSize: '0.9em', fontWeight: 500}}>
-                    <CatalogPriceDisplayWidgetView offer={ offer } />
+                    <CatalogPriceDisplayWidgetView vertical offer={ offer } />
                 </Column>
             </Flex>
         </Column>

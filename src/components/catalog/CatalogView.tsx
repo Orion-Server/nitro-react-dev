@@ -97,7 +97,7 @@ export const CatalogView: FC<{}> = props =>
                     <NitroCardContentView>
                         <Grid>
                             { !navigationHidden &&
-                                <Column size={ 4 } overflow="hidden">
+                                <Column size={ 4 } overflow="hidden" gap={0} style={{gap: '5px'}}>
                                     { activeNodes && (activeNodes.length > 0) &&
                                         <CatalogNavigationView node={ activeNodes[0] } /> }
                                 </Column> }

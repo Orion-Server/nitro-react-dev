@@ -7,17 +7,18 @@ import {useCatalog} from '../../../../../hooks';
 interface CatalogPriceDisplayWidgetViewProps {
     offer: IPurchasableOffer;
     separator?: boolean;
+    vertical?: boolean;
 }
 
 export const CatalogPriceDisplayWidgetView: FC<CatalogPriceDisplayWidgetViewProps> = props => {
-    const {offer = null, separator = true} = props;
+    const {offer = null, separator = true, vertical = false} = props;
     const {purchaseOptions = null} = useCatalog();
     const {quantity = 1} = purchaseOptions;
 
     if (!offer) return null;
 
     return (
-        <Flex justifyContent={'center'} alignItems={'end'} column>
+        <Flex justifyContent={'center'} alignItems={'end'} column={vertical}>
             {(offer.priceInCredits > 0) &&
                 <Flex alignItems="center" justifyContent={'end'} style={{gap: '2px'}}>
                     <Text bold>{(offer.priceInCredits * quantity)}</Text>
@@ -27,7 +28,7 @@ export const CatalogPriceDisplayWidgetView: FC<CatalogPriceDisplayWidgetViewProp
             {(offer.priceInActivityPoints > 0) &&
                 <Flex alignItems="center" justifyContent={'end'} style={{gap: '4px'}}>
                     {separator && (offer.priceInCredits > 0) &&
-                        <FaPlus style={{width: '8px', aspectRatio: '1/1'}} size="xs" color="black"
+                        <FaPlus style={{width: '8px', aspectRatio: '1/1', paddingLeft: "2px"}} size="xs" color="black"
                                 className="fa-icon"/>}
                     <Flex alignItems="center" justifyContent={'end'} style={{gap: '2px'}}>
                         <Text bold>{(offer.priceInActivityPoints * quantity)}</Text>

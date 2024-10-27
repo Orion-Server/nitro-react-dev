@@ -6,6 +6,30 @@
         font-size: 20px;
     }
 
+    .grid-bg {
+        border-image-source: url(@/flashUI/assets/flash/catalogue/cata_bg.png);
+        border-image-slice: 6 6 6 6 fill;
+        border-image-width: 6px 6px 6px 6px;
+    }
+
+    .credits-bg {
+        border-image-source: url(@/flashUI/assets/flash/catalogue/credits_bg.png);
+        border-image-slice: 6 6 6 6 fill;
+        border-image-width: 6px 6px 6px 6px;
+    }
+
+    .credits-default-layout {
+        position: absolute;
+        bottom: 10px;
+        right: 8px;
+        font-size: 1.1em;
+        font-weight: 300 !important;
+        height: 28px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
     .catalog-search-input-wrapper {
         width: 100%;
         height: 22px;
@@ -72,9 +96,7 @@
 }
 
 .nitro-catalog-navigation-grid-container {
-    border-color: #b6bec5 !important;
-    background-color: #D2D1CB;
-    border: 2px solid;
+    @extend .grid-bg;
 
     .nitro-catalog-navigation-section {
         display: grid;
