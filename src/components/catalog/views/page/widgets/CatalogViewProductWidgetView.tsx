@@ -3,6 +3,9 @@ import { FC, useEffect } from 'react';
 import { FurniCategory, Offer, ProductTypeEnum } from '../../../../../api';
 import { AutoGrid, Column, LayoutGridItem, LayoutRoomPreviewerView } from '../../../../../common';
 import { useCatalog } from '../../../../../hooks';
+import {Base} from "../../../../../common";
+import {Flex} from "../../../../../common";
+import {Text} from "../../../../../common";
 
 export const CatalogViewProductWidgetView: FC<{}> = props =>
 {
@@ -95,5 +98,16 @@ export const CatalogViewProductWidgetView: FC<{}> = props =>
         );
     }
 
-    return <LayoutRoomPreviewerView roomPreviewer={ roomPreviewer } height={ 240 } />;
+    return (<Flex fullWidth style={{
+        height: '240px',
+        position: 'relative'
+    }}>
+        <Text variant={'white'} bold grow truncate style={{
+            position: 'absolute',
+            top: 20,
+            left: 7,
+            zIndex: 2
+        }}>{currentOffer.localizationName}</Text>
+        <LayoutRoomPreviewerView roomPreviewer={ roomPreviewer } height={ 240 } />
+    </Flex>);
 };

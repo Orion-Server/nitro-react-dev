@@ -3,15 +3,16 @@ import { Flex, FlexProps } from '../..';
 
 interface NitroCardTabsProps extends FlexProps
 {
+    fullStretch?: boolean
     subClassName?: string;
 }
 export const NitroCardTabsView: FC<NitroCardTabsProps> = props =>
 {
-    const { justifyContent = 'center', gap = 1, classNames = [], children = null,subClassName = '', ...rest } = props;
+    const { fullStretch = false, justifyContent = 'center', gap = 1, classNames = [], children = null,subClassName = '', ...rest } = props;
 
     const getClassNames = useMemo(() =>
     {
-        const newClassNames: string[] = [ 'container-fluid', 'nitro-card-tabs', 'position-relative' ];
+        const newClassNames: string[] = [ 'container-fluid', 'nitro-card-tabs', 'position-relative', 'w-100' ];
 
         if(classNames.length) newClassNames.push(...classNames);
 

@@ -5,6 +5,11 @@
 @import './icons';
 @import './utils';
 
+.btn-xs {
+    height: 25px;
+  min-height: 25px;
+}
+
 .btn-sm {
   min-height: 28px;
 }

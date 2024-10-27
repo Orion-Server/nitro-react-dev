@@ -42,7 +42,8 @@
 .btn-success {
   border-image-source: url("@/assets/flash/buttons/button_success.png");
   color: #fff;
-  font-family: ubuntuBold;
+  font-family: Ubuntu;
+    font-weight: bold;
 
   &:hover {
     border-image-source: url("@/assets/flash/buttons/button_success_hover.png");

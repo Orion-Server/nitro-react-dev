@@ -46,7 +46,12 @@
     fieldset:disabled & {
         pointer-events: none;
         opacity: $btn-disabled-opacity;
+        border: 1px solid rgba(177, 177, 172) !important;
+        border-radius: 6px;
+        background: #D6D6D1 !important;
+        color: $oslo-gray !important;
         @include box-shadow(none);
+        font-weight: 100;
     }
 }
 
@@ -116,6 +121,10 @@
     @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $btn-font-size-sm, $btn-border-radius-sm);
 }
 
+.btn-xs {
+    @include button-size($btn-padding-y-xs, $btn-padding-x-xs, $btn-font-size-xs, $btn-border-radius-xs);
+}
+
 //
 // Alternate buttons
 //
@@ -123,9 +132,12 @@
 // scss-docs-start btn-variant-loops
 
 .btn-success {
+    border-image-slice: 6 6 6 6 fill;
+    border-image-width: 6px 6px 6px 6px;
     border-image-source: url("@/flashUI/assets/flash/buttons/button_success.png");
     color: #fff;
-    font-family: ubuntuBold;
+    font-family: Ubuntu;
+    font-weight: bold;
 
     &:hover {
         border-image-source: url("@/flashUI/assets/flash/buttons/button_success_hover.png");
@@ -134,7 +146,23 @@
     &:active {
         border-image-source: url("@/flashUI/assets/flash/buttons/button_success_active.png");
     }
+}
 
+.btn-default {
+     border-image-slice: 5 5 5 5 fill;
+    border-image-width: 5px 5px 5px 5px;
+    border-image-source: url("@/flashUI/assets/flash/buttons/button.png");
+    color: $black !important;
+    font-family: Ubuntu;
+    font-weight: 300;
+
+    &:hover {
+        border-image-source: url("@/flashUI/assets/flash/buttons/button_hover.png");
+    }
+
+    &:active {
+        border-image-source: url("@/flashUI/assets/flash/buttons/button_active.png");
+    }
 }
 
 // scss-docs-end btn-variant-loops

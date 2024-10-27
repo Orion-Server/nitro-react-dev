@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { FaCaretLeft, FaCaretRight } from 'react-icons/fa';
-import { Flex } from '../../../../../common';
+import { Flex, Text } from '../../../../../common';
 import { useCatalog } from '../../../../../hooks';
 
 const MIN_VALUE: number = 1;
@@ -33,12 +33,13 @@ export const CatalogSpinnerWidgetView: FC<{}> = props =>
     if(!currentOffer || !currentOffer.bundlePurchaseAllowed) return null;
 
     return (
-        <>
-            <Flex alignItems="center" gap={ 1 }>
+        <Flex alignItems={'center'} gap={1}>
+            <Text variant={'dark'} style={{fontWeight: 200}}>Quantidade</Text>
+            <Flex alignItems="center" style={{gap: '2px'}}>
                 <FaCaretLeft className="text-black cursor-pointer fa-icon" onClick={ event => updateQuantity(quantity - 1) } />
                 <input type="number" className="form-control form-control-sm quantity-input" value={ quantity } onChange={ event => updateQuantity(event.target.valueAsNumber) } />
                 <FaCaretRight className="text-black cursor-pointer fa-icon" onClick={ event => updateQuantity(quantity + 1) } />
             </Flex>
-        </>
+        </Flex>
     );
 };

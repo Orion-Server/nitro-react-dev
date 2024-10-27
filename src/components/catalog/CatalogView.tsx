@@ -72,19 +72,19 @@ export const CatalogView: FC<{}> = props =>
             { isVisible &&
                 <NitroCardView uniqueKey="catalog" className="nitro-catalog" style={ GetConfigurationValue('catalog.headers') ? { width: 570 } : {} }>
                     <NitroCardHeaderView headerText={ LocalizeText('catalog.title') } onCloseClick={ event => setIsVisible(false) } />
-                    <NitroCardTabsView>
+                    <NitroCardTabsView subClassName={"w-100"}>
                         { rootNode && (rootNode.children.length > 0) && rootNode.children.map(child =>
                         {
                             if(!child.isVisible) return null;
 
                             return (
-                                <NitroCardTabsItemView key={ child.pageId } isActive={ child.isActive } onClick={ event =>
+                                <NitroCardTabsItemView justifyContent={'center'} key={ child.pageId } isActive={ child.isActive } onClick={ event =>
                                 {
                                     if(searchResult) setSearchResult(null);
 
                                     activateNode(child);
                                 } } >
-                                    <Flex gap={ GetConfigurationValue('catalog.tab.icons') ? 1 : 0 } alignItems="center">
+                                    <Flex gap={ GetConfigurationValue('catalog.tab.icons') ? 1 : 0 } alignItems="center" justifyContent={'center'}>
                                         { GetConfigurationValue('catalog.tab.icons') && <CatalogIconView icon={ child.iconId } /> }
                                         { child.localization }
                                     </Flex>

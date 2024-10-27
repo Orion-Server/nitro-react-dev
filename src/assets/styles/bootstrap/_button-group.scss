@@ -61,6 +61,7 @@
 //
 // Remix the default button sizing classes into new ones for easier manipulation.
 
+.btn-group-xs > .btn { @extend .btn-xs; }
 .btn-group-sm > .btn { @extend .btn-sm; }
 .btn-group-lg > .btn { @extend .btn-lg; }
 
@@ -82,6 +83,11 @@
   .dropstart &::before {
     margin-right: 0;
   }
+}
+
+.btn-xs + .dropdown-toggle-split {
+  padding-right: $btn-padding-x-xs * .75;
+  padding-left: $btn-padding-x-xs * .75;
 }
 
 .btn-sm + .dropdown-toggle-split {

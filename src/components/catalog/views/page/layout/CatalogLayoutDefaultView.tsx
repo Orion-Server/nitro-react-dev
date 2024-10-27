@@ -10,6 +10,8 @@ import {CatalogSpinnerWidgetView} from '../widgets/CatalogSpinnerWidgetView';
 import {CatalogTotalPriceWidget} from '../widgets/CatalogTotalPriceWidget';
 import {CatalogViewProductWidgetView} from '../widgets/CatalogViewProductWidgetView';
 import {CatalogLayoutProps} from './CatalogLayout.types';
+import {LocalizeText} from "../../../../../api";
+import {Button} from "../../../../../common";
 
 export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = props => {
     const {page = null} = props;
@@ -44,24 +46,23 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = props => {
                 </Column>
                 {currentOffer ?
                     <>
-                        <Column gap={1} classNames={["mt-auto"]}>
+                        <Column gap={1} style={{minHeight: '57px'}} justifyContent={'end'}>
                             <CatalogLimitedItemWidgetView fullWidth/>
-                            <Flex justifyContent="between">
-                                <Column gap={1}>
-                                    <Text bold={true} grow truncate>{currentOffer.localizationName}</Text>
+                            <Flex justifyContent="between" style={{minHeight: '28px'}}>
+                                {currentOffer && currentOffer.bundlePurchaseAllowed && (<Column grow justifyContent={'center'} gap={1}>
                                     <CatalogSpinnerWidgetView/>
-                                </Column>
-                                <CatalogTotalPriceWidget justifyContent="end" alignItems="end"/>
+                                </Column>)}
+                                <CatalogTotalPriceWidget grow justifyContent="center" alignItems="center"/>
                             </Flex>
                             <CatalogPurchaseWidgetView/>
                         </Column>
                     </> :
                     <>
-                        <Column gap={1} classNames={["mt-auto"]} style={{minHeight: '67px'}} justifyContent={"end"}>
+                        <Column gap={1} style={{minHeight: '57px'}} justifyContent={"end"}>
                             <Flex justifyContent="between">
-                                <Column gap={1}>
-                                    <Text bold={true} grow truncate>Escolha um item!</Text>
-                                </Column>
+                                <Button disabled size={"sm"} fullWidth>
+                                    <Text bold={true} grow truncate>{LocalizeText('catalog.purchase.select.info')}</Text>
+                                </Button>
                             </Flex>
                         </Column>
                     </>
