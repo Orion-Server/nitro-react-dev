@@ -10,7 +10,7 @@ export const FurnitureAreaHideView: FC<{}> = props =>
     if(objectId === -1) return null;
 
     return (
-        <NitroCardView theme="primary-slim" className="nitro-room-widget-area-hide" style={ { maxWidth: '340px' }}>
+        <NitroCardView theme="primary" className="nitro-room-widget-area-hide" style={ { maxWidth: '340px' }}>
             <NitroCardHeaderView headerText={ LocalizeText('widget.areahide.title') } onCloseClick={ onClose } />
             <NitroCardContentView overflow="hidden" justifyContent="between">
                 <Column gap={ 2 }>

@@ -3,16 +3,18 @@ import { GetUserProfile } from '../../api';
 import { Base, BaseProps } from '../Base';
 import { Flex } from '../Flex';
 import { Text } from '../Text';
+import {ColorVariantType} from "common/types";
 
 export interface UserProfileIconViewProps extends BaseProps<HTMLDivElement>
 {
     userId?: number;
     userName?: string;
+    userNameVariant?: ColorVariantType;
 }
 
 export const UserProfileIconView: FC<UserProfileIconViewProps> = props =>
 {
-    const { userId = 0, userName = null, classNames = [], pointer = true, children = null, ...rest } = props;
+    const { userId = 0, userName = null, userNameVariant = 'white', classNames = [], pointer = true, children = null, ...rest } = props;
     const [hovered, setHovered] = useState(false);
 
     const getClassNames = useMemo(() =>
@@ -31,7 +33,7 @@ export const UserProfileIconView: FC<UserProfileIconViewProps> = props =>
             <Base classNames={ getClassNames } { ... rest }>
                 { children }
             </Base>
-            <Text variant='white' style={{ lineHeight: 'normal' }}>{userName}</Text>
+            <Text variant={userNameVariant} style={{ lineHeight: 'normal' }}>{userName}</Text>
         </Flex>
     );
 };

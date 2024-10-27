@@ -23,7 +23,7 @@ export const FurnitureMysteryTrophyOpenDialogView: FC<FurnitureMysteryTrophyOpen
     if(objectId === -1) return null;
 
     return (
-        <NitroCardView className="nitro-mysterytrophy-dialog no-resize" theme="primary-slim">
+        <NitroCardView className="nitro-mysterytrophy-dialog no-resize" theme="primary">
             <NitroCardHeaderView center headerText={ LocalizeText('mysterytrophy.header.title') } onCloseClick={ onClose } />
             <NitroCardContentView>
                 <Flex className="mysterytrophy-dialog-top p-3">

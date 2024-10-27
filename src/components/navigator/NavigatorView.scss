@@ -2,6 +2,36 @@
     width: $navigator-width;
     height: $navigator-height;
 
+    .navigator-search-input-wrapper {
+        width: 234px;
+        height: 22px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border-radius: 5px;
+        border: 0.5px solid $base100;
+        padding: 6px;
+        font-size: 12px !important;
+
+        .navigator-search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 2px 2px 2px 0px;
+            color: $dark;
+            font-weight: 100;
+
+            &:active, &:focus {
+                border: none;
+                outline: none;
+            }
+
+            &::placeholder {
+                color: $oslo-gray;
+                font-style: italic;
+            }
+        }
+    }
+
     .navigator-grid {
 
         .navigator-item {
@@ -15,17 +45,17 @@
         &:not(.two-columns) {
 
             .navigator-item {
-    
+
                 &:nth-child(odd) {
                     background-color: $grid-active-bg-color;
                 }
             }
         }
-    
+
         &.two-columns {
-    
+
             .navigator-item {
-        
+
                 &:nth-child(4n-2),
                 &:nth-child(4n-3) {
                     background: $grid-active-bg-color;
@@ -49,7 +79,8 @@
 }
 
 .nitro-room-settings {
-    width: 400px;
+    width: 342px;
+    height: 476px;
 
     .list-container {
         height: 100px;

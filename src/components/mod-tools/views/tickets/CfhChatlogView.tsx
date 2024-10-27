@@ -31,7 +31,7 @@ export const CfhChatlogView: FC<CfhChatlogViewProps> = props =>
     }, [ issueId ]);
 
     return (
-        <NitroCardView className="nitro-mod-tools-chatlog" theme="primary-slim">
+        <NitroCardView className="nitro-mod-tools-chatlog" theme="primary">
             <NitroCardHeaderView headerText={ 'Issue Chatlog' } onCloseClick={ onCloseClick } />
             <NitroCardContentView className="text-black">
                 { chatlogData && <ChatlogView records={ [ chatlogData.chatRecord ] } /> }
