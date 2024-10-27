@@ -6,6 +6,34 @@
         font-size: 20px;
     }
 
+    .catalog-search-input-wrapper {
+        width: 100%;
+        height: 22px;
+        box-sizing: border-box;
+        background: #ececec;
+        border-radius: 5px;
+        border: 0.5px solid $base100;
+        padding: 4px;
+        font-size: 12px !important;
+
+        .catalog-search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 2px 2px 2px 0px;
+            color: $dark;
+            font-weight: 100;
+
+            &:active, &:focus {
+                border: none;
+                outline: none;
+            }
+
+            &::placeholder {
+                color: $oslo-gray;
+            }
+        }
+    }
     .catalog-search-button {
         min-width: 30px;
         width: 30px;

@@ -4,6 +4,7 @@ import { FaSearch, FaTimes } from 'react-icons/fa';
 import { CatalogPage, CatalogType, FilterCatalogNode, FurnitureOffer, GetOfferNodes, ICatalogNode, ICatalogPage, IPurchasableOffer, LocalizeText, PageLocalization, SearchResult } from '../../../../../api';
 import { Button, Flex } from '../../../../../common';
 import { useCatalog } from '../../../../../hooks';
+import {Base} from "../../../../../common";
 
 export const CatalogSearchView: FC<{}> = props =>
 {
@@ -77,18 +78,17 @@ export const CatalogSearchView: FC<{}> = props =>
     }, [ offersToNodes, currentType, rootNode, searchValue, setCurrentPage, setSearchResult ]);
 
     return (
-        <Flex gap={ 1 }>
+        <Flex gap={ 1 } className={'catalog-search-input-wrapper'}>
             <Flex fullWidth alignItems="center" position="relative">
-                <input type="text" className="form-control form-control-sm" placeholder={ LocalizeText('generic.search') } value={ searchValue } onChange={ event => setSearchValue(event.target.value) } />
+                <input type="text" className="catalog-search-input form-control form-control-sm" placeholder={ LocalizeText('generic.search') } value={ searchValue } onChange={ event => setSearchValue(event.target.value) } />
             </Flex>
+            <Flex className={'catalog-search-input-button'} alignItems="center" justifyContent="center">
             { (!searchValue || !searchValue.length) &&
-                <Button variant="primary" className="catalog-search-button">
-                    <FaSearch className="fa-icon" />
-                </Button> }
+                <Base className="icon icon-pen">
+                </Base> }
             { searchValue && !!searchValue.length &&
-                <Button variant="primary" className="catalog-search-button" onClick={ event => setSearchValue('') }>
-                    <FaTimes className="fa-icon" />
-                </Button> }
+                    <FaTimes className="cursor-pointer fa-icon" color={"#333333"} onClick={ event => setSearchValue('')} />}
+            </Flex>
         </Flex>
     );
 };

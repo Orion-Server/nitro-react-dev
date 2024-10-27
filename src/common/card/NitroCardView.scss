@@ -1,4 +1,4 @@
-$nitro-card-tabs-height: 35px;
+$nitro-card-tabs-height: 36px;
 
 .nitro-card {
     border-radius: 8px;
@@ -87,11 +87,13 @@ $nitro-card-tabs-height: 35px;
                 font-weight: 300;
                 flex-grow: 1;
 
+                &.active {
+                    border-width: 2px !important;
+                    border-bottom: 1px solid black;
+                }
                 &:hover, &.active {
                     background-color: $light;
                     border-color: $border-color $border-color $light !important;
-                    border-width: 2px;
-                    border-bottom: 1px solid black;
 
                     //&:before {
                     //    background: $white;

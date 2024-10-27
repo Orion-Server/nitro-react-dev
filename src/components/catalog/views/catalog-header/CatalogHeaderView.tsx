@@ -28,7 +28,7 @@ export const CatalogHeaderView: FC<CatalogHeaderViewProps> = props =>
 
        console.debug({pageNode, currentPage})
 
-    return <Flex center fullWidth className="nitro-catalog-header" style={{minHeight: '90px', maxHeight: '90px', position: "relative"}}>
+    return <Flex center fullWidth className="nitro-catalog-header" style={{minHeight: '89px', maxHeight: '89px', position: "relative"}}>
         <Base fullWidth fullHeight style={{
             position: "absolute",
             zIndex: 1,
@@ -36,7 +36,7 @@ export const CatalogHeaderView: FC<CatalogHeaderViewProps> = props =>
             backgroundSize: 'cover',
             backgroundPosition: 'center',
         }} />
-        <Base fullWidth fullHeight style={{backgroundColor: "rgba(21,66,87)", zIndex: 2, opacity: 0.9, position: 'absolute'}} />
+        <Base fullWidth fullHeight style={{backgroundColor: "rgba(21,66,87)", zIndex: 2, opacity: 0.90, position: 'absolute'}} />
         <Flex style={{padding: "12px 10px 10px 20px", gap: "20px", zIndex: 3}} fullWidth fullHeight alignItems={"center"}>
             <CatalogIconView icon={ pageNode?.iconId } width={35} height={35} />
             <Flex fullWidth fullHeight column>

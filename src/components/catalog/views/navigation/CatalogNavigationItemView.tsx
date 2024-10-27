@@ -26,7 +26,7 @@ export const CatalogNavigationItemView: FC<CatalogNavigationItemViewProps> = pro
             <LayoutGridItem gap={ 2 } column={ false } itemActive={ node.isActive } onClick={ event => activateNode(node) } className={ child ? 'inset' : '' }>
                 <CatalogIconView icon={ node.iconId } />
                 <Text grow truncate variant={node.isActive? "white" : (isSubItem? "primary" : "dark")} italics={isSubItem} style={{
-                    fontWeight: (node.isActive? 700 : 500)
+                    fontWeight: (node.isActive? 700 : 500), fontSize: '0.9em'
                 }}>{ node.localization }</Text>
                 { node.isBranch &&
                     <>

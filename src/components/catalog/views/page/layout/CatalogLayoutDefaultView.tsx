@@ -19,10 +19,10 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = props => {
 
     return (
         <>
-            <Flex column={true} fullHeight={true}>
+            <Flex column={true} fullHeight={true} style={{gap: '2px'}}>
                 <Column size={12}>
                     {!currentOffer &&
-                        <Flex gap={2} column={true} classNames={["mt-2"]} style={{height: 240}}>
+                        <Flex gap={2} column={true} style={{height: 240}}>
                             {!!page.localization.getImage(1) &&
                                 <LayoutImage style={{height: "100%"}} imageUrl={page.localization.getImage(1)}/>}
                             {/*<Text center dangerouslySetInnerHTML={ { __html: page.localization.getText(0) } } />*/}
@@ -40,7 +40,7 @@ export const CatalogLayoutDefaultView: FC<CatalogLayoutProps> = props => {
                             </Flex>
                         </>}
                 </Column>
-                <Column size={12} overflow="hidden" classNames={["my-2 border border-muted rounded bg-gainsboro p-1"]}
+                <Column size={12} overflow="hidden" classNames={["border border-muted rounded bg-gainsboro p-1"]}
                         grow>
                     <CatalogItemGridWidgetView/>
                 </Column>
