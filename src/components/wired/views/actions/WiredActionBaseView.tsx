@@ -5,11 +5,12 @@ import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../ap
 import { Column, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredBaseView } from '../WiredBaseView';
+import {WiredAdvancedSliderProps} from "../../../../common";
 
 export interface WiredActionBaseViewProps
 {
     hasSpecialInput: boolean;
-    advancedSettings?: ReactNode;
+    advancedSettings?: WiredAdvancedSliderProps;
     requiresFurni: number;
     save: () => void;
 }

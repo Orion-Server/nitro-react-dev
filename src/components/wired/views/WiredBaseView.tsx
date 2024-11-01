@@ -4,13 +4,19 @@ import { LocalizeText, WiredFurniType, WiredSelectionVisualizer } from '../../..
 import { Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../common';
 import { useWired } from '../../../hooks';
 import { WiredFurniSelectorView } from './WiredFurniSelectorView';
+import {WiredType} from "common/UniversalWiredView";
+import {WiredAdvancedSlider} from "../../../common";
+import {WiredAdvancedSliderProps} from "../../../common";
+import {WiredInput} from "common/UniversalWiredView";
+import {WiredDynamicInputs} from "common/WiredDynamicInputs";
 
 export interface WiredBaseViewProps
 {
-    wiredType: string;
+    wiredType: WiredType | string;
     requiresFurni: number;
     hasSpecialInput: boolean;
-    advancedSettings?: ReactNode;
+    inputs?: [] | WiredInput[],
+    advancedSettings?: WiredAdvancedSliderProps,
     extraContent?: ReactNode;
     save: () => void;
     validate?: () => boolean;
@@ -18,7 +24,7 @@ export interface WiredBaseViewProps
 
 export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
 {
-    const { wiredType = '', requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, validate = null, children = null, hasSpecialInput = false, advancedSettings = false, extraContent = null } = props;
+    const { wiredType = '', requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, validate = null, children = null, hasSpecialInput = false, advancedSettings = null, extraContent = null, inputs = null } = props;
     const [ wiredName, setWiredName ] = useState<string>(null);
     const [ wiredDescription, setWiredDescription ] = useState<string>(null);
     const [ needsSave, setNeedsSave ] = useState<boolean>(false);
@@ -99,6 +105,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
                     </Flex>
                     <Text small>{ wiredDescription }</Text>
                 </Column>
+                { inputs && <WiredDynamicInputs inputs={inputs} />}
                 { !!children && <hr className="m-0 bg-dark" /> }
                 { children }
                 { (requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE) &&
@@ -108,7 +115,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
                     </> }
                 { !!extraContent && <hr className="m-0 bg-dark" /> }
                 { extraContent && extraContent }
-                { advancedSettings && advancedSettings }
+                { advancedSettings && <WiredAdvancedSlider {...advancedSettings}/>}
                 <Flex alignItems="center" gap={ 1 }>
                     <Button fullWidth variant="success" onClick={ onSave }>{ LocalizeText('wiredfurni.ready') }</Button>
                     <Button fullWidth variant="secondary" onClick={ onClose }>{ LocalizeText('cancel') }</Button>

@@ -10,10 +10,13 @@ export enum WiredAdvancedSliderOptions {
     USE_SELECTOR_FURNIS = "wiredparams.advanced.use_selector_furnis",
     USE_SIGNAL_FURNIS = "wiredparams.advanced.use_signal_furnis",
     USE_ACTIVATION_ITEMS = "wiredparams.advanced.use_activation_items",
+    USE_ALL_FURNIS_IN_ROOM = "wiredparams.advanced.use_all_furnis_in_room",
 
+    USE_SPECIFIED_BOT_BY_NAME = "wiredparams.advanced.use_specified_bot_by_name",
     USE_ACTIVATION_USER = "wiredparams.advanced.use_activation_user",
     USE_SELECTOR_USERS = "wiredparams.advanced.use_selector_users",
-    USE_SIGNAL_USERS = "wiredparams.advanced.use_signal_users"
+    USE_SIGNAL_USERS = "wiredparams.advanced.use_signal_users",
+    USE_ALL_USERS_IN_ROOM = "wiredparams.advanced.use_all_users_in_room"
 }
 
 export interface WiredAdvancedSliderProps extends BaseProps<HTMLDivElement>
