@@ -7,7 +7,7 @@ import {UniversalWiredView} from "common/UniversalWiredView";
 import {WiredType} from "common/UniversalWiredView";
 
 export const WiredActionItemToItem: FC<{}> = props => {
-    const {trigger = null, advancedParams, setAdvancedParams = null} = useWired();
+    const {trigger = null, advancedData, setAdvancedData = null} = useWired();
 
     const save = () => {
     }
@@ -15,7 +15,7 @@ export const WiredActionItemToItem: FC<{}> = props => {
     useEffect(() => {
         if (!trigger) return;
 
-        setAdvancedParams((trigger.advancedParams.length > 0) ? trigger.advancedParams : []);
+        setAdvancedData((trigger.advancedData.length > 0) ? trigger.advancedData : []);
     }, [trigger])
 
     return (
@@ -31,8 +31,8 @@ export const WiredActionItemToItem: FC<{}> = props => {
             save={save}
             advancedSettings={{
                 alwaysShow: true,
-                values: advancedParams,
-                onSelectedOptionsChanged: setAdvancedParams,
+                values: advancedData,
+                onSelectedOptionsChanged: setAdvancedData,
                 titles: ['Os itens em movimento:', 'Os itens alvo:'],
                 options: [
                     [

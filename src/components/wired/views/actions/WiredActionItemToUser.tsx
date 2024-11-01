@@ -6,14 +6,14 @@ import { useWired } from '../../../../hooks';
 
 export const WiredActionItemToUser: FC<{}> = props =>
 {
-    const { trigger = null, advancedParams, setAdvancedParams = null } = useWired();
+    const { trigger = null, advancedData, setAdvancedData = null } = useWired();
 
     const save = () => {}
 
     useEffect(() => {
         if(!trigger) return;
 
-        setAdvancedParams((trigger.advancedParams.length > 0) ? trigger.advancedParams : []);
+        setAdvancedData((trigger.advancedData.length > 0) ? trigger.advancedData : []);
     }, [ trigger ])
 
     return (
@@ -23,8 +23,8 @@ export const WiredActionItemToUser: FC<{}> = props =>
             save={ save }
             advancedSettings={{
                 alwaysShow: true,
-                values: advancedParams,
-                onSelectedOptionsChanged: setAdvancedParams,
+                values: advancedData,
+                onSelectedOptionsChanged: setAdvancedData,
                 titles: [ 'Os itens em movimento:', 'O usuário alvo:' ],
                 options: [
                     [
