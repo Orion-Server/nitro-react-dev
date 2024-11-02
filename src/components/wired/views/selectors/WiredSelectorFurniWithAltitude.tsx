@@ -15,11 +15,22 @@ export const WiredSelectorFurniWithAltitude: FC<{}> = props => {
             inputs={[
                 {
                     type: 'stack',
+                    label: 'Escolha o tipo:',
+                    inputs: [
+                        {
+                            type: 'radio',
+                            options: ['Menor que', 'Igual a', 'Maior a'],
+                            intParamIndex: 2
+                        }
+                    ]
+                },
+                {
+                    type: 'stack',
                     label: 'Digite a altura:',
                     inputs: [
                         {
                             type: 'number',
-                            intParamIndex: 2
+                            intParamIndex: 3
                         },
                     ]
                 },
