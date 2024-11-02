@@ -1,5 +1,4 @@
-import { AddonDefinition, ConditionDefinition, OpenMessageComposer, Triggerable, TriggerDefinition, UpdateActionMessageComposer, UpdateAddonMessageComposer, UpdateConditionMessageComposer, UpdateTriggerMessageComposer, WiredActionDefinition, WiredFurniActionEvent, WiredFurniConditionEvent, WiredFurniTriggerEvent, WiredOpenEvent, WiredSaveSuccessEvent } from '@orion/nitro-renderer';
-import { WiredFurniAddonEvent } from '@orion/nitro-renderer/packages/communication/src/messages/incoming/roomevents/WiredFurniAddonEvent';
+import { AddonDefinition, ConditionDefinition, OpenMessageComposer, Triggerable, TriggerDefinition, UpdateActionMessageComposer, UpdateAddonMessageComposer, UpdateConditionMessageComposer, UpdateTriggerMessageComposer, WiredActionDefinition, WiredFurniActionEvent, WiredFurniConditionEvent, WiredFurniTriggerEvent, WiredOpenEvent, WiredSaveSuccessEvent, WiredFurniAddonEvent, WiredFurniSelectorEvent } from '@orion/nitro-renderer';
 import { useEffect, useState } from 'react';
 import { useBetween } from 'use-between';
 import { IsOwnerOfFloorFurniture, LocalizeText, SendMessageComposer, WiredFurniType, WiredSelectionVisualizer } from '../../api';
@@ -124,6 +123,13 @@ const useWiredState = () =>
     });
 
     useMessageEvent<WiredFurniAddonEvent>(WiredFurniAddonEvent, event =>
+    {
+        const parser = event.getParser();
+
+        setTrigger(parser.definition);
+    });
+
+    useMessageEvent<WiredFurniSelectorEvent>(WiredFurniSelectorEvent, event =>
     {
         const parser = event.getParser();
 
