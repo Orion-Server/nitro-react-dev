@@ -1,5 +1,22 @@
 import { WiredSelectorLayoutCode } from '../../../../api';
 import {WiredSelectorFurniByType} from "components/wired/views/selectors/WiredSelectorFurniByType";
+import {WiredSelectorSelectedFurnis} from "components/wired/views/selectors/WiredSelectorSelectedFurnis";
+import {WiredSelectorRemoteSelector} from "components/wired/views/selectors/WiredSelectorRemoteSelector";
+import {WiredSelectorUsersByType} from "components/wired/views/selectors/WiredSelectorUsersByType";
+import {WiredSelectorUsersInTeam} from "components/wired/views/selectors/WiredSelectorUsersInTeam";
+import {WiredSelectorFurniOnFurni} from "components/wired/views/selectors/WiredSelectorFurniOnFurni";
+import {WiredSelectorFurniFromSignal} from "components/wired/views/selectors/WiredSelectorFurniFromSignal";
+import {WiredSelectorFurniInNeighborhood} from "components/wired/views/selectors/WiredSelectorFurniInNeighborhood";
+import {WiredSelectorFurniInArea} from "components/wired/views/selectors/WiredSelectorFurniInArea";
+import {WiredSelectorUsersOnFurni} from "components/wired/views/selectors/WiredSelectorUsersOnFurni";
+import {WiredSelectorUsersPerformingAction} from "components/wired/views/selectors/WiredSelectorUsersPerformingAction";
+import {WiredSelectorUsersFromSignal} from "components/wired/views/selectors/WiredSelectorUsersFromSignal";
+import {WiredSelectorUsersByName} from "components/wired/views/selectors/WiredSelectorUsersByName";
+import {WiredSelectorUsersInNeighborhood} from "components/wired/views/selectors/WiredSelectorUsersInNeighborhood";
+import {WiredSelectorUsersInArea} from "components/wired/views/selectors/WiredSelectorUsersInArea";
+import {WiredSelectorUsersWithHanditem} from "components/wired/views/selectors/WiredSelectorUsersWithHanditem";
+import {WiredSelectorUsersInGroup} from "components/wired/views/selectors/WiredSelectorUsersInGroup";
+import { WiredSelectorFurniWithAltitude } from './WiredSelectorFurniWithAltitude';
 
 export const WiredSelectorLayoutView = (code: number) =>
 {
@@ -8,39 +25,39 @@ export const WiredSelectorLayoutView = (code: number) =>
         case WiredSelectorLayoutCode.FURNI_BY_TYPE:
             return <WiredSelectorFurniByType />;
         case WiredSelectorLayoutCode.SELECTED_FURNIS:
-            return null;
+            return <WiredSelectorSelectedFurnis />;
         case WiredSelectorLayoutCode.USERS_BY_TYPE:
-            return null;
+            return <WiredSelectorUsersByType />;
         case WiredSelectorLayoutCode.USERS_IN_TEAM:
-            return null;
+            return <WiredSelectorUsersInTeam />;
         case WiredSelectorLayoutCode.FURNI_ON_FURNI:
-            return null;
+            return <WiredSelectorFurniOnFurni />;
         case WiredSelectorLayoutCode.FURNI_FROM_SIGNAL:
-            return null;
+            return <WiredSelectorFurniFromSignal />;
         case WiredSelectorLayoutCode.FURNI_IN_NEIGHBORHOOD:
-            return null;
+            return <WiredSelectorFurniInNeighborhood />;
         case WiredSelectorLayoutCode.FURNI_IN_AREA:
-            return null;
+            return <WiredSelectorFurniInArea />;
         case WiredSelectorLayoutCode.USERS_ON_FURNI:
-            return null;
+            return <WiredSelectorUsersOnFurni />;
         case WiredSelectorLayoutCode.USERS_PERFORMING_ACTION:
-            return null;
+            return <WiredSelectorUsersPerformingAction />;
         case WiredSelectorLayoutCode.USERS_FROM_SIGNAL:
-            return null;
+            return <WiredSelectorUsersFromSignal />;
         case WiredSelectorLayoutCode.USERS_BY_NAME:
-            return null;
+            return <WiredSelectorUsersByName />;
         case WiredSelectorLayoutCode.USERS_IN_NEIGHBORHOOD:
-            return null;
+            return <WiredSelectorUsersInNeighborhood />;
         case WiredSelectorLayoutCode.USERS_IN_AREA:
-            return null;
+            return <WiredSelectorUsersInArea />;
         case WiredSelectorLayoutCode.USERS_WITH_HANDITEM:
-            return null;
+            return <WiredSelectorUsersWithHanditem />;
         case WiredSelectorLayoutCode.USERS_IN_GROUP:
-            return null;
+            return <WiredSelectorUsersInGroup />;
         case WiredSelectorLayoutCode.FURNI_WITH_ALTITUDE:
-            return null;
+            return <WiredSelectorFurniWithAltitude />;
         case WiredSelectorLayoutCode.REMOTE_SELECTOR:
-            return null;
+            return <WiredSelectorRemoteSelector />;
     }
 
     return null;

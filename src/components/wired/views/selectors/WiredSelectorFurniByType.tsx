@@ -19,7 +19,7 @@ export const WiredSelectorFurniByType: FC<{}> = props => {
                         {
                             type: 'checkbox',
                             label: 'Selecione mobis apenas se o estado corresponder',
-                            intParamIndex: 0
+                            intParamIndex: 2
                         },
                     ]
                 },
@@ -30,12 +30,12 @@ export const WiredSelectorFurniByType: FC<{}> = props => {
                         {
                             type: 'checkbox',
                             label: 'Filtrar seleção existente',
-                            intParamIndex: 1
+                            intParamIndex: 0
                         },
                         {
                             type: 'checkbox',
                             label: 'Inverter',
-                            intParamIndex: 2
+                            intParamIndex: 1
                         },
                     ]
                 }
