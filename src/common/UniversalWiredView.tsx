@@ -3,7 +3,6 @@ import {Column} from "common/Column";
 import {Text} from "common/Text";
 import {LocalizeText} from "api";
 import {GetWiredTimeLocale} from "api";
-import ReactSlider from "react-slider";
 import {WiredBaseView} from "components/wired/views/WiredBaseView";
 import {FC} from "react";
 import {useWired} from "hooks";
@@ -11,6 +10,7 @@ import {useEffect} from "react";
 import {WiredActionDefinition} from "@orion/nitro-renderer/packages/communication/src/messages";
 import {ReactNode} from "react";
 import {WiredFurniType} from "api";
+import {InputRange} from "common/InputRange";
 
 export enum WiredType {
     TRIGGER = 'trigger',
@@ -82,8 +82,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
             <Column>
                 <Text
                     bold>{LocalizeText('wiredfurni.params.delay', ['seconds'], [GetWiredTimeLocale(actionDelay)])}</Text>
-                <ReactSlider
-                    className={'nitro-slider'}
+                <InputRange
                     min={0}
                     max={20}
                     value={actionDelay}
