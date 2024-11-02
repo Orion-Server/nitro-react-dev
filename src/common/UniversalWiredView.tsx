@@ -28,24 +28,29 @@ export type WiredInput = {
         placeholder?: string
     } | {
     type: 'checkbox',
+    intParamIndex: number
 } | {
     type: 'number',
     min?: number,
     max?: number,
-    step?: number
+    step?: number,
+    intParamIndex: number
 } | {
     type: 'select',
-    options: string[]
+    options: string[],
+    intParamIndex: number
 } | {
     type: 'radio',
-    options: string[]
+    options: string[],
+    intParamIndex: number
 } | {
     type: 'autocomplete',
     placeholder?: string,
     options: string[],
     allowNonListed: boolean
 } | {
-    type: 'label',
+    type: 'stack',
+    inputs: WiredInput[]
 });
 
 export interface UniversalWiredViewProps {
@@ -91,13 +96,15 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         );
     }
 
-    return (<WiredBaseView
-        wiredType={type}
-        requiresFurni={requiresFurni}
-        inputs={inputs}
-        save={save}
-        hasSpecialInput={hasSpecialInput}
-        advancedSettings={advancedSettings}
-        extraContent={extraContent}
-    />);
+    return (
+        <WiredBaseView
+            wiredType={type}
+            requiresFurni={requiresFurni}
+            inputs={inputs}
+            save={save}
+            hasSpecialInput={hasSpecialInput}
+            advancedSettings={advancedSettings}
+            extraContent={extraContent}
+        />
+    );
 }

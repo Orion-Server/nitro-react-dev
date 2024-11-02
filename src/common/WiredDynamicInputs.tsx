@@ -1,30 +1,39 @@
 import {WiredInput} from "common/UniversalWiredView";
-import { FC } from "react";
+import {FC} from "react";
 import {useWired} from "hooks";
+import {useEffect} from "react";
+import { Flex } from "./Flex";
+import {Text} from "common/Text";
 
 export interface WiredDynamicInputsProps {
     inputs: WiredInput[];
 }
 
-export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({ inputs }) => {
-    const {intParams, setIntParams, stringParam, setStringParam} = useWired();
+export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
+    const {trigger, intParams, setIntParams, stringParam, setStringParam} = useWired();
 
-    let currentIntDataPos = 0;
+    useEffect(() => {
+        if (!trigger) return;
+
+        console.debug('trigger', trigger);
+
+        setIntParams([1, 1, 2]);
+        setStringParam(trigger.stringData);
+    }, [trigger]);
+
+    useEffect(() => {
+        console.debug('intParams', intParams);
+    }, [intParams]);
+
+    useEffect(() => {
+        console.debug('stringParam', stringParam);
+    }, [stringParam]);
+
     let alreadyHasStringDataInput = false;
 
-    const getIntParamByPos = (pos: number) => {
-        return intParams[pos];
-    }
-
-    const getBoolParamByPos = (pos: number) => {
-        return intParams[pos] === 1;
-    }
-
     const setIntParamByPos = (pos: number, value: number) => {
-        setIntParams(prevIntParams => {
-            prevIntParams[pos] = value;
-            return prevIntParams;
-        });
+        intParams[pos] = value;
+        setIntParams([...intParams]);
     }
 
     const changeInputStringToStringData = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -46,44 +55,54 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({ inputs }) => {
     }
 
     const nodes = inputs.map((input, index) => {
-        let pos: number;
-
         switch (input.type) {
             case 'string':
                 if (alreadyHasStringDataInput) return null;
                 alreadyHasStringDataInput = true;
-                return <input key={index} type="text" value={stringParam} placeholder={input.placeholder} onChange={changeInputStringToStringData} />;
+                return <input key={index} type="text" value={stringParam} placeholder={input.placeholder}
+                              onChange={changeInputStringToStringData}/>;
             case 'autocomplete':
                 if (alreadyHasStringDataInput) return null;
                 alreadyHasStringDataInput = true;
-                return <input key={index} type="text" value={stringParam} placeholder={input.placeholder} onChange={changeInputStringToStringData} />;
+                return <input key={index} type="text" value={stringParam} placeholder={input.placeholder}
+                              onChange={changeInputStringToStringData}/>;
             case 'checkbox':
-                pos = currentIntDataPos++;
-                return <input key={index} type="checkbox" checked={getBoolParamByPos(pos)} onChange={changeInputCheckedToIntData(pos)} />;
+                return (<Flex gap={1} alignItems={'center'}>
+                    <input key={index} type="checkbox" checked={!!intParams[input.intParamIndex]}
+                                     onChange={changeInputCheckedToIntData(input.intParamIndex)}/>
+                    <Text variant={'black'}>{input.label}</Text>
+                </Flex>);
             case 'number':
-                pos = currentIntDataPos++;
-                return <input key={index} type="number" value={getIntParamByPos(pos)} min={input.min} max={input.max} step={input.step} onChange={changeInputValueToIntData(pos)} />;
+                return <input key={index} type="number" value={intParams[input.intParamIndex]} min={input.min}
+                              max={input.max} step={input.step}
+                              onChange={changeInputValueToIntData(input.intParamIndex)}/>;
             case 'select':
-                pos = currentIntDataPos++;
                 return (
-                    <select key={index} value={getIntParamByPos(pos)} onChange={changeInputValueToIntData(pos)}>
-                        {input.options.map((option, index) => <option key={index} value={index}>{option}</option>)}
+                    <select key={index} value={intParams[input.intParamIndex]}
+                            onChange={changeInputValueToIntData(input.intParamIndex)}>
+                        {input.options.map((option, index) => <option key={index} value={index}><Text variant={'black'}>{option}</Text></option>)}
                     </select>
                 );
             case 'radio':
-                pos = currentIntDataPos++;
                 return (
-                    <div key={index}>
+                    <Flex column gap={1} key={index}>
                         {input.options.map((option, index) => (
                             <label key={index}>
-                                <input type="radio" value={index} checked={getIntParamByPos(pos) === index} onChange={changeInputValueToIntData(pos)} />
-                                {option}
+                                <Flex gap={1} alignItems={'center'}>
+                                <input type="radio" value={index} checked={intParams[input.intParamIndex] === index}
+                                       onChange={changeInputValueToIntData(input.intParamIndex)}/>
+                                <Text variant={'black'}>{option}</Text>
+                                </Flex>
                             </label>
                         ))}
-                    </div>
+                    </Flex>
                 );
-            case 'label':
-                return <label key={index}>{input.label}</label>;
+            case 'stack':
+                return <Flex column gap={1}>
+                    <hr className="m-0 bg-dark"/>
+                    <Text variant={'black'} bold>{input.label}</Text>
+                    <WiredDynamicInputs inputs={input.inputs}/>
+                </Flex>
             default:
                 return null;
         }

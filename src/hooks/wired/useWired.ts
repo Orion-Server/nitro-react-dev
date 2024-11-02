@@ -10,6 +10,7 @@ const useWiredState = () =>
     const [ trigger, setTrigger ] = useState<Triggerable>(null);
     const [ intParams, setIntParams ] = useState<number[]>([]);
     const [ advancedData, setAdvancedData ] = useState<number[]>([]);
+    const [ advancedOptions, setAdvancedOptions ] = useState<number[][]>([]);
     const [ stringParam, setStringParam ] = useState<string>('');
     const [ furniIds, setFurniIds ] = useState<number[]>([]);
     const [ actionDelay, setActionDelay ] = useState<number>(0);
@@ -153,10 +154,11 @@ const useWiredState = () =>
             });
             setAllowsFurni(WiredFurniType.STUFF_SELECTION_OPTION_NONE);
             setAdvancedData([]);
+            setAdvancedOptions([]);
         };
     }, [ trigger ]);
 
-    return { trigger, setTrigger, intParams, setIntParams, stringParam, setStringParam, furniIds, setFurniIds, actionDelay, setActionDelay, setAllowsFurni, saveWired, selectObjectForWired, advancedData, setAdvancedData, setMatchType };
+    return { trigger, setTrigger, intParams, setIntParams, stringParam, setStringParam, furniIds, setFurniIds, actionDelay, setActionDelay, setAllowsFurni, saveWired, selectObjectForWired, advancedData, setAdvancedData, advancedOptions, setAdvancedOptions, matchType, setMatchType };
 };
 
 export const useWired = () => useBetween(useWiredState);
