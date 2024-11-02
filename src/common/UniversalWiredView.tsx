@@ -21,7 +21,7 @@ export enum WiredType {
 }
 
 export type WiredInput = {
-    label: string,
+    label?: string,
 } & (
     {
         type: 'string'

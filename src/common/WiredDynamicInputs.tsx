@@ -17,7 +17,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
 
         console.debug('trigger', trigger);
 
-        setIntParams([1, 1, 2]);
+        setIntParams(trigger.intData);
         setStringParam(trigger.stringData);
     }, [trigger]);
 
@@ -100,7 +100,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
             case 'stack':
                 return <Flex column gap={1}>
                     <hr className="m-0 bg-dark"/>
-                    <Text variant={'black'} bold>{input.label}</Text>
+                    {input.label && <Text variant={'black'} bold>{input.label}</Text>}
                     <WiredDynamicInputs inputs={input.inputs}/>
                 </Flex>
             default:
