@@ -1,11 +1,12 @@
 import { WiredSelectorLayoutCode } from '../../../../api';
+import {WiredSelectorFurniByType} from "components/wired/views/selectors/WiredSelectorFurniByType";
 
 export const WiredSelectorLayoutView = (code: number) =>
 {
     switch(code)
     {
         case WiredSelectorLayoutCode.FURNI_BY_TYPE:
-            return null;
+            return <WiredSelectorFurniByType />;
         case WiredSelectorLayoutCode.SELECTED_FURNIS:
             return null;
         case WiredSelectorLayoutCode.USERS_BY_TYPE:
