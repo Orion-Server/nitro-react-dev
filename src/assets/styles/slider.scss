@@ -1,32 +1,72 @@
+
 .nitro-slider {
     display: flex;
     align-items: center;
     width: 100%;
+    height: 25px
+}
+
+.nitro-slider .track {
+    height: 9px;
+    overflow: hidden
+}
+
+.nitro-slider .track.track-0 {
+    background-color: #1e7295
+}
+
+.nitro-slider .track.track-1 {
+    background-color: #b6bec5
+}
+
+.nitro-slider .thumb {
+    border-radius: 20%;
+    height: 22px;
+    width: 13px;
+    background-color: grey;
+    font-size: 10px;
+    text-align: center;
+    line-height: 25px;
+    padding: 0 3px
+}
+
+.nitro-slider .thumb .active,.nitro-slider .thumb:hover {
+    cursor: pointer
+}
+
+.nitro-slider .thumb.active {
+    outline: none
+}
+
+.nitro-slider .thumb.degree:after {
+    content: "Â°"
+}
+
+.nitro-slider .thumb.percent:after {
+    content: "%"
+}
+
+.nitro-slider .nitro-slider-mark {
+    background-color: #fff;
+    height: 3px;
+    width: 1px;
+    margin-left: -2px
+}
+
+.wired-slider {
+    display: flex;
+    align-items: center;
+    width: 100%;
     height: 25px;
-
-    .track {
-        height: 3px;
-        border-radius: $border-radius;
-        overflow: hidden;
-
-        &.track-0 {
-            background-color: $primary;
-        }
-
-        &.track-1 {
-            background-color: $muted;
-        }
-    }
+    background: url(@/flashUI/assets/flash/wired/slider_track.png) repeat-x center left;
 
     .thumb {
-        border-radius: 50%;
-        width: 25px;
-        height: 25px;
-        background-color: gray;
-        font-size: 10px;
-        text-align: center;
-        line-height: 25px;
-        padding: 0 3px;
+        width: 12px;
+        height: 15px;
+        background: url(@/flashUI/assets/flash/wired/slider_thumb.png) no-repeat;
+        //border-image-source: url(@/flashUI/assets/flash/wired/slider_thumb.png);
+        //border-image-slice: 6 6 6 6 fill;
+        //border-image-width: 6px;
 
         &:hover,
         .active {
@@ -40,14 +80,14 @@
         &.degree {
 
             &:after {
-                content: '\00b0'
+                content: "\00b0"
             }
         }
 
         &.percent {
 
             &:after {
-                content: '\0025'
+                content: "\0025"
             }
         }
     }

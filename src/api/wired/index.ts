@@ -1,6 +1,7 @@
 export * from './GetWiredTimeLocale';
 export * from './WiredActionLayoutCode';
 export * from './WiredAddonLayoutCode';
+export * from './WiredSelectorLayoutCode';
 export * from './WiredConditionLayoutCode';
 export * from './WiredDateToString';
 export * from './WiredFurniType';

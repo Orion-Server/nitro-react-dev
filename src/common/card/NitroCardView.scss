@@ -12,12 +12,16 @@ $nitro-card-tabs-height: 36px;
     }
 
     &.theme-primary {
-        border: $border-width solid $border-color;
+        //border: $border-width solid $border-color;
 
         .nitro-card-header {
             min-height: 33px;
             max-height: 33px;
-            background: $primary;
+
+            border-image-source: url("@/flashUI/assets/flash/boxes/card/top.png");
+            border-image-slice: 7 fill;
+            border-image-width: 7px;
+            border-image-repeat: repeat repeat;
 
             .nitro-card-header-text {
                 color: $white;
@@ -110,7 +114,11 @@ $nitro-card-tabs-height: 36px;
         }
 
         .content-area {
-            background-color: $light;
+            border-image-source: url("@/flashUI/assets/flash/boxes/card/body.png");
+            border-image-slice: 33 7 8 7 fill;
+            border-image-width: 0px 7px 8px 7px;
+            border-image-repeat: repeat repeat;
+            color: #000;
         }
     }
 

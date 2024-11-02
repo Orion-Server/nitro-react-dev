@@ -1,51 +1,21 @@
-import { FC, useEffect } from 'react';
-import { WiredFurniType } from '../../../../api';
-import { WiredActionBaseView } from './WiredActionBaseView';
-import { WiredAdvancedSlider, WiredAdvancedSliderOptions } from '../../../../common';
-import { useWired } from '../../../../hooks';
+import {FC} from 'react';
+import {WiredFurniType} from '../../../../api';
+import {UniversalWiredView} from "common/UniversalWiredView";
+import {WiredType} from "common/UniversalWiredView";
 
-export const WiredActionItemToItem: FC<{}> = props =>
-{
-    const { trigger = null, advancedParams, setAdvancedParams = null } = useWired();
-
-    const save = () => {}
-
-    useEffect(() => {
-        if(!trigger) return;
-
-        setAdvancedParams((trigger.advancedParams.length > 0) ? trigger.advancedParams : []);
-    }, [ trigger ])
+export const WiredActionItemToItem: FC<{}> = props => {
+    const save = () => {
+    }
 
     return (
-        <WiredActionBaseView
-            requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID }
-            hasSpecialInput={ false }
-            save={ save }
-            advancedSettings={
-                <WiredAdvancedSlider
-                    alwaysShow={ true }
-                    values={ advancedParams }
-                    onSelectedOptionsChanged={ setAdvancedParams }
-                    titles={ [ 'Os itens em movimento:', 'Os itens alvo:' ] }
-                    options={
-                        [
-                            [
-                                WiredAdvancedSliderOptions.USE_CHOSEN_FURNIS,
-                                WiredAdvancedSliderOptions.USE_SELECTOR_FURNIS,
-                                WiredAdvancedSliderOptions.USE_SIGNAL_FURNIS,
-                                WiredAdvancedSliderOptions.USE_ACTIVATION_ITEMS
-                            ],
-                            [
-                                WiredAdvancedSliderOptions.USE_CHOSEN_FURNIS,
-                                WiredAdvancedSliderOptions.USE_SELECTOR_FURNIS,
-                                WiredAdvancedSliderOptions.USE_SIGNAL_FURNIS,
-                                WiredAdvancedSliderOptions.USE_ACTIVATION_ITEMS
-                            ]
-                        ]
-                    }
-                />
-            }>
-
-        </WiredActionBaseView>
+        <UniversalWiredView
+            type={WiredType.ACTION}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID}
+            save={save}
+            advancedSettings={{
+                alwaysShow: true,
+                titles: [ 'Os itens em movimento:', 'O item alvo:' ],
+            }}
+        />
     );
 };

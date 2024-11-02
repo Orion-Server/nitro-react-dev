@@ -4,105 +4,89 @@ import { Text } from './Text';
 import { Flex } from './Flex';
 import { FaCaretLeft, FaCaretRight } from 'react-icons/fa';
 import { LocalizeText } from '../api';
+import {useWired} from "hooks";
+import IconSourceSelect from "components/wired/IconSourceSelect";
 
-export enum WiredAdvancedSliderOptions {
-    USE_CHOSEN_FURNIS = "wiredparams.advanced.use_chosen_furnis",
-    USE_SELECTOR_FURNIS = "wiredparams.advanced.use_selector_furnis",
-    USE_SIGNAL_FURNIS = "wiredparams.advanced.use_signal_furnis",
-    USE_ACTIVATION_ITEMS = "wiredparams.advanced.use_activation_items",
+export enum WiredSourceCode {
+    ACTIVATION_USER = 0,
+    BOT_BY_NAME = 1,
+    SELECTOR_USERS = 2,
+    SIGNAL_USERS = 3,
+    ALL_USERS_IN_ROOM = 4,
 
-    USE_ACTIVATION_USER = "wiredparams.advanced.use_activation_user",
-    USE_SELECTOR_USERS = "wiredparams.advanced.use_selector_users",
-    USE_SIGNAL_USERS = "wiredparams.advanced.use_signal_users"
+    ACTIVATION_ITEMS = 11,
+    CHOSEN_FURNIS = 12,
+    SELECTOR_FURNIS = 13,
+    SIGNAL_FURNIS = 14,
+    ALL_FURNIS_IN_ROOM = 15
 }
+
+const wiredSourceLangPrefix = "wiredparams.advanced.source.";
+
+/*
+ users: {
+    0: "Usar usuário acionador",
+    100: "Usar bot especificado pelo nome",
+    200: "Usar usuários do seletor",
+    201: "Usar usuários do sinal",
+    900: "Todos os usuários no quarto",
+  },
+  furnis: {
+    0: "Usar mobi de ativação",
+    100: "Usar mobis escolhidos",
+    200: "Usar mobis do seletor",
+    201: "Usar mobis do sinal",
+    900: "Todos os mobis do quarto",
+ */
+
+/*
+"wiredparams.advanced.source.0": "Usar usuário acionador",
+"wiredparams.advanced.source.1": "Usar bot especificado pelo nome",
+"wiredparams.advanced.source.2": "Usar usuários do seletor",
+"wiredparams.advanced.source.3": "Usar usuários do sinal",
+"wiredparams.advanced.source.4": "Todos os usuários no quarto",
+"wiredparams.advanced.source.11": "Usar mobi de ativação",
+"wiredparams.advanced.source.12": "Usar mobis escolhidos",
+"wiredparams.advanced.source.13": "Usar mobis do seletor",
+"wiredparams.advanced.source.14": "Usar mobis do sinal",
+"wiredparams.advanced.source.15": "Todos os mobis do quarto",
+ */
 
 export interface WiredAdvancedSliderProps extends BaseProps<HTMLDivElement>
 {
-    titles?: string[];
-    options?: Array<WiredAdvancedSliderOptions[]>;
-    values?: number[];
     alwaysShow?: boolean;
-    onSelectedOptionsChanged?: (values: number[]) => void;
+    titles: string[];
 }
 
 export const WiredAdvancedSlider: FC<WiredAdvancedSliderProps> = props =>
 {
-    const [ showOptions, setShowOptions ] = useState<boolean>(false);
+    const { alwaysShow, titles = [], ...rest } = props;
+    const [ showOptions, setShowOptions ] = useState<boolean>(alwaysShow);
     const [ selected, setSelected ] = useState<{key: number, value: number}[]>([]);
-    const { titles, options, values = [], alwaysShow, onSelectedOptionsChanged = null, ...rest } = props;
-
-    const handleClick = (type: 'increment' | 'decrement', index: number) =>
-    {
-        const selectedOptions = selected.map((option, key) =>
-        {
-            if(key === index)
-            {
-                let value = option.value;
-
-                if(type === 'increment')
-                {
-                    value++;
-                    if(value >= options[index].length) value = 0;
-                }
-                else
-                {
-                    value--;
-                    if(value < 0) value = options[index].length - 1;
-                }
-
-                return {
-                    key: option.key,
-                    value
-                };
-            }
-
-            return option;
-        });
-
-        setSelected(selectedOptions);
-
-        if(onSelectedOptionsChanged)
-        {
-            onSelectedOptionsChanged(selectedOptions.map(option => option.value));
-        }
-    }
+    const {trigger, advancedData, setAdvancedData, setAdvancedOptions} = useWired();
 
     useEffect(() => {
-        if(alwaysShow) setShowOptions(true);
+        if(!trigger) return;
 
-        if(!titles || titles.length <= 0) return;
+        console.debug({trigger})
 
-        const selectedOptions = titles.map((_, index) => {
-            return {
-                key: index,
-                value: values[index] || 0
-            };
-        });
-
-        setSelected(selectedOptions);
-    }, [ values ]);
+        setAdvancedData((trigger.advancedData.length > 0) ? trigger.advancedData : []);
+        setAdvancedOptions((trigger.advancedOptions.length > 0) ? trigger.advancedOptions : []);
+    }, []);
 
     return (
         <Base display={ 'grid' } { ...rest }>
             { !alwaysShow && <Text className="cursor-pointer" onClick={ event => setShowOptions(!showOptions) } underline center>
                 { showOptions ? "Ocultar configurações avançadas" : "Mostrar configurações avançadas" }
             </Text> }
-            <Flex column gap={ 2 }>
-                { showOptions && titles && titles.map((title, index) =>
+            <Flex column gap={ 0 }>
+                { showOptions && advancedData && advancedData.map((title, index) =>
                     <div key={ index }>
                         <hr className="bg-dark my-2" />
 
                         <Flex column gap={ 2 }>
-                            <Text bold>{ title }</Text>
-                            <Flex className="px-1" alignItems="center" justifyContent="between" gap={ 1 }>
-                                <button onClick={ event => handleClick('decrement', index) } className="p-1 rounded border-0 bg-primary text-white">
-                                    <FaCaretLeft size={14} />
-                                </button>
-                                <span className="text-dark">{ LocalizeText(options[index][selected[index].value]) }</span>
-                                <button onClick={ event => handleClick('increment', index) } className="p-1 rounded border-0 bg-primary text-white">
-                                    <FaCaretRight size={14} />
-                                </button>
-                            </Flex>
+                            <Text bold>{ titles[index] || `Source ${index}:` }</Text>
+                            <IconSourceSelect nthSelectorForThisSource={index} />
                         </Flex>
                     </div>
                 ) }
