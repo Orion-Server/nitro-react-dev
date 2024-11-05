@@ -26,4 +26,6 @@ export class WiredConditionlayout
     public static NOT_ACTOR_WEARING_EFFECT: number = 23;
     public static DATE_RANGE_ACTIVE: number = 24;
     public static ACTOR_HAS_HANDITEM: number = 25;
+    public static ACTOR_PERFORMS_ACTION: number = 26;
+    public static NOT_ACTOR_PERFORMS_ACTION: number = 27;
 }
