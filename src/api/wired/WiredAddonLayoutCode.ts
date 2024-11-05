@@ -7,4 +7,5 @@ export class WiredAddonLayout
     public static CANCEL_ANIMATION_TIME: number = 4;
     public static CONDITIONS_EVAL: number = 5;
     public static EXECUTION_LIMIT: number = 6;
+    public static MOVEMENT_PHYSICS: number = 7;
 }

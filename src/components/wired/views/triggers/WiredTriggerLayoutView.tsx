@@ -7,8 +7,8 @@ import { WiredTriggerAvatarWalksOnFurniView } from './WiredTriggerAvatarWalksOnF
 import { WiredTriggerBotReachedAvatarView } from './WiredTriggerBotReachedAvatarView';
 import { WiredTriggerBotReachedStuffView } from './WiredTriggerBotReachedStuffView';
 import { WiredTriggerCollisionView } from './WiredTriggerCollisionView';
-import { WiredTriggeExecuteOnceView } from './WiredTriggerExecuteOnceView';
-import { WiredTriggeExecutePeriodicallyLongView } from './WiredTriggerExecutePeriodicallyLongView';
+import { WiredTriggerExecuteOnceView } from './WiredTriggerExecuteOnceView';
+import { WiredTriggerExecutePeriodicallyLongView } from './WiredTriggerExecutePeriodicallyLongView';
 import { WiredTriggerExecutePeriodicallyShortView } from './WiredTriggerExecutePeriodicallyShortView';
 import { WiredTriggeExecutePeriodicallyView } from './WiredTriggerExecutePeriodicallyView';
 import { WiredTriggerFurniClicked } from './WiredTriggerFurniClicked';
@@ -49,11 +49,11 @@ export const WiredTriggerLayoutView = (code: number) =>
         case WiredTriggerLayout.COLLISION:
             return <WiredTriggerCollisionView />;
         case WiredTriggerLayout.EXECUTE_ONCE:
-            return <WiredTriggeExecuteOnceView />;
+            return <WiredTriggerExecuteOnceView />;
         case WiredTriggerLayout.EXECUTE_PERIODICALLY:
             return <WiredTriggeExecutePeriodicallyView />;
         case WiredTriggerLayout.EXECUTE_PERIODICALLY_LONG:
-            return <WiredTriggeExecutePeriodicallyLongView />;
+            return <WiredTriggerExecutePeriodicallyLongView />;
         case WiredTriggerLayout.GAME_ENDS:
             return <WiredTriggerGameEndsView />;
         case WiredTriggerLayout.GAME_STARTS:

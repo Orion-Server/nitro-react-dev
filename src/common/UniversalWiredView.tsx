@@ -17,7 +17,7 @@ export enum WiredType {
     ACTION = 'action',
     CONDITION = 'condition',
     SELECTOR = 'selector',
-    EXTRA = 'extra'
+    EXTRA = 'addon'
 }
 
 export type WiredInput = {
@@ -51,7 +51,18 @@ export type WiredInput = {
 } | {
     type: 'stack',
     inputs: WiredInput[]
-});
+} | {
+    type: 'slider',
+    min: number,
+    max: number,
+    step?: number,
+    intParamIndex: number,
+    transformTimeView?: boolean,
+    showInput?: boolean
+} | {
+    type: 'botName',
+}
+);
 
 export interface UniversalWiredViewProps {
     type: WiredType,
@@ -59,7 +70,8 @@ export interface UniversalWiredViewProps {
     advancedSettings?: WiredAdvancedSliderProps,
     hasSpecialInput?: boolean,
     requiresFurni?: number,
-    save: () => void
+    save?: () => void,
+    children?: ReactNode
 }
 
 export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
@@ -105,6 +117,8 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
             hasSpecialInput={hasSpecialInput}
             advancedSettings={advancedSettings}
             extraContent={extraContent}
-        />
+        >
+            {props.children}
+        </WiredBaseView>
     );
 }

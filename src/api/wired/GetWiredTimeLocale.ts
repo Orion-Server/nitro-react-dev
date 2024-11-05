@@ -6,3 +6,9 @@ export const GetWiredTimeLocale = (value: number) =>
 
     return (time + 0.5).toString();
 };
+
+export const InverseGetWiredTimeLocale = (value: string) => {
+    const time = parseFloat(value);
+
+    return (time * 2);
+}

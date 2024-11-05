@@ -1,34 +1,26 @@
-import { FC, useEffect, useState } from 'react';
-import ReactSlider from 'react-slider';
-import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../api';
-import { Column, Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredTriggerBaseView } from './WiredTriggerBaseView';
+import {FC, useEffect, useState} from 'react';
+import {LocalizeText, WiredFurniType} from '../../../../api';
+import {useWired} from '../../../../hooks';
+import {WiredTriggerBaseView} from './WiredTriggerBaseView';
 
-export const WiredTriggerExecutePeriodicallyShortView: FC<{}> = props =>
-{
-    const [ time, setTime ] = useState(1);
-    const { trigger = null, setIntParams = null } = useWired();
+export const WiredTriggerExecutePeriodicallyShortView: FC<{}> = props => {
+    const [time, setTime] = useState(1);
+    const {intParams} = useWired();
 
-    const save = () => setIntParams([ time ]);
-
-    useEffect(() =>
-    {
-        setTime((trigger.intData.length > 0) ? trigger.intData[0] : 0);
-    }, [ trigger ]);
+    useEffect(() => {
+        setTime((intParams.length > 0) ? intParams[0] : 0);
+    }, [intParams]);
 
     return (
-        <WiredTriggerBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
-            <Column gap={ 1 }>
-                <Text bold>{ LocalizeText('wiredfurni.params.setshorttime', [ 'seconds' ], [ time ]) }</Text>
-                <ReactSlider
-                    className={ 'nitro-slider' }
-                    min={ 50 }
-                    step={ 50 }
-                    max={ 500 }
-                    value={ time }
-                    onChange={ event => setTime(event) } />
-            </Column>
-        </WiredTriggerBaseView>
+        <WiredTriggerBaseView inputs={[
+            {
+                type: 'slider',
+                label: LocalizeText('wiredfurni.params.setshorttime', ['ms'], [String(time)]),
+                min: 50,
+                step: 50,
+                max: 500,
+                intParamIndex: 0
+            }
+        ]} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE} hasSpecialInput={true}/>
     );
 };

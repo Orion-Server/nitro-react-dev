@@ -68,8 +68,6 @@ export const WiredAdvancedSlider: FC<WiredAdvancedSliderProps> = props =>
     useEffect(() => {
         if(!trigger) return;
 
-        console.debug({trigger})
-
         setAdvancedData((trigger.advancedData.length > 0) ? trigger.advancedData : []);
         setAdvancedOptions((trigger.advancedOptions.length > 0) ? trigger.advancedOptions : []);
     }, []);
