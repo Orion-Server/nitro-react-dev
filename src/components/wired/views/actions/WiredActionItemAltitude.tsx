@@ -23,7 +23,7 @@ export const WiredActionItemAltitude: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true } save={ save }>
+        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do mobi:']}}>
             <Column gap={ 1 }>
                 <Text bold>Escolha o tipo:</Text>
                 <Flex alignItems="center" gap={ 1 }>

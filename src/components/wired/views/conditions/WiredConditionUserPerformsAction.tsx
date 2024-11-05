@@ -160,7 +160,7 @@ export const WiredConditionUserPerformsAction: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredConditionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
+        <WiredConditionBaseView advancedSettings={{titles: ['Selecione a fonte do usuário:']}} requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
             <Column gap={ 1 }>
                 <Text bold>Ação:</Text>
                 <Flex gap={ 1 }>

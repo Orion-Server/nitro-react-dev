@@ -17,7 +17,7 @@ export const WiredActionUserToItem: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true } save={ save }>
+        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true } save={ save } advancedSettings={{alwaysShow: true, titles: ['Selecione a fonte do usuário:', 'Selecione a fonte do mobi:']}}>
             <Column gap={ 1 }>
                 <Text bold>Se o usuário estivesse andando:</Text>
                 <Flex alignItems="center" gap={ 1 }>

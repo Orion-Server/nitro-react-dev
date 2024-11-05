@@ -41,7 +41,7 @@ export const WiredActionFreezeUserView: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ false } save={ save }>
+        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ false } save={ save } advancedSettings={{titles: ['Selecione a fonte do usuário:']}}>
             <Text bold>Escolha um efeito:</Text>
             <select className="form-control form-select-sm" name="effect" value={ effect } onChange={ event => setEffect(Number(event.target.value)) }>
                 { effects.length > 0 && effects.map(option =>

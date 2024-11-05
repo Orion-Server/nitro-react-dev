@@ -15,6 +15,7 @@ import { WiredConditionTimeElapsedLessView } from './WiredConditionTimeElapsedLe
 import { WiredConditionTimeElapsedMoreView } from './WiredConditionTimeElapsedMoreView';
 import { WiredConditionUserCountInRoomView } from './WiredConditionUserCountInRoomView';
 import { WiredConditionUserPerformsAction } from './WiredConditionUserPerformsAction';
+import {WiredConditionSelectQuantity} from "components/wired/views/conditions/WiredConditionSelectQuantity";
 
 export const WiredConditionLayoutView = (code: number) =>
 {
@@ -62,6 +63,8 @@ export const WiredConditionLayoutView = (code: number) =>
         case WiredConditionlayout.ACTOR_PERFORMS_ACTION:
         case WiredConditionlayout.NOT_ACTOR_PERFORMS_ACTION:
             return <WiredConditionUserPerformsAction />;
+        case WiredConditionlayout.SELECT_QUANTITY:
+            return <WiredConditionSelectQuantity />;
     }
 
     return null;
