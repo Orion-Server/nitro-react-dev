@@ -1,4 +1,3 @@
-import {GetSessionDataManager} from '@orion/nitro-renderer';
 import {FC} from 'react';
 import {LocalizeText, WiredFurniType} from '../../../../api';
 import {WiredTriggerBaseView} from './WiredTriggerBaseView';
@@ -17,7 +16,7 @@ export const WiredTriggerAvatarSaysSomethingView: FC<{}> = props => {
                     type: 'stack', label: 'Escolha o tipo:', inputs: [
                         {
                             type: 'radio',
-                            options: ['Contém palavra-chave', 'Combinação exata', 'Concordar com todo o texto'],
+                            options: ['Contém palavra-chave', 'Combinação exata', 'Coincide com qualquer texto'],
                             intParamIndex: 0
                         }
                     ]
@@ -26,12 +25,12 @@ export const WiredTriggerAvatarSaysSomethingView: FC<{}> = props => {
                     type: 'stack', label: 'Selecione as opções:', inputs: [
                         {
                             type: 'checkbox',
-                            label: 'Ocultar a mensagem do gatilho',
+                            label: 'Ocultar a mensagem de ativação',
                             intParamIndex: 1
                         },
                         {
                             type: 'checkbox',
-                            label: 'Somente o proprietário da sala pode',
+                            label: 'Acionável somente o proprietário do quarto',
                             intParamIndex: 2
                         }
                     ]
