@@ -28,4 +28,6 @@ export class WiredConditionlayout
     public static ACTOR_HAS_HANDITEM: number = 25;
     public static ACTOR_PERFORMS_ACTION: number = 26;
     public static NOT_ACTOR_PERFORMS_ACTION: number = 27;
+    public static ACTOR_MATCHES: number = 28;
+    public static NOT_ACTOR_MATCHES: number = 29;
 }

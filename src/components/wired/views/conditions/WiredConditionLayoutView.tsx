@@ -5,6 +5,7 @@ import { WiredConditionActorIsOnFurniView } from './WiredConditionActorIsOnFurni
 import { WiredConditionActorIsTeamMemberView } from './WiredConditionActorIsTeamMemberView';
 import { WiredConditionActorIsWearingBadgeView } from './WiredConditionActorIsWearingBadgeView';
 import { WiredConditionActorIsWearingEffectView } from './WiredConditionActorIsWearingEffectView';
+import { WiredConditionActorMatches } from './WiredConditionActorMatches';
 import { WiredConditionDateRangeView } from './WiredConditionDateRangeView';
 import { WiredConditionFurniHasAvatarOnView } from './WiredConditionFurniHasAvatarOnView';
 import { WiredConditionFurniHasFurniOnView } from './WiredConditionFurniHasFurniOnView';
@@ -62,6 +63,9 @@ export const WiredConditionLayoutView = (code: number) =>
         case WiredConditionlayout.ACTOR_PERFORMS_ACTION:
         case WiredConditionlayout.NOT_ACTOR_PERFORMS_ACTION:
             return <WiredConditionUserPerformsAction />;
+        case WiredConditionlayout.ACTOR_MATCHES:
+        case WiredConditionlayout.NOT_ACTOR_MATCHES:
+            return <WiredConditionActorMatches />;
     }
 
     return null;
