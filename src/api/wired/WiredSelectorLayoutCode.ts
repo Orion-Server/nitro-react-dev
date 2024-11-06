@@ -17,5 +17,7 @@ export class WiredSelectorLayoutCode
     public static USERS_WITH_HANDITEM: number = 14;
     public static USERS_IN_GROUP: number = 15;
     public static FURNI_WITH_ALTITUDE: number = 16;
+    public static SELECTOR_FILTER_FURNIS = 17;
+    public static SELECTOR_FILTER_USERS = 18;
     public static REMOTE_SELECTOR: number = 19;
 }

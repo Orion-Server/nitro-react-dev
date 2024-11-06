@@ -17,6 +17,8 @@ import {WiredSelectorUsersInArea} from "components/wired/views/selectors/WiredSe
 import {WiredSelectorUsersWithHanditem} from "components/wired/views/selectors/WiredSelectorUsersWithHanditem";
 import {WiredSelectorUsersInGroup} from "components/wired/views/selectors/WiredSelectorUsersInGroup";
 import { WiredSelectorFurniWithAltitude } from './WiredSelectorFurniWithAltitude';
+import {WiredSelectorFilterFurnis} from "components/wired/views/selectors/WiredSelectorFilterFurnis";
+import {WiredSelectorFilterUsers} from "components/wired/views/selectors/WiredSelectorFilterUsers";
 
 export const WiredSelectorLayoutView = (code: number) =>
 {
@@ -58,6 +60,10 @@ export const WiredSelectorLayoutView = (code: number) =>
             return <WiredSelectorFurniWithAltitude />;
         case WiredSelectorLayoutCode.REMOTE_SELECTOR:
             return <WiredSelectorRemoteSelector />;
+        case WiredSelectorLayoutCode.SELECTOR_FILTER_FURNIS:
+            return <WiredSelectorFilterFurnis />;
+        case WiredSelectorLayoutCode.SELECTOR_FILTER_USERS:
+            return <WiredSelectorFilterUsers />;
     }
 
     return null;
