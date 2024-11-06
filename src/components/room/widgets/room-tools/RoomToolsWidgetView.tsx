@@ -110,6 +110,7 @@
 //         </Flex>
 //     );
 // };
+import Snowfall from 'react-snowfall';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
     GetGuestRoomResultEvent,
@@ -206,6 +207,8 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
     const { navigatorData = null } = useNavigator();
     const { roomSession = null } = useRoom();
 
+    const [snowflakeActive, setSnowflakeActive] = useState<boolean>(false);
+
     const handleToolClick = (action: string, value?: string) =>
     {
         switch (action)
@@ -272,6 +275,9 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                         ) + 1
                     ].roomId
                 );
+                return;
+            case 'toggle_snowflake':
+                CreateLinkEvent('snowflake/toggle');
                 return;
         }
     };
@@ -384,6 +390,7 @@ export const RoomToolsWidgetView: FC<{}> = (props) =>
                                     <RoomToolItem actionKey="chat_history" iconClassname="icon-chat-history" localizationTooltipKey="room.chathistory.button.text" localizationStringKey="room.chathistory.button.text" handleToolClick={handleToolClick} />
                                     {!navigatorData.currentRoomOwner && <RoomToolItem disabled={!navigatorData.canRate} actionKey="like_room" iconClassname="icon-like-room" localizationTooltipKey="room.like.button.text" localizationStringKey="room.like.button.text" handleToolClick={handleToolClick} />}
                                     <RoomToolItem actionKey="toggle_room_link" iconClassname="icon-room-link" localizationTooltipKey="navigator.embed.caption" localizationStringKey="navigator.embed.caption" handleToolClick={handleToolClick} />
+                                    <RoomToolItem iconClassname={'icon-snowflake'} localizationTooltipKey={'Valeu, natalina!'} localizationStringKey={'Valeu, natalina!'} actionKey={'toggle_snowflake'} handleToolClick={handleToolClick} />
                                 </Column>
                             </Flex>
                             <Flex justifyContent="center">
