@@ -12,7 +12,6 @@ export const WiredTriggerBotReachedAvatarView: FC<{}> = props =>
                 inputs: [
                     {
                         type: 'string',
-                        placeholder: 'Nome do bot'
                     }
                 ]
             }

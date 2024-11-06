@@ -67,11 +67,11 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
                     <input className="form-check-input" type="radio" name="selectedTeam" id="movement0" checked={ (movement === 0) } onChange={ event => setMovement(0) } />
                     <Text variant={'default'}>{ LocalizeText('wiredfurni.params.movefurni.0') }</Text>
                 </Flex>
-                <Flex gap={ 1 }>
+                <Flex style={{flexWrap: 'wrap'}} gap={ 1 }>
                     { directionOptions.map(option =>
                     {
                         return (
-                            <Flex alignItems="center" key={ option.value } gap={ 1 }>
+                            <Flex style={{width: '50px'}} justifyContent={'center'} alignItems="center" key={ option.value } gap={ 2 }>
                                 <input className="form-check-input" type="radio" name="movement" id={ `movement${ option.value }` } checked={ (movement === option.value) } onChange={ event => setMovement(option.value) } />
                                 <label htmlFor={ `movement${ option.value }` }>
                                     <i className={ `icon icon-${ option.icon }` } />

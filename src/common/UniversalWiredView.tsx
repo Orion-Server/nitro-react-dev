@@ -26,6 +26,7 @@ export type WiredInput = {
     {
         type: 'string'
         placeholder?: string
+        maxLength?: number
     } | {
     type: 'checkbox',
     intParamIndex: number
@@ -51,18 +52,17 @@ export type WiredInput = {
 } | {
     type: 'stack',
     inputs: WiredInput[]
-} | {
+} | ({
     type: 'slider',
     min: number,
     max: number,
     step?: number,
-    intParamIndex: number,
     transformTimeView?: boolean,
     showInput?: boolean
-} | {
+} & ({ intParamIndex: number, saveAsStringData?: never } | { saveAsStringData: true, intParamIndex?: never })) | {
     type: 'botName',
 }
-);
+    );
 
 export interface UniversalWiredViewProps {
     type: WiredType,

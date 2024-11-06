@@ -6,6 +6,7 @@ import { FaCaretLeft, FaCaretRight } from 'react-icons/fa';
 import { LocalizeText } from '../api';
 import {useWired} from "hooks";
 import IconSourceSelect from "components/wired/IconSourceSelect";
+import {classNames} from "common/classNames";
 
 export enum WiredSourceCode {
     ACTIVATION_USER = 0,
@@ -62,7 +63,6 @@ export const WiredAdvancedSlider: FC<WiredAdvancedSliderProps> = props =>
 {
     const { alwaysShow, titles = [], ...rest } = props;
     const [ showOptions, setShowOptions ] = useState<boolean>(alwaysShow);
-    const [ selected, setSelected ] = useState<{key: number, value: number}[]>([]);
     const {trigger, advancedData, setAdvancedData, setAdvancedOptions} = useWired();
 
     useEffect(() => {
@@ -77,17 +77,19 @@ export const WiredAdvancedSlider: FC<WiredAdvancedSliderProps> = props =>
             { !alwaysShow && <Text variant={"default"} className="cursor-pointer" onClick={ event => setShowOptions(!showOptions) } underline center>
                 { showOptions ? "Ocultar configurações avançadas" : "Mostrar configurações avançadas" }
             </Text> }
-            <Flex column gap={ 0 } className={'nitro-wired-advanced-options'}>
-                { showOptions && advancedData && advancedData.map((title, index) =>
-                    <div key={ index }>
-                        <hr className="bg-dark my-1" />
+            <Flex column gap={0} className={classNames('nitro-wired-advanced-options', !showOptions && 'closed')}>
+                {showOptions && <hr className="bg-dark my-0 mb-1"/>}
 
-                        <Flex column gap={ 1 }>
-                            <Text variant={"default"} bold>{ titles[index] || `Source ${index}:` }</Text>
-                            <IconSourceSelect nthSelectorForThisSource={index} />
+                {showOptions && advancedData && advancedData.map((title, index) =>
+                    <div key={index}>
+                        <Flex column gap={1}>
+                            <Text variant={"default"} bold>{titles[index] || `Source ${index}:`}</Text>
+                            <IconSourceSelect nthSelectorForThisSource={index}/>
                         </Flex>
+
+                        {index !== advancedData.length-1 && <hr className="bg-dark my-1"/>}
                     </div>
-                ) }
+                )}
             </Flex>
         </Base>
     );

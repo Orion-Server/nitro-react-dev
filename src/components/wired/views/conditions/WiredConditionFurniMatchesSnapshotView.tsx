@@ -17,7 +17,6 @@ export const WiredConditionFurniMatchesSnapshotView: FC<{}> = props =>
         ]} requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true }
         advancedSettings={{
             titles: ['Selecione a fonte do mobi:']
-        }}
-        />
+        }} />
     );
 };

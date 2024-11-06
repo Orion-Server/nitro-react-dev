@@ -112,7 +112,7 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
             <Column gap={ 1 }>
                 <Text variant='default' bold>How often can a user be rewarded?</Text>
                 <Flex gap={ 1 }>
-                    <select className="form-select w-100" value={ rewardTime } onChange={ (e) => setRewardTime(Number(e.target.value)) }>
+                    <select className="form-control w-100" value={ rewardTime } onChange={ (e) => setRewardTime(Number(e.target.value)) }>
                         <option className={'bg-dark'} value="0">Once</option>
                         <option className={'bg-dark'} value="3">Once every { limitationInterval } minutes</option>
                         <option className={'bg-dark'} value="2">Once every { limitationInterval } hours</option>
@@ -143,7 +143,7 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
                         <Flex key={ index } gap={ 1 }>
                             <Flex alignItems="center" gap={ 1 }>
                                 <input className="form-check-input" type="checkbox" checked={ reward.isBadge } onChange={ (e) => updateReward(index, e.target.checked, reward.itemCode, reward.probability) } />
-                                <Text small>Badge?</Text>
+                                <Text variant={'default'} small>Badge?</Text>
                             </Flex>
                             <input type="text" className="form-control " value={ reward.itemCode } onChange={ e => updateReward(index, reward.isBadge, e.target.value, reward.probability) } placeholder="Item Code" />
                             <input type="number" className="form-control " value={ reward.probability } onChange={ e => updateReward(index, reward.isBadge, reward.itemCode, Number(e.target.value)) } placeholder="Probability" />

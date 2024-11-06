@@ -99,25 +99,25 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
     return (
         <NitroCardView uniqueKey="nitro-wired" className="nitro-wired" theme="wired">
             <NitroCardHeaderView headerText={ LocalizeText('wiredfurni.title') } onCloseClick={ onClose } />
-            <NitroCardContentView>
+            <NitroCardContentView gap={1}>
                 <Column gap={1}>
                     <Flex alignItems="center" gap={2}>
                         <i className={`icon icon-wired-${wiredType}`}/>
-                        <Text variant={"default"} bold>{wiredName}</Text>
+                        <Text variant={"default"} bold className={'wired-name'}>{wiredName}</Text>
                     </Flex>
                     <Text variant={"default"}>{wiredDescription}</Text>
                 </Column>
                 {inputs && <WiredDynamicInputs inputs={inputs}/>}
-                {!!children && <hr className="m-0 bg-dark 1"/>}
+                {!!children && <hr className="my-1 bg-dark 1"/>}
                 {children}
                 {(requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE) &&
                     <>
-                        <hr className="m-0 bg-dark 3"/>
+                        <hr className="my-1 bg-dark 3"/>
                         <WiredFurniSelectorView/>
                     </>}
-                {hasExtraContent && <><hr className="m-0 bg-dark 2"/>{extraContent}</>}
+                {hasExtraContent && <><hr className="my-1 bg-dark 2"/>{extraContent}</>}
                 {advancedSettings && <WiredAdvancedSlider {...advancedSettings}/>}
-                <hr className="m-0 bg-dark 4"/>
+                {!advancedSettings && <hr className="my-1 bg-dark 4"/>}
                 <Flex justifyContent={'evenly'} alignItems="center" gap={1}>
                     <Button variant="ghost" className={'notification-buttons'}
                             onClick={onSave}>{LocalizeText('wiredfurni.ready')}</Button>

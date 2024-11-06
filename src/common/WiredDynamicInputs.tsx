@@ -69,6 +69,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                     </>}
                     <input key={index} type="text" className={'form-control'} value={stringParam}
                            placeholder={input.placeholder}
+                           maxLength={input.maxLength}
                            onChange={changeInputStringToStringData}/>
                 </Flex>;
             case 'autocomplete':
@@ -138,19 +139,25 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                         <Flex gap={2} justifyContent={'between'} alignItems={'center'}>
                             <Text variant={'default'} bold>{input.label}</Text>
                             {input.showInput && <input key={index} type="number" className={'form-control'}
-                                                       value={input.transformTimeView ? GetWiredTimeLocale(intParams[input.intParamIndex]) : intParams[input.intParamIndex]}
+                                                       value={input.transformTimeView ? GetWiredTimeLocale(input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]) : input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]}
                                                        min={input.min}
                                                        max={input.max}
                                                        step={input.step}
-                                                       onChange={event => setIntParamByPos(input.intParamIndex, input.transformTimeView ? InverseGetWiredTimeLocale(event.target.value) : Number(event.target.value))}
+                                                       onChange={event => {
+                                                           const callable = input.saveAsStringData ? (_, v: number) => setStringParam(String(v)) : setIntParamByPos;
+                                                           callable(input.intParamIndex, input.transformTimeView ? InverseGetWiredTimeLocale(event.target.value) : Number(event.target.value))
+                                                       }}
                                                        style={{width: '50px'}}/>}
                         </Flex>)}
                     <InputRange
                         min={input.min}
                         max={input.max}
                         step={input.step}
-                        value={intParams[input.intParamIndex]}
-                        onChange={value => setIntParamByPos(input.intParamIndex, value)}/>
+                        value={input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]}
+                        onChange={value => {
+                            const callable = input.saveAsStringData ? (_, v: number) => setStringParam(String(v)) : setIntParamByPos;
+                            callable(input.intParamIndex, value);
+                        }}/>
                 </Flex>
             default:
                 return null;
