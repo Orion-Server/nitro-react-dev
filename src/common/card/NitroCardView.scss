@@ -35,6 +35,7 @@ $nitro-card-tabs-height: 36px;
                 background-image: url("@/flashUI/assets/flash/boxes/card/close.png");
                 width: 19px;
                 height: 20px;
+                right: 8px;
 
                 &:hover {
                     background-image: url("@/flashUI/assets/flash/boxes/card/close_hover.png");
@@ -119,6 +120,85 @@ $nitro-card-tabs-height: 36px;
             border-image-width: 0px 7px 8px 7px;
             border-image-repeat: repeat repeat;
             color: #000;
+        }
+    }
+
+    // WIRED WINDOWS
+
+    &.theme-wired {
+        font-size: 9.2px !important;
+        line-height: 1.2;
+
+        border-image-source: url("@/flashUI/assets/flash/wired/wired_bg.png");
+        border-image-slice: 10 10 10 10 fill;
+        border-image-width: 10px 10px 10px 10px;
+        border-image-repeat: repeat repeat;
+        font-family: Goldfish;
+        font-size: 9px;
+        color: white;
+
+        .btn {
+            font-size: 9px;
+        }
+
+        .mod-content {
+            border-image-source: url(@/flashUI/assets/flash/modtools/content_bg.png);
+            border-image-slice: 6 6 6 6 fill;
+            border-image-width: 6px 6px 6px 6px;
+        }
+
+        .nitro-card-accordion-set-content {
+            color: #000;
+        }
+
+        .nitro-card-accordion-set-header {
+            font-family: Goldfish, Ubuntu;
+            font-weight: bold;
+        }
+
+        .nitro-card-header {
+            min-height: 25px;
+            max-height: 25px;
+
+            .nitro-card-header-holder {
+                background-image: url(@/flashUI/assets/flash/wired/wired_header.png);
+                background-repeat: repeat-x;
+                justify-content: center;
+                margin-top: 6px;
+                display: flex;
+                align-items: center;
+            }
+
+            .nitro-card-header-text {
+                color: $white;
+                min-height: 15px;
+                font-size: 9px;
+                font-family: Goldfish, Ubuntu;
+                font-weight: bold;
+                padding: 3px 10px 6px 10px;
+            }
+
+            .nitro-card-header-close {
+                cursor: pointer;
+                width: 15px;
+                height: 15px;
+                top: 4px;
+                right: 8px;
+                background-image: url("@/flashUI/assets/flash/wired/wired_close.png");
+                background-repeat: no-repeat;
+                background-position: center;
+
+                &:hover {
+                    background-image: url("@/flashUI/assets/flash/wired/wired_close_hover.png");
+                }
+
+                &:active {
+                    background-image: url("@/flashUI/assets/flash/wired/wired_close_active.png");
+                }
+                > * {
+                    display: none;
+                }
+            }
         }
     }
 

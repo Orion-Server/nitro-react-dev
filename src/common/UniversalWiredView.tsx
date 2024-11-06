@@ -98,6 +98,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         extraContent.push(
             <Column>
                 <Text
+                    variant={"default"}
                     bold>{LocalizeText('wiredfurni.params.delay', ['seconds'], [GetWiredTimeLocale(actionDelay)])}</Text>
                 <InputRange
                     min={0}

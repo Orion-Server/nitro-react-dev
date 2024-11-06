@@ -74,16 +74,16 @@ export const WiredAdvancedSlider: FC<WiredAdvancedSliderProps> = props =>
 
     return (
         <Base display={ 'grid' } { ...rest }>
-            { !alwaysShow && <Text className="cursor-pointer" onClick={ event => setShowOptions(!showOptions) } underline center>
+            { !alwaysShow && <Text variant={"default"} className="cursor-pointer" onClick={ event => setShowOptions(!showOptions) } underline center>
                 { showOptions ? "Ocultar configurações avançadas" : "Mostrar configurações avançadas" }
             </Text> }
-            <Flex column gap={ 0 }>
+            <Flex column gap={ 0 } className={'nitro-wired-advanced-options'}>
                 { showOptions && advancedData && advancedData.map((title, index) =>
                     <div key={ index }>
-                        <hr className="bg-dark my-2" />
+                        <hr className="bg-dark my-1" />
 
-                        <Flex column gap={ 2 }>
-                            <Text bold>{ titles[index] || `Source ${index}:` }</Text>
+                        <Flex column gap={ 1 }>
+                            <Text variant={"default"} bold>{ titles[index] || `Source ${index}:` }</Text>
                             <IconSourceSelect nthSelectorForThisSource={index} />
                         </Flex>
                     </div>

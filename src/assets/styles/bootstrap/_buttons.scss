@@ -228,6 +228,14 @@
     }
 }
 
+.btn-ghost {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
 .infostand-buttons {
     border-image-source: url(@/flashUI/assets/flash/room/infostand_buttons.png);
     border-image-slice: 3 3 3 3 fill;
@@ -288,7 +296,9 @@
     border-image-slice: 3 3 3 3 fill;
     border-image-width: 3px 3px 3px 3px;
     color: #ffffff;
-    height: 25px;
+    min-height: 21px !important;
+    height: 21px !important;
+    width: 102px !important;
     font-size: 13px;
     padding: 0;
     border-radius: 13px;

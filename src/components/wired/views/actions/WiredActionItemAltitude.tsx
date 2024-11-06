@@ -25,23 +25,23 @@ export const WiredActionItemAltitude: FC<{}> = props =>
     return (
         <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do mobi:']}}>
             <Column gap={ 1 }>
-                <Text bold>Escolha o tipo:</Text>
+                <Text variant='default' bold>Escolha o tipo:</Text>
                 <Flex alignItems="center" gap={ 1 }>
                     <input className="form-check-input" type="radio" name="movementType" id="movementType0" checked={ (movementType === 0) } onChange={ event => setMovementType(0) } />
-                    <Text>Aumentar</Text>
+                    <Text variant='default'>Aumentar</Text>
                 </Flex>
                 <Flex alignItems="center" gap={ 1 }>
                     <input className="form-check-input" type="radio" name="movementType" id="movementType1" checked={ (movementType === 1) } onChange={ event => setMovementType(1) } />
-                    <Text>Diminuir</Text>
+                    <Text variant='default'>Diminuir</Text>
                 </Flex>
                 <Flex alignItems="center" gap={ 1 }>
                     <input className="form-check-input" type="radio" name="movementType" id="movementType2" checked={ (movementType === 2) } onChange={ event => setMovementType(2) } />
-                    <Text>Configurar valor</Text>
+                    <Text variant='default'>Configurar valor</Text>
                 </Flex>
                 <hr className="m-0 bg-dark" />
                 <Grid columnCount={ 3 } gap={ 1 } alignItems="center" justifyContent="start">
                     <Column size={ 2 } gap={ 1 } grow>
-                        <Text bold>Selecionar altura:</Text>
+                        <Text variant='default' bold>Selecionar altura:</Text>
                     </Column>
                     <input type="number" max="80" min="0" className="form-control" value={ altitude } onChange={ event => setAltitude(Number(event.target.value)) } />
                 </Grid>

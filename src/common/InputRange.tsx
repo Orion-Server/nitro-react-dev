@@ -32,7 +32,7 @@ export const InputRange: FC<InputRangeProps> = props => {
     }
 
     return (
-        <Flex gap={2}>
+        <Flex gap={2} justifyContent={'center'} alignItems={'center'}>
             <div className={"wired-button left"} onClick={decrement}> <FaCaretLeft /></div>
             <ReactSlider
             className={'nitro-slider'}

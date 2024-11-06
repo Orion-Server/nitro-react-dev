@@ -95,7 +95,7 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
         <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do usuário:']}}>
             <Flex alignItems="center" gap={ 1 }>
                 <input className="form-check-input" type="checkbox" id="limitEnabled" onChange={ event => setLimitEnabled(event.target.checked) } />
-                <Text>{ LocalizeText('wiredfurni.params.prizelimit', [ 'amount' ], [ limitEnabled ? rewardsLimit.toString() : '' ]) }</Text>
+                <Text variant='default'>{ LocalizeText('wiredfurni.params.prizelimit', [ 'amount' ], [ limitEnabled ? rewardsLimit.toString() : '' ]) }</Text>
             </Flex>
             { !limitEnabled &&
                 <Text center small className="bg-muted rounded p-1">
@@ -110,28 +110,28 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
                     onChange={ event => setRewardsLimit(event) } /> }
             <hr className="m-0 bg-dark" />
             <Column gap={ 1 }>
-                <Text bold>How often can a user be rewarded?</Text>
+                <Text variant='default' bold>How often can a user be rewarded?</Text>
                 <Flex gap={ 1 }>
-                    <select className="form-select form-select-sm w-100" value={ rewardTime } onChange={ (e) => setRewardTime(Number(e.target.value)) }>
-                        <option value="0">Once</option>
-                        <option value="3">Once every { limitationInterval } minutes</option>
-                        <option value="2">Once every { limitationInterval } hours</option>
-                        <option value="1">Once every { limitationInterval } days</option>
+                    <select className="form-select w-100" value={ rewardTime } onChange={ (e) => setRewardTime(Number(e.target.value)) }>
+                        <option className={'bg-dark'} value="0">Once</option>
+                        <option className={'bg-dark'} value="3">Once every { limitationInterval } minutes</option>
+                        <option className={'bg-dark'} value="2">Once every { limitationInterval } hours</option>
+                        <option className={'bg-dark'} value="1">Once every { limitationInterval } days</option>
                     </select>
-                    { (rewardTime > 0) && <input type="number" className="form-control form-control-sm" value={ limitationInterval } onChange={ event => setLimitationInterval(Number(event.target.value)) } /> }
+                    { (rewardTime > 0) && <input type="number" className="form-control " value={ limitationInterval } onChange={ event => setLimitationInterval(Number(event.target.value)) } /> }
                 </Flex>
             </Column>
             <hr className="m-0 bg-dark" />
             <Flex alignItems="center" gap={ 1 }>
                 <input className="form-check-input" type="checkbox" id="uniqueRewards" checked={ uniqueRewards } onChange={ (e) => setUniqueRewards(e.target.checked) } />
-                <Text>Unique rewards</Text>
+                <Text variant='default'>Unique rewards</Text>
             </Flex>
             <Text center small className="bg-muted rounded p-1">
                 If checked each reward will be given once to each user. This will disable the probabilities option.
             </Text>
             <hr className="m-0 bg-dark" />
             <Flex justifyContent="between" alignItems="center">
-                <Text bold>Rewards</Text>
+                <Text variant='default' bold>Rewards</Text>
                 <Button variant="success" onClick={ addReward }>
                     <FaPlus className="fa-icon" />
                 </Button>
@@ -145,8 +145,8 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
                                 <input className="form-check-input" type="checkbox" checked={ reward.isBadge } onChange={ (e) => updateReward(index, e.target.checked, reward.itemCode, reward.probability) } />
                                 <Text small>Badge?</Text>
                             </Flex>
-                            <input type="text" className="form-control form-control-sm" value={ reward.itemCode } onChange={ e => updateReward(index, reward.isBadge, e.target.value, reward.probability) } placeholder="Item Code" />
-                            <input type="number" className="form-control form-control-sm" value={ reward.probability } onChange={ e => updateReward(index, reward.isBadge, reward.itemCode, Number(e.target.value)) } placeholder="Probability" />
+                            <input type="text" className="form-control " value={ reward.itemCode } onChange={ e => updateReward(index, reward.isBadge, e.target.value, reward.probability) } placeholder="Item Code" />
+                            <input type="number" className="form-control " value={ reward.probability } onChange={ e => updateReward(index, reward.isBadge, reward.itemCode, Number(e.target.value)) } placeholder="Probability" />
                             { (index > 0) &&
                             <Button variant="danger" onClick={ event => removeReward(index) }>
                                 <FaTrash className="fa-icon" />

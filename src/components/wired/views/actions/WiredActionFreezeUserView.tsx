@@ -42,16 +42,16 @@ export const WiredActionFreezeUserView: FC<{}> = props =>
 
     return (
         <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ false } save={ save } advancedSettings={{titles: ['Selecione a fonte do usuário:']}}>
-            <Text bold>Escolha um efeito:</Text>
-            <select className="form-control form-select-sm" name="effect" value={ effect } onChange={ event => setEffect(Number(event.target.value)) }>
+            <Text variant='default' bold>Escolha um efeito:</Text>
+            <select className="form-control" name="effect" value={ effect } onChange={ event => setEffect(Number(event.target.value)) }>
                 { effects.length > 0 && effects.map(option =>
-                    <option key={ option.value } value={ option.value }>{ option.name }</option>
+                    <option className={'bg-dark'} key={ option.value } value={ option.value }>{ option.name }</option>
                 ) }
             </select>
             <Flex gap={ 1 }>
                 <input className="form-check-input" type="checkbox" name="removeOnTeleport" id="removeOnTeleport" checked={ removeOnTeleport } onChange={ event => setRemoveOnTeleport(event.target.checked) } />
                 <label htmlFor="removeOnTeleport">
-                    <Text>Descongelar ao teletransportar</Text>
+                    <Text variant='default'>Descongelar ao teletransportar</Text>
                 </label>
             </Flex>
         </WiredActionBaseView>

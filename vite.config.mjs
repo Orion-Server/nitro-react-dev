@@ -5,6 +5,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig({
     plugins: [react(), tsconfigPaths()],
+    publicDir: false,
     resolve: {
         alias: {
             '@': resolve(__dirname, 'src'),

@@ -162,40 +162,40 @@ export const WiredConditionUserPerformsAction: FC<{}> = props =>
     return (
         <WiredConditionBaseView advancedSettings={{titles: ['Selecione a fonte do usuário:']}} requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
             <Column gap={ 1 }>
-                <Text bold>Ação:</Text>
+                <Text variant='default' bold>Ação:</Text>
                 <Flex gap={ 1 }>
-                    <select className="form-control form-select-sm" name="action" value={ action } onChange={ event => setAction(Number(event.target.value)) }>
+                    <select className="form-control" name="action" value={ action } onChange={ event => setAction(Number(event.target.value)) }>
                         { actions.length > 0 && actions.map(option =>
-                            <option key={ option.value } value={ option.value }>{ option.name }</option>
+                            <option className={'bg-dark'} key={ option.value } value={ option.value }>{ option.name }</option>
                         ) }
                     </select>
                 </Flex>
                 { action === 10
                     && <>
-                        <Text bold>Sinais:</Text>
+                        <Text variant='default' bold>Sinais:</Text>
                         <Flex gap={ 1 }>
                             <input className="form-check-input" type="checkbox" checked={ filterByAction } onChange={ event => setFilterByAction(event.target.checked) } />
-                            <Text>Filtrar por sinal</Text>
+                            <Text variant='default'>Filtrar por sinal</Text>
                         </Flex>
                         <Flex gap={ 1 }>
-                            { !!filterByAction && <select className="form-control form-select-sm" name="actionFilter" value={ actionFilter } onChange={ event => setActionFilter(Number(event.target.value)) }>
+                            { !!filterByAction && <select className="form-control" name="actionFilter" value={ actionFilter } onChange={ event => setActionFilter(Number(event.target.value)) }>
                                 { filterSignalActions.map(option =>
-                                    <option key={ option.value } value={ option.value }>{ option.name }</option>
+                                    <option className={'bg-dark'} key={ option.value } value={ option.value }>{ option.name }</option>
                                 )}
                             </select> }
                         </Flex>
                     </> }
                 { action === 11
                     && <>
-                        <Text bold>Danças:</Text>
+                        <Text variant='default' bold>Danças:</Text>
                         <Flex gap={ 1 }>
                             <input className="form-check-input" type="checkbox" checked={ filterByAction } onChange={ event => setFilterByAction(event.target.checked) } />
-                            <Text>Filtrar por dança</Text>
+                            <Text variant='default'>Filtrar por dança</Text>
                         </Flex>
                         <Flex gap={ 1 }>
-                            { !!filterByAction && <select className="form-control form-select-sm" name="actionFilter" value={ actionFilter } onChange={ event => setActionFilter(Number(event.target.value)) }>
+                            { !!filterByAction && <select className="form-control" name="actionFilter" value={ actionFilter } onChange={ event => setActionFilter(Number(event.target.value)) }>
                                 { filterDanceActions.map(option =>
-                                    <option key={ option.value } value={ option.value }>{ option.name }</option>
+                                    <option className={'bg-dark'} key={ option.value } value={ option.value }>{ option.name }</option>
                                 )}
                             </select> }
                         </Flex>

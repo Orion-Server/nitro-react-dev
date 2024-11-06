@@ -62,29 +62,49 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
             case 'string':
                 if (alreadyHasStringDataInput) return null;
                 alreadyHasStringDataInput = true;
-                return <input key={index} type="text" value={stringParam} placeholder={input.placeholder}
-                              onChange={changeInputStringToStringData}/>;
+                return <Flex column gap={1} key={index}>
+                    {input.label && <>
+                        <hr className="m-0 bg-dark"/>
+                        <Text variant={'default'} bold>{input.label}</Text>
+                    </>}
+                    <input key={index} type="text" className={'form-control'} value={stringParam}
+                           placeholder={input.placeholder}
+                           onChange={changeInputStringToStringData}/>
+                </Flex>;
             case 'autocomplete':
                 if (alreadyHasStringDataInput) return null;
                 alreadyHasStringDataInput = true;
-                return <input key={index} type="text" value={stringParam} placeholder={input.placeholder}
+                return <input key={index} type="text" className={'form-control'} value={stringParam}
+                              placeholder={input.placeholder}
                               onChange={changeInputStringToStringData}/>;
             case 'checkbox':
-                return (<Flex gap={1} alignItems={'center'}>
-                    <input key={index} type="checkbox" checked={!!intParams[input.intParamIndex]}
-                           onChange={changeInputCheckedToIntData(input.intParamIndex)}/>
-                    <Text variant={'black'}>{input.label}</Text>
-                </Flex>);
+                return (
+                    <label key={index} className={'cursor-pointer'}>
+                        <Flex gap={1} alignItems={'center'}>
+                            <input key={index} type="checkbox" checked={!!intParams[input.intParamIndex]}
+                                   onChange={changeInputCheckedToIntData(input.intParamIndex)}/>
+                            <Text variant={'default'}>{input.label}</Text>
+                        </Flex>
+                    </label>
+                );
             case 'number':
-                return <input key={index} type="number" value={intParams[input.intParamIndex]} min={input.min}
-                              max={input.max} step={input.step}
-                              onChange={changeInputValueToIntData(input.intParamIndex)}/>;
+                return <Flex column gap={1} key={index}>
+                    {input.label && <>
+                        <hr className="m-0 bg-dark"/>
+                        <Text variant={'default'} bold>{input.label}</Text>
+                    </>}
+                    <input key={index} type="number" className={'form-control'}
+                           value={intParams[input.intParamIndex]} min={input.min}
+                           max={input.max} step={input.step}
+                           onChange={changeInputValueToIntData(input.intParamIndex)}/>
+                </Flex>;
             case 'select':
                 return (
-                    <select key={index} value={intParams[input.intParamIndex]}
+                    <select className={'form-control'} key={index} value={intParams[input.intParamIndex]}
                             onChange={changeInputValueToIntData(input.intParamIndex)}>
-                        {input.options.map((option, index) => <option key={index} value={index}><Text
-                            variant={'black'}>{option}</Text></option>)}
+                        {input.options.map((option, index) => <option className={'bg-dark'} key={index} value={index}>
+                            <Text
+                                variant={'default'}>{option}</Text></option>)}
                     </select>
                 );
             case 'radio':
@@ -92,14 +112,14 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                     <Flex column gap={1} key={index}>
                         {input.label && <>
                             <hr className="m-0 bg-dark"/>
-                            <Text variant={'black'} bold>{input.label}</Text>
+                            <Text variant={'default'} bold>{input.label}</Text>
                         </>}
                         {input.options.map((option, index) => (
-                            <label key={index}>
+                            <label key={index} className={'cursor-pointer'}>
                                 <Flex gap={1} alignItems={'center'}>
                                     <input type="radio" value={index} checked={intParams[input.intParamIndex] === index}
                                            onChange={changeInputValueToIntData(input.intParamIndex)}/>
-                                    <Text variant={'black'}>{option}</Text>
+                                    <Text variant={'default'}>{option}</Text>
                                 </Flex>
                             </label>
                         ))}
@@ -108,7 +128,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
             case 'stack':
                 return <Flex column gap={1}>
                     <hr className="m-0 bg-dark"/>
-                    {input.label && <Text variant={'black'} bold>{input.label}</Text>}
+                    {input.label && <Text variant={'default'} bold>{input.label}</Text>}
                     <WiredDynamicInputs inputs={input.inputs}/>
                 </Flex>
             case 'slider':
@@ -116,8 +136,8 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                     <hr className="m-0 bg-dark"/>
                     {input.label && (
                         <Flex gap={2} justifyContent={'between'} alignItems={'center'}>
-                            <Text variant={'black'} bold>{input.label}</Text>
-                            {input.showInput && <input key={index} type="number"
+                            <Text variant={'default'} bold>{input.label}</Text>
+                            {input.showInput && <input key={index} type="number" className={'form-control'}
                                                        value={input.transformTimeView ? GetWiredTimeLocale(intParams[input.intParamIndex]) : intParams[input.intParamIndex]}
                                                        min={input.min}
                                                        max={input.max}
