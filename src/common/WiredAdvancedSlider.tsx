@@ -14,6 +14,7 @@ export enum WiredSourceCode {
     SELECTOR_USERS = 2,
     SIGNAL_USERS = 3,
     ALL_USERS_IN_ROOM = 4,
+    USERS_BY_NAME = 5,
 
     ACTIVATION_ITEMS = 11,
     CHOSEN_FURNIS = 12,
