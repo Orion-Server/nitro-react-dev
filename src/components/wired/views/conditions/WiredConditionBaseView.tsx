@@ -1,23 +1,20 @@
 import { FC, PropsWithChildren } from 'react';
 import { WiredFurniType } from '../../../../api';
-import { WiredBaseView } from '../WiredBaseView';
+import {UniversalWiredViewProps} from "common/UniversalWiredView";
+import {WiredType} from "common/UniversalWiredView";
+import {UniversalWiredView} from "common/UniversalWiredView";
 
-export interface WiredConditionBaseViewProps
-{
-    hasSpecialInput: boolean;
-    requiresFurni: number;
-    save: () => void;
-}
+export type WiredConditionBaseViewProps = Omit<UniversalWiredViewProps, 'type'>;
 
 export const WiredConditionBaseView: FC<PropsWithChildren<WiredConditionBaseViewProps>> = props =>
 {
-    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null } = props;
+    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null, ...rest } = props;
 
     const onSave = () => (save && save());
 
     return (
-        <WiredBaseView wiredType="condition" requiresFurni={ requiresFurni } hasSpecialInput={ hasSpecialInput } save={ onSave }>
+        <UniversalWiredView type={WiredType.CONDITION} requiresFurni={ requiresFurni } hasSpecialInput={ hasSpecialInput } save={ onSave } {...rest}>
             { children }
-        </WiredBaseView>
+        </UniversalWiredView>
     );
 };

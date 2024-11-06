@@ -19,7 +19,6 @@ export const WiredSelectorUsersByName: FC<{}> = props => {
                     inputs: [
                         {
                             type: 'string',
-                            placeholder: 'Digite os nomes separados por vírgula',
                         },
                     ]
                 },

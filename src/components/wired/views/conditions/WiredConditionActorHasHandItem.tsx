@@ -4,13 +4,12 @@ import { Button, Column, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { RoomObjectVariable } from '@orion/nitro-renderer';
+import {WiredDynamicInputs} from "common/WiredDynamicInputs";
 
 export const WiredConditionActorHasHandItemView: FC<{}> = props =>
 {
     const [ handItemId, setHandItemId ] = useState(-1);
-    const { trigger = null, setIntParams = null } = useWired();
-
-    const save = () => setIntParams([ handItemId ]);
+    const { intParams, setIntParams = null } = useWired();
 
     const copyAvatarHanditem = () => {
         const roomObject = GetOwnRoomObject();
@@ -20,20 +19,22 @@ export const WiredConditionActorHasHandItemView: FC<{}> = props =>
         const carryId = roomObject.model.getValue<number>(RoomObjectVariable.FIGURE_CARRY_OBJECT);
 
         if((carryId > 0) && (carryId < 999999)) {
-            setHandItemId(carryId);
+            setIntParams([carryId]);
         }
     }
 
-    useEffect(() =>
-    {
-        setHandItemId((trigger.intData.length > 0) ? trigger.intData[0] : 0);
-    }, [ trigger ]);
-
     return (
-        <WiredConditionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
+        <WiredConditionBaseView
+            requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } >
             <Column gap={ 1 }>
-                <Text bold>{ LocalizeText('wiredfurni.params.handitem') }</Text>
-                <input type="number" className="form-control form-control-sm" value={handItemId} onChange={ event => setHandItemId(Number(event.target.value)) } />
+                <WiredDynamicInputs inputs={[
+                {type: 'stack',
+                    label: LocalizeText('wiredfurni.params.handitem'),
+                    inputs: [
+                        {type: 'number', intParamIndex: 0}
+                    ]
+                }
+            ]} />
                 <Button onClick={copyAvatarHanditem}>{ LocalizeText('wiredfurni.params.handitem.copy') }</Button>
             </Column>
         </WiredConditionBaseView>

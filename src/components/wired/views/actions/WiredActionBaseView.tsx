@@ -1,50 +1,18 @@
-import { WiredActionDefinition } from '@orion/nitro-renderer';
-import { FC, PropsWithChildren, ReactNode, useEffect } from 'react';
-import ReactSlider from 'react-slider';
-import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../api';
-import { Column, Text } from '../../../../common';
-import { useWired } from '../../../../hooks';
-import { WiredBaseView } from '../WiredBaseView';
-import {WiredAdvancedSliderProps} from "../../../../common";
+import { FC, PropsWithChildren} from 'react';
+import { WiredFurniType } from '../../../../api';
+import {UniversalWiredViewProps} from "common/UniversalWiredView";
+import {WiredType} from "common/UniversalWiredView";
+import {UniversalWiredView} from "common/UniversalWiredView";
 
-export interface WiredActionBaseViewProps
-{
-    hasSpecialInput: boolean;
-    advancedSettings?: WiredAdvancedSliderProps;
-    requiresFurni: number;
-    save: () => void;
-}
+export type WiredActionBaseViewProps = Omit<UniversalWiredViewProps, 'type'>;
 
 export const WiredActionBaseView: FC<PropsWithChildren<WiredActionBaseViewProps>> = props =>
 {
-    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null, advancedSettings = null } = props;
-    const { trigger = null, actionDelay = 0, setActionDelay = null } = useWired();
-
-    useEffect(() =>
-    {
-        setActionDelay((trigger as WiredActionDefinition).delayInPulses);
-    }, [ trigger, setActionDelay ]);
+    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null, advancedSettings = null, ...rest } = props;
 
     return (
-        <WiredBaseView
-            wiredType="action"
-            requiresFurni={ requiresFurni }
-            save={ save }
-            hasSpecialInput={ hasSpecialInput }
-            advancedSettings={ advancedSettings }
-            extraContent={
-                <Column>
-                    <Text bold>{ LocalizeText('wiredfurni.params.delay', [ 'seconds' ], [ GetWiredTimeLocale(actionDelay) ]) }</Text>
-                    <ReactSlider
-                        className={ 'nitro-slider' }
-                        min={ 0 }
-                        max={ 20 }
-                        value={ actionDelay }
-                        onChange={ event => setActionDelay(event) } />
-                </Column>
-            }
-        >
+        <UniversalWiredView type={WiredType.ACTION} requiresFurni={ requiresFurni } hasSpecialInput={ hasSpecialInput } save={ save } {...rest}>
             { children }
-        </WiredBaseView>
+        </UniversalWiredView>
     );
 };

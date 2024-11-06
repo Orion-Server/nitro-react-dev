@@ -19,7 +19,7 @@ export const WiredSelectorFurniWithAltitude: FC<{}> = props => {
                     inputs: [
                         {
                             type: 'radio',
-                            options: ['Menor que', 'Igual a', 'Maior a'],
+                            options: ['Menor que', 'Igual a', 'Maior que'],
                             intParamIndex: 2
                         }
                     ]

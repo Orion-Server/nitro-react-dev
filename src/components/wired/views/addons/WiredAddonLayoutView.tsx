@@ -6,6 +6,7 @@ import { WiredAddonCarryHabbos } from './WiredAddonCarryHabbos';
 import { WiredAddonCancelAnimationTime } from './WiredAddonCancelAnimationTime';
 import { WiredAddonConditionsEvalView } from './WiredAddonConditionsEvalView';
 import { WiredAddonExecutionLimitView } from './WiredAddonExecutionLimitView';
+import {WiredAddonMovementPhysicsView} from "components/wired/views/addons/WiredAddonMovementPhysicsView";
 
 export const WiredAddonLayoutView = (code: number) =>
 {
@@ -21,12 +22,12 @@ export const WiredAddonLayoutView = (code: number) =>
             return <WiredAddonCarryHabbos />;
         case WiredAddonLayout.CANCEL_ANIMATION_TIME:
             return <WiredAddonCancelAnimationTime />;
-        case WiredAddonLayout.CANCEL_ANIMATION_TIME:
-            return <WiredAddonCancelAnimationTime />;
         case WiredAddonLayout.CONDITIONS_EVAL:
             return <WiredAddonConditionsEvalView />;
         case WiredAddonLayout.EXECUTION_LIMIT:
             return <WiredAddonExecutionLimitView />;
+        case WiredAddonLayout.MOVEMENT_PHYSICS:
+            return <WiredAddonMovementPhysicsView />;
     }
 
     return null;

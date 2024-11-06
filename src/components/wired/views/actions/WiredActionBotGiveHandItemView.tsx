@@ -25,16 +25,16 @@ export const WiredActionBotGiveHandItemView: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
+        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do bot:']}}>
             <Column gap={ 1 }>
-                <Text bold>{ LocalizeText('wiredfurni.params.bot.name') }</Text>
-                <input type="text" className="form-control form-control-sm" maxLength={ 32 } value={ botName } onChange={ event => setBotName(event.target.value) } />
+                <Text variant='default' bold>{ LocalizeText('wiredfurni.params.bot.name') }</Text>
+                <input type="text" className="form-control" maxLength={ 32 } value={ botName } onChange={ event => setBotName(event.target.value) } />
             </Column>
             <Column gap={ 1 }>
-                <Text bold>{ LocalizeText('wiredfurni.params.handitem') }</Text>
-                <select className="form-select form-select-sm" value={ handItemId } onChange={ event => setHandItemId(parseInt(event.target.value)) }>
-                    <option value="0">------</option>
-                    { ALLOWED_HAND_ITEM_IDS.map(value => <option key={ value } value={ value }>{ LocalizeText(`handitem${ value }`) }</option>) }
+                <Text variant='default' bold>{ LocalizeText('wiredfurni.params.handitem') }</Text>
+                <select className="form-control" value={ handItemId } onChange={ event => setHandItemId(parseInt(event.target.value)) }>
+                    <option className={'bg-dark'} value="0">------</option>
+                    { ALLOWED_HAND_ITEM_IDS.map(value => <option className={'bg-dark'} key={ value } value={ value }>{ LocalizeText(`handitem${ value }`) }</option>) }
                 </select>
             </Column>
         </WiredActionBaseView>

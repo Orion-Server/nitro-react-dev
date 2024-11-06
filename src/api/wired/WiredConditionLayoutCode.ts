@@ -30,4 +30,5 @@ export class WiredConditionlayout
     public static NOT_ACTOR_PERFORMS_ACTION: number = 27;
     public static ACTOR_MATCHES: number = 28;
     public static NOT_ACTOR_MATCHES: number = 29;
+    public static SELECT_QUANTITY: number = 30;
 }

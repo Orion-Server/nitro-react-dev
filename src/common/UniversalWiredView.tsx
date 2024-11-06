@@ -17,7 +17,7 @@ export enum WiredType {
     ACTION = 'action',
     CONDITION = 'condition',
     SELECTOR = 'selector',
-    EXTRA = 'extra'
+    EXTRA = 'addon'
 }
 
 export type WiredInput = {
@@ -26,6 +26,7 @@ export type WiredInput = {
     {
         type: 'string'
         placeholder?: string
+        maxLength?: number
     } | {
     type: 'checkbox',
     intParamIndex: number
@@ -51,7 +52,17 @@ export type WiredInput = {
 } | {
     type: 'stack',
     inputs: WiredInput[]
-});
+} | ({
+    type: 'slider',
+    min: number,
+    max: number,
+    step?: number,
+    transformTimeView?: boolean,
+    showInput?: boolean
+} & ({ intParamIndex: number, saveAsStringData?: never } | { saveAsStringData: true, intParamIndex?: never })) | {
+    type: 'botName',
+}
+    );
 
 export interface UniversalWiredViewProps {
     type: WiredType,
@@ -59,7 +70,8 @@ export interface UniversalWiredViewProps {
     advancedSettings?: WiredAdvancedSliderProps,
     hasSpecialInput?: boolean,
     requiresFurni?: number,
-    save: () => void
+    save?: () => void,
+    children?: ReactNode
 }
 
 export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
@@ -86,6 +98,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         extraContent.push(
             <Column>
                 <Text
+                    variant={"default"}
                     bold>{LocalizeText('wiredfurni.params.delay', ['seconds'], [GetWiredTimeLocale(actionDelay)])}</Text>
                 <InputRange
                     min={0}
@@ -105,6 +118,8 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
             hasSpecialInput={hasSpecialInput}
             advancedSettings={advancedSettings}
             extraContent={extraContent}
-        />
+        >
+            {props.children}
+        </WiredBaseView>
     );
 }

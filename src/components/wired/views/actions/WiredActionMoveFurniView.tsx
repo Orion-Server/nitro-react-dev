@@ -60,18 +60,18 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT } hasSpecialInput={ true } save={ save }>
+        <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do mobi:']}}>
             <Column gap={ 1 }>
-                <Text bold>{ LocalizeText('wiredfurni.params.movefurni') }</Text>
+                <Text variant={'default'} bold>{ LocalizeText('wiredfurni.params.movefurni') }</Text>
                 <Flex alignItems="center" gap={ 1 }>
                     <input className="form-check-input" type="radio" name="selectedTeam" id="movement0" checked={ (movement === 0) } onChange={ event => setMovement(0) } />
-                    <Text>{ LocalizeText('wiredfurni.params.movefurni.0') }</Text>
+                    <Text variant={'default'}>{ LocalizeText('wiredfurni.params.movefurni.0') }</Text>
                 </Flex>
-                <Flex gap={ 1 }>
+                <Flex style={{flexWrap: 'wrap'}} gap={ 1 }>
                     { directionOptions.map(option =>
                     {
                         return (
-                            <Flex alignItems="center" key={ option.value } gap={ 1 }>
+                            <Flex style={{width: '50px'}} justifyContent={'center'} alignItems="center" key={ option.value } gap={ 2 }>
                                 <input className="form-check-input" type="radio" name="movement" id={ `movement${ option.value }` } checked={ (movement === option.value) } onChange={ event => setMovement(option.value) } />
                                 <label htmlFor={ `movement${ option.value }` }>
                                     <i className={ `icon icon-${ option.icon }` } />
@@ -82,14 +82,14 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
                 </Flex>
             </Column>
             <Column gap={ 1 }>
-                <Text bold>{ LocalizeText('wiredfurni.params.rotatefurni') }</Text>
+                <Text variant={'default'} bold>{ LocalizeText('wiredfurni.params.rotatefurni') }</Text>
                 { rotationOptions.map(option =>
                 {
                     return (
                         <Flex alignItems="center" key={ option } gap={ 1 }>
                             <input className="form-check-input" type="radio" name="rotation" id={ `rotation${ option }` } checked={ (rotation === option) } onChange={ event => setRotation(option) } />
                             <label htmlFor={ `rotation${ option }` }>
-                                <Text>
+                                <Text variant={'default'}>
                                     { [ 1, 2 ].includes(option) && <i className={ `icon icon-rot-${ option }` } /> }
                                     { LocalizeText(`wiredfurni.params.rotatefurni.${ option }`) }
                                 </Text>

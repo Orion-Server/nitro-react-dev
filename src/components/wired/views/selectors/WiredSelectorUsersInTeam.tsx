@@ -19,7 +19,7 @@ export const WiredSelectorUsersInTeam: FC<{}> = props => {
                     inputs: [
                         {
                             type: 'radio',
-                            options: ['Vemelhor', 'Azulhor', 'Verdeh', 'Amarelorrr'],
+                            options: ['Qualquer equipe', 'Vermelho', 'Verde', 'Azul', 'Amarelo'],
                             intParamIndex: 2
                         }
                     ]

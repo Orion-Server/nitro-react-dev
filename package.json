@@ -7,7 +7,9 @@
     "start": "vite",
     "build": "vite build",
     "build:prod": "npx browserslist@latest --update-db && yarn build",
-    "eslint": "eslint ./src"
+    "eslint": "eslint ./src",
+    "replace-build-url": "read newUrl && sed -i -e \"s|http://localhost:5173|$newUrl|g\" dist/*.json",
+    "add-orion-prefix": "sed -i -e \"s|\\\"config.urls\\\": \\[ '/renderer-config.json', '/ui-config.json' \\]|\\\"config.urls\\\": \\[ '/orion/renderer-config.json', '/orion/ui-config.json' \\]|g\" dist/index.html"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.7",

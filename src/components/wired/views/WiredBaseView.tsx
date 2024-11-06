@@ -94,31 +94,35 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
         setAllowsFurni(requiresFurni);
     }, [ trigger, hasSpecialInput, requiresFurni, setIntParams, setStringParam, setFurniIds, setAllowsFurni ]);
 
+    const hasExtraContent = !!extraContent && !(extraContent instanceof Array && !extraContent.length);
+
     return (
-        <NitroCardView uniqueKey="nitro-wired" className="nitro-wired" theme="primary">
+        <NitroCardView uniqueKey="nitro-wired" className="nitro-wired" theme="wired">
             <NitroCardHeaderView headerText={ LocalizeText('wiredfurni.title') } onCloseClick={ onClose } />
-            <NitroCardContentView>
-                <Column gap={ 1 }>
-                    <Flex alignItems="center" gap={ 1 }>
-                        <i className={ `icon icon-wired-${ wiredType }` } />
-                        <Text bold>{ wiredName }</Text>
+            <NitroCardContentView gap={1}>
+                <Column gap={1}>
+                    <Flex alignItems="center" gap={2}>
+                        <i className={`icon icon-wired-${wiredType}`}/>
+                        <Text variant={"default"} bold className={'wired-name'}>{wiredName}</Text>
                     </Flex>
-                    <Text small>{ wiredDescription }</Text>
+                    <Text variant={"default"}>{wiredDescription}</Text>
                 </Column>
-                { inputs && <WiredDynamicInputs inputs={inputs} />}
-                { !!children && <hr className="m-0 bg-dark" /> }
-                { children }
-                { (requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE) &&
+                {inputs && <WiredDynamicInputs inputs={inputs}/>}
+                {!!children && <hr className="my-1 bg-dark 1"/>}
+                {children}
+                {(requiresFurni > WiredFurniType.STUFF_SELECTION_OPTION_NONE) &&
                     <>
-                        <hr className="m-0 bg-dark" />
-                        <WiredFurniSelectorView />
-                    </> }
-                { !!extraContent && <hr className="m-0 bg-dark" /> }
-                { extraContent && extraContent }
-                { advancedSettings && <WiredAdvancedSlider {...advancedSettings}/>}
-                <Flex alignItems="center" gap={ 1 }>
-                    <Button fullWidth variant="success" onClick={ onSave }>{ LocalizeText('wiredfurni.ready') }</Button>
-                    <Button fullWidth variant="secondary" onClick={ onClose }>{ LocalizeText('cancel') }</Button>
+                        <hr className="my-1 bg-dark 3"/>
+                        <WiredFurniSelectorView/>
+                    </>}
+                {hasExtraContent && <><hr className="my-1 bg-dark 2"/>{extraContent}</>}
+                {advancedSettings && <WiredAdvancedSlider {...advancedSettings}/>}
+                {!advancedSettings && <hr className="my-1 bg-dark 4"/>}
+                <Flex justifyContent={'evenly'} alignItems="center" gap={1}>
+                    <Button variant="ghost" className={'notification-buttons'}
+                            onClick={onSave}>{LocalizeText('wiredfurni.ready')}</Button>
+                    <Button variant="ghost" className={'notification-buttons'}
+                            onClick={onClose}>{LocalizeText('cancel')}</Button>
                 </Flex>
             </NitroCardContentView>
         </NitroCardView>

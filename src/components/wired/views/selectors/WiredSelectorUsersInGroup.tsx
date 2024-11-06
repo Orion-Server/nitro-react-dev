@@ -19,7 +19,6 @@ export const WiredSelectorUsersInGroup: FC<{}> = props => {
                     inputs: [
                         {
                             type: 'number',
-                            label: 'ID do grupo',
                             intParamIndex: 2
                         }
                     ]

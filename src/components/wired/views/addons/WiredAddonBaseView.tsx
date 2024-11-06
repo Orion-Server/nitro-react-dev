@@ -1,23 +1,22 @@
 import { FC, PropsWithChildren } from 'react';
 import { WiredFurniType } from '../../../../api';
 import { WiredBaseView } from '../WiredBaseView';
+import {UniversalWiredViewProps} from "common/UniversalWiredView";
+import {WiredType} from "common/UniversalWiredView";
+import {UniversalWiredView} from "common/UniversalWiredView";
 
-export interface WiredAddonBaseViewProps
-{
-    hasSpecialInput: boolean;
-    requiresFurni: number;
-    save: () => void;
-}
+export type WiredAddonBaseViewProps =
+Omit<UniversalWiredViewProps, 'type'>;
 
 export const WiredAddonBaseView: FC<PropsWithChildren<WiredAddonBaseViewProps>> = props =>
 {
-    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null } = props;
+    const { requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE, save = null, hasSpecialInput = false, children = null, ...rest } = props;
 
     const onSave = () => (save && save());
 
     return (
-        <WiredBaseView wiredType="addon" requiresFurni={ requiresFurni } hasSpecialInput={ hasSpecialInput } save={ onSave }>
+        <UniversalWiredView type={WiredType.EXTRA} requiresFurni={ requiresFurni } hasSpecialInput={ hasSpecialInput } save={ onSave } {...rest}>
             { children }
-        </WiredBaseView>
+        </UniversalWiredView>
     );
 };
