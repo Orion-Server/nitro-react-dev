@@ -125,7 +125,7 @@ const filterSignalActions: { value: number, name: string }[] = [
 const filterDanceActions: { value: number, name: string }[] = [
     {
         value: 1,
-        name: 'Dance',
+        name: 'Hap-hop',
     },
     {
         value: 2,

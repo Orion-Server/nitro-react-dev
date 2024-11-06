@@ -127,18 +127,18 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                     </Flex>
                 );
             case 'stack':
-                return <Flex column gap={1}>
+                return <Flex column gap={1} key={index}>
                     <hr className="m-0 bg-dark"/>
                     {input.label && <Text variant={'default'} bold>{input.label}</Text>}
                     <WiredDynamicInputs inputs={input.inputs}/>
                 </Flex>
             case 'slider':
-                return <Flex column gap={1}>
+                return <Flex column gap={1} key={index}>
                     <hr className="m-0 bg-dark"/>
                     {input.label && (
                         <Flex gap={2} justifyContent={'between'} alignItems={'center'}>
                             <Text variant={'default'} bold>{input.label}</Text>
-                            {input.showInput && <input key={index} type="number" className={'form-control'}
+                            {input.showInput && <input type="number" className={'form-control'}
                                                        value={input.transformTimeView ? GetWiredTimeLocale(input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]) : input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]}
                                                        min={input.min}
                                                        max={input.max}
