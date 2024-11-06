@@ -38,7 +38,7 @@ export const CatalogHeaderView: FC<CatalogHeaderViewProps> = props =>
         }} />
         <Base fullWidth fullHeight style={{backgroundColor: "rgba(21,66,87)", zIndex: 2, opacity: 0.90, position: 'absolute'}} />
         <Flex style={{padding: "12px 10px 10px 20px", gap: "20px", zIndex: 3}} fullWidth fullHeight alignItems={"center"}>
-            <CatalogIconView icon={ pageNode?.iconId } width={35} height={35} />
+            <CatalogIconView icon={ pageNode?.iconId } width={30} height={30} maxWidth={30} maxHeight={30} />
             <Flex fullWidth fullHeight column>
                 <Text variant={"white"} bold fontSize={5}>{pageNode?.localization}</Text>
                 <Text variant={"white"} style={{fontSize: '1em'}} dangerouslySetInnerHTML={ { __html: currentPage?.localization.getText(0) } }></Text>
