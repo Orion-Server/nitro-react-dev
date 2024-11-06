@@ -116,7 +116,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
                         <WiredFurniSelectorView/>
                     </>}
                 {hasExtraContent && <><hr className="my-1 bg-dark 2"/>{extraContent}</>}
-                {advancedSettings && <WiredAdvancedSlider {...advancedSettings}/>}
+                {advancedSettings && <div className="mt-2"><WiredAdvancedSlider {...advancedSettings}/></div>}
                 {!advancedSettings && <hr className="my-1 bg-dark 4"/>}
                 <Flex justifyContent={'evenly'} alignItems="center" gap={1}>
                     <Button variant="ghost" className={'notification-buttons'}
