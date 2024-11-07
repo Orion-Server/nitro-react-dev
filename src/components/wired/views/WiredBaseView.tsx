@@ -20,6 +20,7 @@ export interface WiredBaseViewProps {
     save: () => void;
     validate?: () => boolean;
     beforeAdvancedSliders?: ReactNode[];
+    afterAdvancedSliders?: ReactNode[];
 }
 
 export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props => {
@@ -33,7 +34,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
         advancedSettings = null,
         extraContent = null,
         inputs = null,
-        beforeAdvancedSliders = []
+        beforeAdvancedSliders = [],
+        afterAdvancedSliders = []
     } = props;
     const [wiredName, setWiredName] = useState<string>(null);
     const [wiredDescription, setWiredDescription] = useState<string>(null);
@@ -128,7 +130,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
                         {extraContent}</>}
                 </Column>
                 {advancedSettings && <div className="mt-2"><WiredAdvancedSlider
-                    beforeAdvancedSliders={beforeAdvancedSliders} {...advancedSettings}/></div>}
+                    beforeAdvancedSliders={beforeAdvancedSliders} afterAdvancedSliders={afterAdvancedSliders} {...advancedSettings}/></div>}
                 {!advancedSettings && <hr className="my-1 bg-dark 4"/>}
                 <Flex justifyContent={'evenly'} alignItems="center" gap={1}>
                     <Button variant="ghost" className={'notification-buttons'}

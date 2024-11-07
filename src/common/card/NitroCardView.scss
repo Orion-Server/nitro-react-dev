@@ -7,8 +7,8 @@ $nitro-card-tabs-height: 36px;
     font-size: 0.8rem;
 
     //@include media-breakpoint-down(lg) {
-        max-width: 90dvw !important;
-        max-height: 90dvh !important;
+        max-width: 97dvw !important;
+        max-height: 97dvh !important;
     //}
 
     &.theme-primary {
@@ -133,7 +133,7 @@ $nitro-card-tabs-height: 36px;
         border-image-width: 10px 10px 10px 10px;
         border-image-repeat: repeat repeat;
         font-family: Ubuntu;
-        font-size: 0.7rem;
+        font-size: 0.73rem;
         color: white;
 
         .btn {

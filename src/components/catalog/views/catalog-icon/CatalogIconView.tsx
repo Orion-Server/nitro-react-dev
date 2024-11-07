@@ -18,5 +18,5 @@ export const CatalogIconView: FC<CatalogIconViewProps> = props =>
         return ((GetConfigurationValue<string>('catalog.asset.icon.url')).replace('%name%', icon.toString()));
     }, [ icon ]);
 
-    return <LayoutImage imageUrl={ getIconUrl } style={ { width, height, objectFit: 'contain' } } />;
+    return <LayoutImage imageUrl={ getIconUrl } style={ { width, height, objectFit: 'contain', imageRendering: 'pixelated' } } />;
 };

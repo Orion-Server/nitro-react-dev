@@ -25,9 +25,10 @@ export const WiredConditionMatchTypeSelector: FC<WiredConditionMatchTypeSelector
 
             {strings.map((option, index) => (
                 <label key={index} className={'cursor-pointer'}>
-                    <Flex gap={2} alignItems={'center'}>
+                    <Flex gap={2} alignItems={'center'} className={'dynamic-input'}>
                         <input type="radio" value={index} checked={matchType === index}
                                onChange={() => setMatchType(index)}/>
+                        <div className="checkmark" />
                         <Text medium variant={'default'}>{option}</Text>
                     </Flex>
                 </label>
