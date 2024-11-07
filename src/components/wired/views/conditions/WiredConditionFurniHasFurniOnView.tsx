@@ -4,7 +4,7 @@ import { Column, Flex, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionFurniHasFurniOnView: FC<{}> = props =>
+export const WiredConditionFurniHasFurniOnView: FC<{negative?: boolean}> = props =>
 {
     const [ requireAll, setRequireAll ] = useState(-1);
     const { trigger = null, setIntParams = null } = useWired();

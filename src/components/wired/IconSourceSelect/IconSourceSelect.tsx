@@ -131,6 +131,7 @@ const IconSourceSelect: FC<IconSourceSelectProps> = ({
                     <div
                         className={classNames(
                             "SwitchButton",
+                            "Furni",
                             currentSourceFor === "furni" && "Active",
                         )}
                         onClick={() => switchFor("furni")}
@@ -140,6 +141,7 @@ const IconSourceSelect: FC<IconSourceSelectProps> = ({
                     <div
                         className={classNames(
                             "SwitchButton",
+                            "User",
                             currentSourceFor === "user" && "Active",
                         )}
                         onClick={() => switchFor("user")}

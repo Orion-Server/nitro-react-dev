@@ -208,6 +208,10 @@ small {
     @include font-size($small-font-size);
 }
 
+medium {
+    @include font-size($medium-font-size);
+}
+
 // Mark
 
 mark {

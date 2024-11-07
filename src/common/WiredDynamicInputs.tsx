@@ -81,10 +81,10 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
             case 'checkbox':
                 return (
                     <label key={index} className={'cursor-pointer'}>
-                        <Flex gap={1} alignItems={'center'}>
+                        <Flex gap={2} alignItems={'center'}>
                             <input key={index} type="checkbox" checked={!!intParams[input.intParamIndex]}
                                    onChange={changeInputCheckedToIntData(input.intParamIndex)}/>
-                            <Text variant={'default'}>{input.label}</Text>
+                            <Text medium variant={'default'}>{input.label}</Text>
                         </Flex>
                     </label>
                 );
@@ -110,7 +110,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                 );
             case 'radio':
                 return (
-                    <Flex column gap={1} key={index}>
+                    <Flex column gap={2} key={index}>
                         {input.label && <>
                             <hr className="m-0 bg-dark"/>
                             <Text variant={'default'} bold>{input.label}</Text>
@@ -120,7 +120,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                                 <Flex gap={1} alignItems={'center'}>
                                     <input type="radio" value={index} checked={intParams[input.intParamIndex] === index}
                                            onChange={changeInputValueToIntData(input.intParamIndex)}/>
-                                    <Text variant={'default'}>{option}</Text>
+                                    <Text medium variant={'default'}>{option}</Text>
                                 </Flex>
                             </label>
                         ))}
@@ -139,7 +139,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                         <Flex gap={2} justifyContent={'between'} alignItems={'center'}>
                             <Text variant={'default'} bold>{input.label}</Text>
                             {input.showInput && <input type="number" className={'form-control'}
-                                                       value={input.transformTimeView ? GetWiredTimeLocale(input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]) : input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]}
+                                                       value={input.transformTimeView ? GetWiredTimeLocale(input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex] ?? input.min) : input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex] ?? input.min}
                                                        min={input.min}
                                                        max={input.max}
                                                        step={input.step}
@@ -153,7 +153,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                         min={input.min}
                         max={input.max}
                         step={input.step}
-                        value={input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex]}
+                        value={input.saveAsStringData? Number(stringParam ?? input.min) : intParams[input.intParamIndex] ?? input.min}
                         onChange={value => {
                             const callable = input.saveAsStringData ? (_, v: number) => setStringParam(String(v)) : setIntParamByPos;
                             callable(input.intParamIndex, value);

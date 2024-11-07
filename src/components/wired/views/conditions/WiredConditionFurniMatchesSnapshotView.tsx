@@ -1,9 +1,9 @@
-import { FC} from 'react';
-import { LocalizeText, WiredFurniType } from '../../../../api';
-import { WiredConditionBaseView } from './WiredConditionBaseView';
+import {FC} from 'react';
+import {LocalizeText, WiredFurniType} from '../../../../api';
+import {WiredConditionBaseView} from './WiredConditionBaseView';
+import {MatchType} from "common/WiredConditionMatchTypeSelector";
 
-export const WiredConditionFurniMatchesSnapshotView: FC<{}> = props =>
-{
+export const WiredConditionFurniMatchesSnapshotView: FC<{ negative?: boolean }> = props => {
     return (
         <WiredConditionBaseView inputs={[
             {
@@ -14,9 +14,10 @@ export const WiredConditionFurniMatchesSnapshotView: FC<{}> = props =>
                     {type: 'checkbox', label: LocalizeText('wiredfurni.params.condition.height'), intParamIndex: 3}
                 ]
             }
-        ]} requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true }
-        advancedSettings={{
-            titles: ['Selecione a fonte do mobi:']
-        }} />
+        ]} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID} hasSpecialInput={true}
+                                advancedSettings={{
+                                    titles: ['Selecione a fonte do mobi:']
+                                }}
+                                matchTypeStrings={props.negative ? MatchType.SOME_OR_NONE_FURNI_NOT : MatchType.ALL_OR_AT_LEAST_ONE_FURNI}/>
     );
 };
