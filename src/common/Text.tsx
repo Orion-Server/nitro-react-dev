@@ -16,6 +16,7 @@ export interface TextProps extends BaseProps<HTMLDivElement>
     center?: boolean;
     textEnd?: boolean;
     small?: boolean;
+    medium?: boolean;
     wrap?: boolean;
     noWrap?: boolean;
     textBreak?: boolean;
@@ -23,7 +24,7 @@ export interface TextProps extends BaseProps<HTMLDivElement>
 
 export const Text: FC<TextProps> = props =>
 {
-    const { variant = 'black', fontWeight = null, fontSize = 0, align = null, bold = false, bolder = false, underline = false, italics = false, truncate = false, center = false, textEnd = false, small = false, wrap = false, noWrap = false, textBreak = false, ...rest } = props;
+    const { variant = 'black', fontWeight = null, fontSize = 0, align = null, bold = false, bolder = false, underline = false, italics = false, truncate = false, center = false, textEnd = false, small = false, medium = false, wrap = false, noWrap = false, textBreak = false, ...rest } = props;
 
     const getClassNames = useMemo(() =>
     {
@@ -52,6 +53,8 @@ export const Text: FC<TextProps> = props =>
         if(textEnd) newClassNames.push('text-end');
 
         if(small) newClassNames.push('small');
+
+        if(medium) newClassNames.push('medium');
 
         if(wrap) newClassNames.push('text-wrap');
 

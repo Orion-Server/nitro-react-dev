@@ -8,9 +8,11 @@ export const WiredFurniSelectorView: FC<{}> = props =>
     const { trigger = null, furniIds = [] } = useWired();
 
     return (
-        <Column gap={ 1 }>
-            <Text variant={'default'} bold>{ LocalizeText('wiredfurni.pickfurnis.caption', [ 'count', 'limit' ], [ furniIds.length.toString(), trigger.maximumItemSelectionCount.toString() ]) }</Text>
-            <Text variant={'default'}>{ LocalizeText('wiredfurni.pickfurnis.desc') }</Text>
+        <Column gap={1}>
+            <hr className="m-0 bg-dark"/>
+            <Text variant={'default'}
+                  bold>{LocalizeText('wiredfurni.pickfurnis.caption', ['count', 'limit'], [furniIds.length.toString(), trigger.maximumItemSelectionCount.toString()])}</Text>
+            <Text medium variant={'default'}>{LocalizeText('wiredfurni.pickfurnis.desc')}</Text>
         </Column>
     );
 };

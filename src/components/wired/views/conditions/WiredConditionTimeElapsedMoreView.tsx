@@ -3,7 +3,7 @@ import { GetWiredTimeLocale, LocalizeText, WiredFurniType } from '../../../../ap
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionTimeElapsedMoreView: FC<{}> = props =>
+export const WiredConditionTimeElapsedMoreView: FC<{negative?: boolean}> = props =>
 {
     const [ time, setTime ] = useState(-1);
     const { intParams} = useWired();

@@ -3,7 +3,7 @@ import { LocalizeText, WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionUserCountInRoomView: FC<{}> = props =>
+export const WiredConditionUserCountInRoomView: FC<{negative?: boolean}> = props =>
 {
     const [ min, setMin ] = useState(1);
     const [ max, setMax ] = useState(0);

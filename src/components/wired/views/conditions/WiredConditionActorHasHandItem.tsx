@@ -5,11 +5,11 @@ import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 import { RoomObjectVariable } from '@orion/nitro-renderer';
 import {WiredDynamicInputs} from "common/WiredDynamicInputs";
+import {MatchType} from "common/WiredConditionMatchTypeSelector";
 
-export const WiredConditionActorHasHandItemView: FC<{}> = props =>
+export const WiredConditionActorHasHandItemView: FC<{negative?: boolean}> = props =>
 {
-    const [ handItemId, setHandItemId ] = useState(-1);
-    const { intParams, setIntParams = null } = useWired();
+    const { setIntParams = null } = useWired();
 
     const copyAvatarHanditem = () => {
         const roomObject = GetOwnRoomObject();
@@ -25,7 +25,7 @@ export const WiredConditionActorHasHandItemView: FC<{}> = props =>
 
     return (
         <WiredConditionBaseView
-            requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } >
+            requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } matchTypeStrings={props.negative? MatchType.SOME_OR_NONE_USER_NOT : MatchType.ALL_OR_AT_LEAST_ONE_USER} >
             <Column gap={ 1 }>
                 <WiredDynamicInputs inputs={[
                 {type: 'stack',

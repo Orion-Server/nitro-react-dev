@@ -3,10 +3,11 @@ import { LocalizeText, WiredFurniType } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
+import {MatchType} from "common/WiredConditionMatchTypeSelector";
 
 const teamIds: number[] = [ 5, 1, 2, 3, 4 ];
 
-export const WiredConditionActorIsTeamMemberView: FC<{}> = props =>
+export const WiredConditionActorIsTeamMemberView: FC<{negative?: boolean}> = props =>
 {
     const [ selectedTeam, setSelectedTeam ] = useState(-1);
     const { trigger = null, setIntParams = null } = useWired();
@@ -19,7 +20,7 @@ export const WiredConditionActorIsTeamMemberView: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredConditionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do usuário:']}} >
+        <WiredConditionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save } advancedSettings={{titles: ['Selecione a fonte do usuário:']}} matchTypeStrings={props.negative? MatchType.SOME_OR_NONE_USER_NOT : MatchType.ALL_OR_AT_LEAST_ONE_USER} >
             <Column gap={ 1 }>
                 <Text variant='default' bold>{ LocalizeText('wiredfurni.params.team') }</Text>
                 { teamIds.map(value =>

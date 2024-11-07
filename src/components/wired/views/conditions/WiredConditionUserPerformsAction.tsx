@@ -3,6 +3,7 @@ import { WiredFurniType } from '../../../../api';
 import { Column, Flex, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
+import {MatchType} from "common/WiredConditionMatchTypeSelector";
 
 const actions: { value: number, name: string }[] = [
     {
@@ -140,7 +141,7 @@ const filterDanceActions: { value: number, name: string }[] = [
         name: 'The Rollie'
     }
 ]
-export const WiredConditionUserPerformsAction: FC<{}> = props =>
+export const WiredConditionUserPerformsAction: FC<{negative?: boolean}> = props =>
 {
     const [ action, setAction ] = useState(0);
     const [ actionFilter, setActionFilter ] = useState(0);
@@ -160,7 +161,7 @@ export const WiredConditionUserPerformsAction: FC<{}> = props =>
     }, [ trigger ]);
 
     return (
-        <WiredConditionBaseView advancedSettings={{titles: ['Selecione a fonte do usuário:']}} requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
+        <WiredConditionBaseView advancedSettings={{titles: ['Selecione a fonte do usuário:']}} requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save } matchTypeStrings={props.negative? MatchType.SOME_OR_NONE_USER_NOT : MatchType.ALL_OR_AT_LEAST_ONE_USER} >
             <Column gap={ 1 }>
                 <Text variant='default' bold>Ação:</Text>
                 <Flex gap={ 1 }>

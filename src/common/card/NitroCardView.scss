@@ -159,6 +159,9 @@ $nitro-card-tabs-height: 36px;
             min-height: 25px;
             max-height: 25px;
 
+            padding-left: 4px;
+            padding-right: 4px;
+
             .nitro-card-header-holder {
                 background-image: url(@/flashUI/assets/flash/wired/wired_header.png);
                 background-repeat: repeat-x;
@@ -180,9 +183,10 @@ $nitro-card-tabs-height: 36px;
             .nitro-card-header-close {
                 cursor: pointer;
                 width: 15px;
-                height: 15px;
-                top: 4px;
+                height: 100%;
+                top: 0;
                 right: 8px;
+                opacity: 0.9;
                 background-image: url("@/flashUI/assets/flash/wired/wired_close.png");
                 background-repeat: no-repeat;
                 background-position: center;
@@ -198,6 +202,11 @@ $nitro-card-tabs-height: 36px;
                     display: none;
                 }
             }
+        }
+
+        .content-area {
+            padding-left: 4px;
+            padding-right: 4px;
         }
     }
 }

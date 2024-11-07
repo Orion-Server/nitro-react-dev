@@ -3,7 +3,7 @@ import {FC} from "react";
 import {UniversalWiredView} from "common/UniversalWiredView";
 import {WiredFurniType} from "api";
 
-export const WiredConditionSelectQuantity: FC<{}> = props => {
+export const WiredConditionSelectQuantity: FC<{negative?: boolean}> = props => {
     const save = () => {
     }
 

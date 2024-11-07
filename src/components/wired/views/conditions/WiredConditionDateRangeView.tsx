@@ -4,7 +4,7 @@ import { Column, Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredConditionBaseView } from './WiredConditionBaseView';
 
-export const WiredConditionDateRangeView: FC<{}> = props =>
+export const WiredConditionDateRangeView: FC<{negative?: boolean}> = props =>
 {
     const [ startDate, setStartDate ] = useState('');
     const [ endDate, setEndDate ] = useState('');
