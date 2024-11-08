@@ -72,7 +72,8 @@ export interface UniversalWiredViewProps {
     requiresFurni?: number,
     save?: () => void,
     children?: ReactNode,
-    beforeAdvancedSliders?: ReactNode[]
+    beforeAdvancedSliders?: ReactNode[],
+    afterAdvancedSliders?: ReactNode[],
 }
 
 export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
@@ -83,7 +84,8 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE,
         inputs = null,
         save = null,
-        beforeAdvancedSliders = []
+        beforeAdvancedSliders = [],
+        afterAdvancedSliders = []
     } = props;
 
     const {trigger = null, actionDelay = 0, setActionDelay = null} = useWired();
@@ -121,6 +123,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
             advancedSettings={advancedSettings}
             extraContent={extraContent}
             beforeAdvancedSliders={beforeAdvancedSliders}
+            afterAdvancedSliders={afterAdvancedSliders}
         >
             {props.children}
         </WiredBaseView>

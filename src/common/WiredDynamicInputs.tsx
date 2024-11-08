@@ -81,9 +81,10 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
             case 'checkbox':
                 return (
                     <label key={index} className={'cursor-pointer'}>
-                        <Flex gap={2} alignItems={'center'}>
+                        <Flex gap={2} alignItems={'center'} className={"dynamic-input"}>
                             <input key={index} type="checkbox" checked={!!intParams[input.intParamIndex]}
                                    onChange={changeInputCheckedToIntData(input.intParamIndex)}/>
+                            <div className={'checkmark'} />
                             <Text medium variant={'default'}>{input.label}</Text>
                         </Flex>
                     </label>
@@ -117,9 +118,10 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                         </>}
                         {input.options.map((option, index) => (
                             <label key={index} className={'cursor-pointer'}>
-                                <Flex gap={1} alignItems={'center'}>
+                                <Flex gap={1} alignItems={'center'} className={'dynamic-input'}>
                                     <input type="radio" value={index} checked={intParams[input.intParamIndex] === index}
                                            onChange={changeInputValueToIntData(input.intParamIndex)}/>
+                                    <div className={'checkmark'}/>
                                     <Text medium variant={'default'}>{option}</Text>
                                 </Flex>
                             </label>

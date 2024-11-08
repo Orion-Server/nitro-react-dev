@@ -38,12 +38,14 @@ export const WiredActionBotTalkView: FC<{}> = props =>
                 <input type="text" className="form-control" maxLength={ GetConfigurationValue<number>('wired.action.bot.talk.max.length', 64) } value={ message } onChange={ event => setMessage(event.target.value) } />
             </Column>
             <Column gap={ 1 }>
-                <Flex alignItems="center" gap={ 1 }>
-                    <input className="form-check-input" type="radio" name="talkMode" id="talkMode1" checked={ (talkMode === 0) } onChange={ event => setTalkMode(0) } />
+                <Flex alignItems="center" gap={ 1 } className={'dynamic-input'}>
+                    <input type="radio" name="talkMode" id="talkMode1" checked={ (talkMode === 0) } onChange={ event => setTalkMode(0) } />
+                    <div className="checkmark"></div>
                     <Text variant={'default'}>{ LocalizeText('wiredfurni.params.talk') }</Text>
                 </Flex>
-                <Flex alignItems="center" gap={ 1 }>
-                    <input className="form-check-input" type="radio" name="talkMode" id="talkMode2" checked={ (talkMode === 1) } onChange={ event => setTalkMode(1) } />
+                <Flex alignItems="center" gap={ 1 } className={'dynamic-input'}>
+                    <input type="radio" name="talkMode" id="talkMode2" checked={ (talkMode === 1) } onChange={ event => setTalkMode(1) } />
+                    <div className="checkmark"></div>
                     <Text variant={'default'}>{ LocalizeText('wiredfurni.params.shout') }</Text>
                 </Flex>
             </Column>

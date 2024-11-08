@@ -297,18 +297,22 @@
     resize: none !important;
 
     .wired-name {
-        font-size: 0.76rem;
+        font-size: 1.05em;
+    }
+
+    .form-control {
+        box-shadow: none;
     }
 
     input[type=number], input[type=text] {
         height: 18px;
         width: 100%;
-        font-size: 0.72rem;
+        font-size: 0.9em;
     }
 
     select {
         height: 20px;
-        font-size: 0.72rem;
+        font-size: 0.9em;
 
         padding: 0px 4px;
     }
@@ -540,7 +544,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: rgba(255,255,255, 0.04);
+            background-color: rgba(255, 255, 255, 0.04);
             padding: 0.25rem;
             border-radius: 0.5rem;
             color: #ffffff;
@@ -618,6 +622,7 @@
 
             &.Furni {
                 background-image: url('@/flashUI/assets/images/icons/cadeira.png');
+
                 &:hover, &.Active {
                     background-color: #BA9816;
                 }
@@ -625,6 +630,7 @@
 
             &.User {
                 background-image: url('@/flashUI/assets/images/icons/usuario.png');
+
                 &:hover, &.Active {
                     background-color: #268E29;
                 }
@@ -638,24 +644,85 @@
     }
 
     .wired-button {
-        height: 19px;
-        width: 19px;
+        height: 20px;
+        width: 20px;
         background-color: transparent;
-        border-radius: 4px;
-        border: 1px solid white;
         display: flex;
+        border: 0px;
+        padding: 0px;
         align-items: center;
         justify-content: center;
         z-index: 1;
 
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center;
+
         > svg {
-            color: white;
+            display: none;
+        }
+
+        &.left {
+            background: url('@/flashUI/assets/flash/wired/wired_button_left.png');
+        }
+
+        &.right {
+            background: url('@/flashUI/assets/flash/wired/wired_button_right.png');
         }
 
         cursor: pointer;
 
         &:active {
             transform: scale(0.95);
+        }
+    }
+
+    .dynamic-input {
+        position: relative;
+        cursor: pointer;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+
+        input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+
+            & ~ .checkmark {
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+
+            &[type=checkbox] {
+                & ~ .checkmark {
+                    height: 16px;
+                    width: 16px;
+
+                    background-image: url('@/flashUI/assets/flash/wired/checkbox_0.png');
+                }
+
+                &:checked ~ .checkmark {
+                    background-image: url('@/flashUI/assets/flash/wired/checkbox_1.png');
+                }
+            }
+
+            &[type=radio] {
+                & ~ .checkmark {
+                    height: 12px;
+                    width: 16px;
+
+                    background-image: url('@/flashUI/assets/flash/wired/radio_0.png');
+                }
+
+                &:checked ~ .checkmark {
+                    background-image: url('@/flashUI/assets/flash/wired/radio_1.png');
+                }
+            }
         }
     }
 }
