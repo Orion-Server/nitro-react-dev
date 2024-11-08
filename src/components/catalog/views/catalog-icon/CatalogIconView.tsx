@@ -5,18 +5,26 @@ import { LayoutImage } from '../../../../common';
 export interface CatalogIconViewProps
 {
     icon: number;
+    maxWidth?: number;
+    maxHeight?: number;
     width?: number;
     height?: number;
 }
 
 export const CatalogIconView: FC<CatalogIconViewProps> = props =>
 {
-    const { icon = 0, width = 20, height = 20} = props;
+    const {
+        icon = 0,
+        maxWidth = 20,
+        maxHeight = 20,
+        width = "auto",
+        height = "auto"
+    } = props;
 
     const getIconUrl = useMemo(() =>
     {
         return ((GetConfigurationValue<string>('catalog.asset.icon.url')).replace('%name%', icon.toString()));
     }, [ icon ]);
 
-    return <LayoutImage imageUrl={ getIconUrl } style={ { width, height, objectFit: 'contain', imageRendering: 'pixelated' } } />;
+    return <LayoutImage imageUrl={ getIconUrl } style={ { maxWidth, maxHeight, width, height, objectFit: 'contain', imageRendering: 'pixelated' } } />;
 };

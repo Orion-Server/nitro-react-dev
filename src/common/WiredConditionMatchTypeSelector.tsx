@@ -1,7 +1,8 @@
-import {FC} from "react";
+import {FC, useEffect} from "react";
 import {useWired} from "hooks";
 import {Flex} from "common/Flex";
 import {Text} from "common/Text";
+import { ConditionDefinition } from '@orion/nitro-renderer';
 
 export const MatchType = {
     ALL_OR_AT_LEAST_ONE_FURNI: ['Todos os mobis coincidem', 'Pelo menos um mobi coincide'],
@@ -17,7 +18,11 @@ export interface WiredConditionMatchTypeSelectorProps {
 }
 
 export const WiredConditionMatchTypeSelector: FC<WiredConditionMatchTypeSelectorProps> = ({strings}) => {
-    const {matchType = null, setMatchType = null} = useWired();
+    const {matchType = null, setMatchType = null, trigger = null} = useWired();
+
+    useEffect(() => {
+        setMatchType(trigger instanceof ConditionDefinition ? trigger.matchType : 0);
+    }, [trigger]);
 
     return (
         <Flex column gap={1} style={{marginBottom: '6px'}}>
