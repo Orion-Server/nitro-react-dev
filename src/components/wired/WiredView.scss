@@ -300,6 +300,10 @@
         font-size: 1.05em;
     }
 
+    .form-control {
+        box-shadow: none;
+    }
+
     input[type=number], input[type=text] {
         height: 18px;
         width: 100%;
