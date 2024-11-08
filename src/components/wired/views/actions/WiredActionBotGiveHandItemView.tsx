@@ -33,8 +33,8 @@ export const WiredActionBotGiveHandItemView: FC<{}> = props =>
             <Column gap={ 1 }>
                 <Text variant='default' bold>{ LocalizeText('wiredfurni.params.handitem') }</Text>
                 <select className="form-control" value={ handItemId } onChange={ event => setHandItemId(parseInt(event.target.value)) }>
-                    <option className={'bg-dark'} value="0">------</option>
-                    { ALLOWED_HAND_ITEM_IDS.map(value => <option className={'bg-dark'} key={ value } value={ value }>{ LocalizeText(`handitem${ value }`) }</option>) }
+                    <option value="0">------</option>
+                    { ALLOWED_HAND_ITEM_IDS.map(value => <option key={ value } value={ value }>{ LocalizeText(`handitem${ value }`) }</option>) }
                 </select>
             </Column>
         </WiredActionBaseView>

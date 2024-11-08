@@ -9,8 +9,10 @@ body {
     user-select: none;
     scrollbar-width: thin;
 
+    line-height: 13px;
+
     .image-rendering-pixelated {
-        image-rendering: crisp-edges;
+        image-rendering: pixelated;
         image-rendering: -moz-crisp-edges;
     }
 
@@ -18,12 +20,12 @@ body {
         -webkit-font-smoothing: none !important;
         -moz-osx-font-smoothing: auto !important;
         font-smooth: never !important;
-        text-shadow: 0 0 1px rgba(0, 0, 0, 0.3) !important;
     }
 }
 
 img {
     object-fit: none;
+    image-rendering: pixelated;
 }
 
 @import './App';

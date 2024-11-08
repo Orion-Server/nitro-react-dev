@@ -45,7 +45,7 @@ export const WiredActionFreezeUserView: FC<{}> = props =>
             <Text variant='default' bold>Escolha um efeito:</Text>
             <select className="form-control" name="effect" value={ effect } onChange={ event => setEffect(Number(event.target.value)) }>
                 { effects.length > 0 && effects.map(option =>
-                    <option className={'bg-dark'} key={ option.value } value={ option.value }>{ option.name }</option>
+                    <option key={ option.value } value={ option.value }>{ option.name }</option>
                 ) }
             </select>
             <Flex gap={ 1 }>
