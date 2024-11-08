@@ -146,6 +146,7 @@ const useWiredState = () =>
             setIntParams([]);
             setStringParam('');
             setActionDelay(0);
+            setMatchType(0);
             setFurniIds(prevValue =>
             {
                 if(prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
