@@ -314,7 +314,14 @@
         height: 20px;
         font-size: 0.9em;
 
-        padding: 0px 4px;
+        padding: 0px 10px;
+        color: black;
+
+        border-image-slice: 1 21 2 2 fill;
+        border-image-width: auto auto auto auto;
+        border-image-repeat: stretch stretch;
+        border-image-source: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAWCAQAAABwdJQDAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAD/h4/MvwAAAAd0SU1FB+gLCBMKLSX3g2cAAAABb3JOVAHPoneaAAAAg0lEQVQ4y82UsQmAQBAE50xMLMeGjG1EqxAzy9DcbgTBaA1EQVH+XhDcT393/m7hDQDhk0ECSIgKBc8WrE2TwhqFkp3WOl91EDw6EWpn/mEoYw0t8/sZrvsMznDuUfeE6YHi7kG36X/vIdJQxBqaDwkDAJ3TYIB6MhbS4OUczICoT2AFaHb/U7UxU1UAAAAOZVhJZk1NACoAAAAIAAAAAAAAANJTkwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNC0xMS0wOFQxOToxMDoyMCswMDowMAia4oAAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjQtMTEtMDhUMTk6MTA6MjArMDA6MDB5x1o8AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI0LTExLTA4VDE5OjEwOjQ1KzAwOjAwuoVdwwAAAABJRU5ErkJggg==");
+        border-style: solid;
     }
 
     .icon {
@@ -322,66 +329,88 @@
         background-position: center;
 
         &.icon-mv-1 {
-            width: 16px;
-            height: 9px;
+            width: 26px;
+            height: 13px;
             background-image: url('@/flashUI/assets/images/wired/icon_wired_around.png');
-            filter: invert(1);
         }
 
         &.icon-mv-2 {
-            width: 16px;
-            height: 9px;
-            background-image: url('@/flashUI/assets/images/wired/icon_wired_up_down.png');
-            filter: invert(1);
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/icon_wired_left_right.png');
+            transform: scaleX(-1);
         }
 
         &.icon-mv-3 {
-            width: 16px;
-            height: 9px;
+            width: 26px;
+            height: 13px;
             background-image: url('@/flashUI/assets/images/wired/icon_wired_left_right.png');
-            filter: invert(1);
+        }
+
+        &.icon-mv-4 {
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/diagonal_up.png');
+        }
+
+        &.icon-mv-5 {
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/diagonal_right.png');
+        }
+
+        &.icon-mv-6 {
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/diagonal_up.png');
+            transform: scaleY(-1);
+        }
+
+        &.icon-mv-7 {
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/diagonal_right.png');
+            transform: scaleX(-1);
         }
 
         &.icon-ne {
-            width: 16px;
-            height: 9px;
-            background-image: url('@/flashUI/assets/images/wired/icon_wired_north_east.png');
-            filter: invert(1);
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/icon_wired_south_east.png');
+            transform: scaleY(-1);
         }
 
         &.icon-se {
-            width: 16px;
-            height: 9px;
+            width: 26px;
+            height: 13px;
             background-image: url('@/flashUI/assets/images/wired/icon_wired_south_east.png');
-            filter: invert(1);
         }
 
         &.icon-sw {
-            width: 16px;
-            height: 9px;
-            background-image: url('@/flashUI/assets/images/wired/icon_wired_south_west.png');
-            filter: invert(1);
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/icon_wired_south_east.png');
+            transform: scaleX(-1);
         }
 
         &.icon-nw {
-            width: 16px;
-            height: 9px;
-            background-image: url('@/flashUI/assets/images/wired/icon_wired_north_west.png');
-            filter: invert(1);
+            width: 26px;
+            height: 13px;
+            background-image: url('@/flashUI/assets/images/wired/icon_wired_south_east.png');
+            transform: scale(-1, -1);
         }
 
         &.icon-rot-1 {
-            width: 16px;
-            height: 9px;
+            width: 18px;
+            height: 18px;
             background-image: url('@/flashUI/assets/images/wired/icon_wired_rotate_clockwise.png');
-            filter: invert(1);
         }
 
         &.icon-rot-2 {
-            width: 16px;
-            height: 9px;
-            background-image: url('@/flashUI/assets/images/wired/icon_wired_rotate_counter_clockwise.png');
-            filter: invert(1);
+            width: 18px;
+            height: 18px;
+            background-image: url('@/flashUI/assets/images/wired/icon_wired_rotate_clockwise.png');
+            transform: scaleX(-1);
         }
     }
 

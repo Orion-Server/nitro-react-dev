@@ -14,7 +14,9 @@ export const WiredView: FC<{}> = props =>
     if(!trigger) {
         console.debug('WiredView: No trigger found');
         return null;
-    };
+    }
+
+    console.debug({trigger});
 
     if(trigger instanceof WiredActionDefinition) return WiredActionLayoutView(trigger.code);
 

@@ -25,13 +25,9 @@
 }
 
 .nitro-infostand-container {
-    * {
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-    }
-
     font-family: Goldfish, Ubuntu, sans-serif;
     font-size: 9px;
+    line-height: normal;
 
     position: absolute;
     right: 10px;

@@ -1,33 +1,65 @@
-import { GetAssetManager, GetAvatarRenderManager, GetCommunication, GetConfiguration, GetLocalizationManager, GetRoomEngine, GetRoomSessionManager, GetSessionDataManager, GetSoundManager, GetStage, GetTexturePool, GetTicker, HabboWebTools, LegacyExternalInterface, LoadGameUrlEvent, NitroLogger, NitroVersion, PrepareRenderer } from '@orion/nitro-renderer';
-import { FC, useEffect, useState } from 'react';
-import { GetUIVersion } from './api';
-import { Base } from './common';
-import { LoadingView } from './components/loading/LoadingView';
-import { MainView } from './components/main/MainView';
-import { useMessageEvent } from './hooks';
+import { AnimatePresence, motion } from 'framer-motion';
+
+import {
+    ConfigurationEvent,
+    GetAssetManager,
+    GetAvatarRenderManager,
+    GetCommunication,
+    GetConfiguration,
+    GetLocalizationManager,
+    GetRoomEngine,
+    GetRoomSessionManager,
+    GetSessionDataManager,
+    GetSoundManager,
+    GetStage,
+    GetTexturePool,
+    GetTicker,
+    HabboWebTools,
+    LegacyExternalInterface,
+    LoadGameUrlEvent,
+    NitroCommunicationDemoEvent,
+    NitroEvent,
+    NitroLogger,
+    NitroVersion,
+    PrepareRenderer,
+    RoomEngineEvent
+} from '@orion/nitro-renderer';
+import {FC, useEffect, useState} from 'react';
+import {GetUIVersion} from './api';
+import {Base} from './common';
+import {LoadingView} from './components/loading/LoadingView';
+import {MainView} from './components/main/MainView';
+import {useMessageEvent} from './hooks';
+import {useCallback} from "react";
+import {useNitroEvent} from "./hooks";
 
 NitroVersion.UI_VERSION = GetUIVersion();
 
-export const App: FC<{}> = props =>
-{
-    const [ isReady, setIsReady ] = useState(false);
+export const App: FC<{}> = props => {
+    const [isReady, setIsReady] = useState(false);
+    const [isError, setIsError] = useState(false);
+    const [message, setMessage] = useState('Getting Ready');
+    const [percent, setPercent] = useState(0);
 
-    useMessageEvent<LoadGameUrlEvent>(LoadGameUrlEvent, event =>
-    {
+    const totalSteps = 12;
+    const valuePerStep = 100 / totalSteps;
+
+    const increaseBarStep = () => {
+        setPercent(prevValue => Math.round(prevValue + valuePerStep));
+    }
+
+    useMessageEvent<LoadGameUrlEvent>(LoadGameUrlEvent, event => {
         const parser = event.getParser();
 
-        if(!parser) return;
+        if (!parser) return;
 
         LegacyExternalInterface.callGame('showGame', parser.url);
     });
 
-    useEffect(() =>
-    {
-        const prepare = async (width: number, height: number) =>
-        {
-            try
-            {
-                if(!window.NitroConfig) throw new Error('NitroConfig is not defined!');
+    useEffect(() => {
+        const prepare = async (width: number, height: number) => {
+            try {
+                if (!window.NitroConfig) throw new Error('NitroConfig is not defined!');
 
                 const renderer = await PrepareRenderer({
                     width,
@@ -36,8 +68,10 @@ export const App: FC<{}> = props =>
                     backgroundAlpha: 0,
                     preference: 'webgl'
                 });
+                increaseBarStep();
 
                 await GetConfiguration().init();
+                increaseBarStep();
 
                 GetTicker().maxFPS = GetConfiguration().getValue<number>('system.fps.max', 24);
                 NitroLogger.LOG_DEBUG = GetConfiguration().getValue<boolean>('system.log.debug', true);
@@ -48,23 +82,33 @@ export const App: FC<{}> = props =>
 
                 const assetUrls = GetConfiguration().getValue<string[]>('preload.assets.urls').map(url => GetConfiguration().interpolate(url)) ?? [];
 
+                const wrapPromiseWithStep = async (promise: Promise<any>) => {
+                    const result = await promise;
+                    increaseBarStep();
+                    return result;
+                }
+
                 await Promise.all(
                     [
-                        GetAssetManager().downloadAssets(assetUrls),
-                        GetLocalizationManager().init(),
-                        GetAvatarRenderManager().init(),
-                        GetSoundManager().init(),
-                        GetSessionDataManager().init(),
-                        GetRoomSessionManager().init()
+                        wrapPromiseWithStep(GetAssetManager().downloadAssets(assetUrls)),
+                        wrapPromiseWithStep(GetLocalizationManager().init()),
+                        wrapPromiseWithStep(GetAvatarRenderManager().init()),
+                        wrapPromiseWithStep(GetSoundManager().init()),
+                        wrapPromiseWithStep(GetSessionDataManager().init()),
+                        wrapPromiseWithStep(GetRoomSessionManager().init())
                     ]
                 );
 
                 await GetRoomEngine().init();
+                increaseBarStep();
+
                 await GetCommunication().init();
+                increaseBarStep();
 
                 // new GameMessageHandler();
 
-                if(LegacyExternalInterface.available) LegacyExternalInterface.call('legacyTrack', 'authentication', 'authok', []);
+                if (LegacyExternalInterface.available) LegacyExternalInterface.call('legacyTrack', 'authentication', 'authok', []);
+                increaseBarStep();
 
                 HabboWebTools.sendHeartBeat();
 
@@ -73,15 +117,15 @@ export const App: FC<{}> = props =>
                 GetTicker().add(ticker => GetRoomEngine().update(ticker));
                 GetTicker().add(ticker => renderer.render(GetStage()));
                 GetTicker().add(ticker => GetTexturePool().run());
+                increaseBarStep();
+
+                setPercent(100);
 
                 setIsReady(true);
 
                 // handle socket close
                 //canvas.addEventListener('webglcontextlost', () => instance.events.dispatchEvent(new NitroEvent(Nitro.WEBGL_CONTEXT_LOST)));
-            }
-
-            catch(err)
-            {
+            } catch (err) {
                 NitroLogger.error(err);
             }
         };
@@ -90,11 +134,15 @@ export const App: FC<{}> = props =>
     }, []);
 
     return (
-        <Base fit overflow="hidden" className={ !(window.devicePixelRatio % 1) && 'image-rendering-pixelated' }>
-            { !isReady &&
-                <LoadingView /> }
-            { isReady && <MainView /> }
-            <Base id="draggable-windows-container" />
+        <Base fit overflow="hidden" className={!(window.devicePixelRatio % 1) && 'image-rendering-pixelated'}>
+            <AnimatePresence>
+            {!isReady &&
+                <motion.div initial={{opacity: 1}} animate={{opacity: 1}} exit={{opacity: 0}} style={{width: '100%', height: '100%'}}>
+                    <LoadingView isError={isError} message={message} percent={percent}/>
+                </motion.div>}
+                </AnimatePresence>
+            {isReady && <MainView/>}
+            <Base id="draggable-windows-container"/>
         </Base>
     );
 };

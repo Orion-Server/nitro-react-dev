@@ -104,7 +104,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                 return (
                     <select className={'form-control'} key={index} value={intParams[input.intParamIndex]}
                             onChange={changeInputValueToIntData(input.intParamIndex)}>
-                        {input.options.map((option, index) => <option className={'bg-dark'} key={index} value={index}>
+                        {input.options.map((option, index) => <option key={index} value={index}>
                             <Text
                                 variant={'default'}>{option}</Text></option>)}
                     </select>

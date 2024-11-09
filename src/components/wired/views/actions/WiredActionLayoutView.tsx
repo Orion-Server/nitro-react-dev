@@ -1,109 +1,122 @@
-import { WiredActionLayoutCode } from '../../../../api';
-import { WiredActionBotChangeFigureView } from './WiredActionBotChangeFigureView';
-import { WiredActionBotFollowAvatarView } from './WiredActionBotFollowAvatarView';
-import { WiredActionBotGiveHandItemView } from './WiredActionBotGiveHandItemView';
-import { WiredActionBotMoveView } from './WiredActionBotMoveView';
-import { WiredActionBotTalkToAvatarView } from './WiredActionBotTalkToAvatarView';
-import { WiredActionBotTalkView } from './WiredActionBotTalkView';
-import { WiredActionBotTeleportView } from './WiredActionBotTeleportView';
-import { WiredActionCallAnotherStackView } from './WiredActionCallAnotherStackView';
-import { WiredActionChaseView } from './WiredActionChaseView';
-import { WiredActionChatView } from './WiredActionChatView';
-import { WiredActionFleeView } from './WiredActionFleeView';
-import { WiredActionGiveRewardView } from './WiredActionGiveRewardView';
-import { WiredActionGiveScoreToPredefinedTeamView } from './WiredActionGiveScoreToPredefinedTeamView';
-import { WiredActionGiveScoreView } from './WiredActionGiveScoreView';
-import { WiredActionItemAltitude } from './WiredActionItemAltitude';
-import { WiredActionJoinTeamView } from './WiredActionJoinTeamView';
-import { WiredActionKickFromRoomView } from './WiredActionKickFromRoomView';
-import { WiredActionLeaveTeamView } from './WiredActionLeaveTeamView';
-import { WiredActionMoveAndRotateFurniView } from './WiredActionMoveAndRotateFurniView';
-import { WiredActionMoveFurniToView } from './WiredActionMoveFurniToView';
-import { WiredActionMoveFurniView } from './WiredActionMoveFurniView';
-import { WiredActionMuteUserView } from './WiredActionMuteUserView';
-import { WiredActionResetView } from './WiredActionResetView';
-import { WiredActionSetFurniStateToView } from './WiredActionSetFurniStateToView';
-import { WiredActionTeleportView } from './WiredActionTeleportView';
-import { WiredActionToggleFurniStateRandomlyView } from './WiredActionToggleFurniStateRandomlyView';
-import { WiredActionToggleFurniStateView } from './WiredActionToggleFurniStateView';
-import { WiredActionUserToItem } from './WiredActionUserToItem';
-import { WiredActionFreezeUserView } from './WiredActionFreezeUserView';
-import { WiredActionUnfreezeUserView } from './WiredActionUnfreezeUserView';
-import { WiredActionItemToUser } from './WiredActionItemToUser';
-import { WiredActionItemToItem } from './WiredActionItemToItem';
-import { WiredNegativeActionCallAnotherStackView } from './WiredNegativeActionCallAnotherStackView';
+import {WiredActionLayoutCode} from '../../../../api';
+import {WiredActionBotChangeFigureView} from './WiredActionBotChangeFigureView';
+import {WiredActionBotFollowAvatarView} from './WiredActionBotFollowAvatarView';
+import {WiredActionBotGiveHandItemView} from './WiredActionBotGiveHandItemView';
+import {WiredActionBotMoveView} from './WiredActionBotMoveView';
+import {WiredActionBotTalkToAvatarView} from './WiredActionBotTalkToAvatarView';
+import {WiredActionBotTalkView} from './WiredActionBotTalkView';
+import {WiredActionBotTeleportView} from './WiredActionBotTeleportView';
+import {WiredActionCallAnotherStackView} from './WiredActionCallAnotherStackView';
+import {WiredActionChaseView} from './WiredActionChaseView';
+import {WiredActionChatView} from './WiredActionChatView';
+import {WiredActionFleeView} from './WiredActionFleeView';
+import {WiredActionGiveRewardView} from './WiredActionGiveRewardView';
+import {WiredActionGiveScoreToPredefinedTeamView} from './WiredActionGiveScoreToPredefinedTeamView';
+import {WiredActionGiveScoreView} from './WiredActionGiveScoreView';
+import {WiredActionItemAltitude} from './WiredActionItemAltitude';
+import {WiredActionJoinTeamView} from './WiredActionJoinTeamView';
+import {WiredActionKickFromRoomView} from './WiredActionKickFromRoomView';
+import {WiredActionLeaveTeamView} from './WiredActionLeaveTeamView';
+import {WiredActionMoveAndRotateFurniView} from './WiredActionMoveAndRotateFurniView';
+import {WiredActionMoveFurniToView} from './WiredActionMoveFurniToView';
+import {WiredActionMoveFurniView} from './WiredActionMoveFurniView';
+import {WiredActionMuteUserView} from './WiredActionMuteUserView';
+import {WiredActionResetView} from './WiredActionResetView';
+import {WiredActionSetFurniStateToView} from './WiredActionSetFurniStateToView';
+import {WiredActionTeleportView} from './WiredActionTeleportView';
+import {WiredActionToggleFurniStateRandomlyView} from './WiredActionToggleFurniStateRandomlyView';
+import {WiredActionToggleFurniStateView} from './WiredActionToggleFurniStateView';
+import {WiredActionUserToItem} from './WiredActionUserToItem';
+import {WiredActionFreezeUserView} from './WiredActionFreezeUserView';
+import {WiredActionUnfreezeUserView} from './WiredActionUnfreezeUserView';
+import {WiredActionItemToUser} from './WiredActionItemToUser';
+import {WiredActionItemToItem} from './WiredActionItemToItem';
+import {WiredNegativeActionCallAnotherStackView} from './WiredNegativeActionCallAnotherStackView';
+import {WiredActionControlChrono} from "components/wired/views/actions/WiredActionControlChrono";
+import {WiredActionRelativeFurniMovement} from "components/wired/views/actions/WiredActionRelativeFurniMovement";
+import {WiredActionMoveAndRotateUser} from "components/wired/views/actions/WiredActionMoveAndRotateUser";
+import {WiredActionAdjustCounterTime} from "components/wired/views/actions/WiredActionAdjustCounterTime";
+import {WiredActionSendSignal} from "components/wired/views/actions/WiredActionSendSignal";
 
-export const WiredActionLayoutView = (code: number) =>
-{
-    switch(code)
-    {
+export const WiredActionLayoutView = (code: number) => {
+    switch (code) {
         case WiredActionLayoutCode.BOT_CHANGE_FIGURE:
-            return <WiredActionBotChangeFigureView />;
+            return <WiredActionBotChangeFigureView/>;
         case WiredActionLayoutCode.BOT_FOLLOW_AVATAR:
-            return <WiredActionBotFollowAvatarView />;
+            return <WiredActionBotFollowAvatarView/>;
         case WiredActionLayoutCode.BOT_GIVE_HAND_ITEM:
-            return <WiredActionBotGiveHandItemView />;
+            return <WiredActionBotGiveHandItemView/>;
         case WiredActionLayoutCode.BOT_MOVE:
-            return <WiredActionBotMoveView />;
+            return <WiredActionBotMoveView/>;
         case WiredActionLayoutCode.BOT_TALK:
-            return <WiredActionBotTalkView />;
+            return <WiredActionBotTalkView/>;
         case WiredActionLayoutCode.BOT_TALK_DIRECT_TO_AVTR:
-            return <WiredActionBotTalkToAvatarView />;
+            return <WiredActionBotTalkToAvatarView/>;
         case WiredActionLayoutCode.BOT_TELEPORT:
-            return <WiredActionBotTeleportView />;
+            return <WiredActionBotTeleportView/>;
         case WiredActionLayoutCode.CALL_ANOTHER_STACK:
-            return <WiredActionCallAnotherStackView />;
+            return <WiredActionCallAnotherStackView/>;
         case WiredActionLayoutCode.CHASE:
-            return <WiredActionChaseView />;
+            return <WiredActionChaseView/>;
         case WiredActionLayoutCode.CHAT:
-            return <WiredActionChatView />;
+            return <WiredActionChatView/>;
         case WiredActionLayoutCode.FLEE:
-            return <WiredActionFleeView />;
+            return <WiredActionFleeView/>;
         case WiredActionLayoutCode.GIVE_REWARD:
-            return <WiredActionGiveRewardView />;
+            return <WiredActionGiveRewardView/>;
         case WiredActionLayoutCode.GIVE_SCORE:
-            return <WiredActionGiveScoreView />;
+            return <WiredActionGiveScoreView/>;
         case WiredActionLayoutCode.GIVE_SCORE_TO_PREDEFINED_TEAM:
-            return <WiredActionGiveScoreToPredefinedTeamView />;
+            return <WiredActionGiveScoreToPredefinedTeamView/>;
         case WiredActionLayoutCode.JOIN_TEAM:
-            return <WiredActionJoinTeamView />;
+            return <WiredActionJoinTeamView/>;
         case WiredActionLayoutCode.KICK_FROM_ROOM:
-            return <WiredActionKickFromRoomView />;
+            return <WiredActionKickFromRoomView/>;
         case WiredActionLayoutCode.LEAVE_TEAM:
-            return <WiredActionLeaveTeamView />;
+            return <WiredActionLeaveTeamView/>;
         case WiredActionLayoutCode.MOVE_AND_ROTATE_FURNI:
-            return <WiredActionMoveFurniView />;
+            return <WiredActionMoveFurniView/>;
         case WiredActionLayoutCode.MOVE_FURNI:
-            return <WiredActionMoveAndRotateFurniView />;
+            return <WiredActionMoveAndRotateFurniView/>;
         case WiredActionLayoutCode.MOVE_FURNI_TO:
-            return <WiredActionMoveFurniToView />;
+            return <WiredActionMoveFurniToView/>;
         case WiredActionLayoutCode.MUTE_USER:
-            return <WiredActionMuteUserView />;
+            return <WiredActionMuteUserView/>;
         case WiredActionLayoutCode.RESET:
-            return <WiredActionResetView />;
+            return <WiredActionResetView/>;
         case WiredActionLayoutCode.SET_FURNI_STATE:
-            return <WiredActionSetFurniStateToView />;
+            return <WiredActionSetFurniStateToView/>;
         case WiredActionLayoutCode.TELEPORT:
-            return <WiredActionTeleportView />;
+            return <WiredActionTeleportView/>;
         case WiredActionLayoutCode.TOGGLE_FURNI_STATE:
-            return <WiredActionToggleFurniStateView />;
+            return <WiredActionToggleFurniStateView/>;
 
         case WiredActionLayoutCode.TOGGLE_TO_RANDOM_STATE:
-            return <WiredActionToggleFurniStateRandomlyView />;
+            return <WiredActionToggleFurniStateRandomlyView/>;
         case WiredActionLayoutCode.USER_TO_ITEM:
-            return <WiredActionUserToItem />;
+            return <WiredActionUserToItem/>;
         case WiredActionLayoutCode.ITEM_ALTITUDE:
-            return <WiredActionItemAltitude />;
+            return <WiredActionItemAltitude/>;
         case WiredActionLayoutCode.FREEZE_USER:
-            return <WiredActionFreezeUserView />;
+            return <WiredActionFreezeUserView/>;
         case WiredActionLayoutCode.UNFREEZE_USER:
-            return <WiredActionUnfreezeUserView />;
+            return <WiredActionUnfreezeUserView/>;
         case WiredActionLayoutCode.ITEM_TO_USER:
-            return <WiredActionItemToUser />;
+            return <WiredActionItemToUser/>;
         case WiredActionLayoutCode.ITEM_TO_ITEM:
-            return <WiredActionItemToItem />;
+            return <WiredActionItemToItem/>;
         case WiredActionLayoutCode.NEGATIVE_CALL_ANOTHER_STACK:
-            return <WiredNegativeActionCallAnotherStackView />;
+            return <WiredNegativeActionCallAnotherStackView/>;
+        case WiredActionLayoutCode.MOVE_AND_ROTATE_USER:
+            return <WiredActionMoveAndRotateUser />;
+        case WiredActionLayoutCode.CONTROL_CHRONO:
+            return <WiredActionControlChrono/>;
+        case WiredActionLayoutCode.ADJUST_COUNTER_TIME:
+            return <WiredActionAdjustCounterTime />;
+        case WiredActionLayoutCode.RELATIVE_FURNI_MOVEMENT:
+            return <WiredActionRelativeFurniMovement/>;
+        case WiredActionLayoutCode.SEND_SIGNAL:
+            return <WiredActionSendSignal />;
     }
 
     return null;

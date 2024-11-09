@@ -113,10 +113,10 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
                 <Text variant='default' bold>How often can a user be rewarded?</Text>
                 <Flex gap={ 1 }>
                     <select className="form-control w-100" value={ rewardTime } onChange={ (e) => setRewardTime(Number(e.target.value)) }>
-                        <option className={'bg-dark'} value="0">Once</option>
-                        <option className={'bg-dark'} value="3">Once every { limitationInterval } minutes</option>
-                        <option className={'bg-dark'} value="2">Once every { limitationInterval } hours</option>
-                        <option className={'bg-dark'} value="1">Once every { limitationInterval } days</option>
+                        <option value="0">Once</option>
+                        <option value="3">Once every { limitationInterval } minutes</option>
+                        <option value="2">Once every { limitationInterval } hours</option>
+                        <option value="1">Once every { limitationInterval } days</option>
                     </select>
                     { (rewardTime > 0) && <input type="number" className="form-control " value={ limitationInterval } onChange={ event => setLimitationInterval(Number(event.target.value)) } /> }
                 </Flex>

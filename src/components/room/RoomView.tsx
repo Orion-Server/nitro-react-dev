@@ -42,7 +42,8 @@ export const RoomView: FC<{}> = props =>
                 <motion.div
                     initial={ { opacity: 0 }}
                     animate={ { opacity: 1 }}
-                    exit={ { opacity: 0 }}>
+                    exit={ { opacity: 0 }}
+                transition={{duration: 0.2}}>
                     <div ref={ elementRef } className="w-100 h-100">
                         { roomSession instanceof RoomSession &&
                             <>
