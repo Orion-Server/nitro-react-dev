@@ -5,8 +5,8 @@ import {useEffect} from "react";
 import {ILinkEventTracker} from "@orion/nitro-renderer/packages/api/src/common";
 import {AddLinkEventTracker, RemoveLinkEventTracker} from "@orion/nitro-renderer/packages/utils/src/LinkTracker";
 
-export const SnowflakeOverlay: FC<{}> = props => {
-    const [isVisible, setIsVisible] = useState(false);
+export const SnowflakeOverlay: FC<{active?: boolean}> = props => {
+    const [isVisible, setIsVisible] = useState(props.active);
 
     useEffect(() => {
         const linkTracker: ILinkEventTracker = {
