@@ -12,7 +12,7 @@ Seletores? Quase lá.
 Que interface linda de wired...
 Não, Bloob, não tem nada de errado com a interface.
 Nick, você é um gênio.
-Cezar gatão, bonito e gostosão.
+Cezar! Gatão! Bonito e gostosão!
 Bloob, você é um gênio.
 Cezar, você é um gênio.
 Astro, eu te amo.
@@ -22,7 +22,7 @@ O melhor chá é o de Hibisco.
 `.split('\n').filter(Boolean);
 
 export const LoadingRandomMessage = React.memo(() => {
-    const [message, setMessage] = useState(phrases[0]);
+    const [message, setMessage] = useState(phrases[Math.floor(Math.random() * phrases.length)]);
 
     useEffect(() => {
         const interval = setInterval(() => {

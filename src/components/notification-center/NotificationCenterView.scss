@@ -43,6 +43,11 @@
             min-width: 225px;
         }
     }
+
+    &[class~="nitro-alert-ambassador.alert.warning"] {
+        width: 450px;
+        text-align: center;
+    }
 }
 
 .nitro-notification-bubble {

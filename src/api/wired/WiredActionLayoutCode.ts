@@ -34,4 +34,10 @@ export class WiredActionLayoutCode
     public static ITEM_TO_USER: number = 32;
     public static ITEM_TO_ITEM: number = 33;
     public static NEGATIVE_CALL_ANOTHER_STACK: number = 34;
+
+    public static MOVE_AND_ROTATE_USER: number = 35;
+    public static CONTROL_CHRONO: number = 36;
+    public static ADJUST_COUNTER_TIME: number = 37;
+    public static RELATIVE_FURNI_MOVEMENT: number = 38;
+    public static SEND_SIGNAL: number = 39;
 }

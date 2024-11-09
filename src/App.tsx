@@ -1,3 +1,5 @@
+import { AnimatePresence, motion } from 'framer-motion';
+
 import {
     ConfigurationEvent,
     GetAssetManager,
@@ -35,9 +37,9 @@ NitroVersion.UI_VERSION = GetUIVersion();
 
 export const App: FC<{}> = props => {
     const [isReady, setIsReady] = useState(false);
-    const [ isError, setIsError ] = useState(false);
-    const [ message, setMessage ] = useState('Getting Ready');
-    const [ percent, setPercent ] = useState(0);
+    const [isError, setIsError] = useState(false);
+    const [message, setMessage] = useState('Getting Ready');
+    const [percent, setPercent] = useState(0);
 
     const totalSteps = 12;
     const valuePerStep = 100 / totalSteps;
@@ -133,8 +135,12 @@ export const App: FC<{}> = props => {
 
     return (
         <Base fit overflow="hidden" className={!(window.devicePixelRatio % 1) && 'image-rendering-pixelated'}>
+            <AnimatePresence>
             {!isReady &&
-            <LoadingView isError={isError} message={message} percent={percent}/>}
+                <motion.div initial={{opacity: 1}} animate={{opacity: 1}} exit={{opacity: 0}} style={{width: '100%', height: '100%'}}>
+                    <LoadingView isError={isError} message={message} percent={percent}/>
+                </motion.div>}
+                </AnimatePresence>
             {isReady && <MainView/>}
             <Base id="draggable-windows-container"/>
         </Base>
