@@ -123,7 +123,7 @@ export const AvatarInfoWidgetView: FC<{}> = props =>
                 <AvatarInfoWidgetDecorateView userId={ GetSessionDataManager().userId } userName={ GetSessionDataManager().userName } roomIndex={ roomSession.ownRoomIndex } setIsDecorating={ setIsDecorating } /> }
             { getMenuView() }
             { avatarInfo &&
-                <Column alignItems="end" className="nitro-infostand-container">
+                <Column alignItems="end" className="nitro-infostand-container antialiased">
                     { getInfostandView() }
                 </Column> }
             { (nameBubbles.length > 0) && nameBubbles.map((name, index) => <AvatarInfoWidgetNameView key={ index } nameInfo={ name } onClose={ () => removeNameBubble(index) } />) }

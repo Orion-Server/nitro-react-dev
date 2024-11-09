@@ -20,4 +20,7 @@ export class WiredTriggerLayout
     public static ITEM_STATE_UPDATED: number = 17;
     public static USER_PERFORMS_ACTION: number = 18;
     public static EXECUTE_PERIODICALLY_SHORT: number = 19;
+
+    public static RECEIVE_SIGNAL: number = 20;
+    public static COUNTER_REACHES_TIME: number = 21;
 }

@@ -18,6 +18,8 @@ import { WiredTriggerItemStateUpdated } from './WiredTriggerItemStateUpdated';
 import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 import { WiredTriggerUserPerformsAction } from './WiredTriggerUserPerformsAction';
+import {WiredTriggerCounterReachesTimeView} from "components/wired/views/triggers/WiredTriggerCounterReachesTimeView";
+import {WiredTriggerReceiveSignalView} from "components/wired/views/triggers/WiredTriggerReceiveSignalView";
 
 export const WiredTriggerLayoutView = (code: number) =>
 {
@@ -62,6 +64,10 @@ export const WiredTriggerLayoutView = (code: number) =>
             return <WiredTriggeScoreAchievedView />;
         case WiredTriggerLayout.TOGGLE_FURNI:
             return <WiredTriggerToggleFurniView />;
+        case WiredTriggerLayout.RECEIVE_SIGNAL:
+            return <WiredTriggerReceiveSignalView />;
+        case WiredTriggerLayout.COUNTER_REACHES_TIME:
+            return <WiredTriggerCounterReachesTimeView />;
     }
 
     return null;

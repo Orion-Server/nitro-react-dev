@@ -31,4 +31,9 @@ export class WiredConditionlayout
     public static ACTOR_MATCHES: number = 28;
     public static NOT_ACTOR_MATCHES: number = 29;
     public static SELECT_QUANTITY: number = 30;
+    public static COUNTER_TIME_MATCH: number = 31;
+    public static FURNI_HEIGHT_MATCH: number = 32;
+    public static ACTOR_DIRECTION: number = 33;
+    public static TEAM_HAS_SCORE: number = 34;
+    public static TEAM_HAS_RANK: number = 35;
 }
