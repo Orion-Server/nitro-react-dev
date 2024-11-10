@@ -13,14 +13,14 @@ export const WiredActionRelativeFurniMovement: FC<{}> = props => {
     const [axisY, setAxisY] = useState<number>(0);
     const [axisYAmount, setAxisYAmount] = useState<number>(0);
 
-    const {intParams = [], setIntParams} = useWired();
+    const {setIntParams, trigger = null} = useWired();
 
     useEffect(() => {
-        setAxisX(intParams[0] || 0);
-        setAxisXAmount(intParams[1] || 0);
-        setAxisY(intParams[2] || 0);
-        setAxisYAmount(intParams[3] || 0);
-    }, [intParams]);
+        setAxisX((trigger.intData.length > 0) ? trigger.intData[0] : 0);
+        setAxisXAmount((trigger.intData.length > 1) ? trigger.intData[1] : 0);
+        setAxisY((trigger.intData.length > 2) ? trigger.intData[2] : 0);
+        setAxisYAmount((trigger.intData.length > 3) ? trigger.intData[3] : 0);
+    }, [ trigger ]);
 
     const save = () => setIntParams([axisX, axisXAmount, axisY, axisYAmount]);
 

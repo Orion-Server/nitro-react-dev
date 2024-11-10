@@ -35,7 +35,14 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
     let alreadyHasStringDataInput = false;
 
     const setIntParamByPos = (pos: number, value: number) => {
+        for (let i = 0; i < pos; i++) {
+            if (intParams[i] === undefined) {
+                intParams[i] = 0;
+            }
+        }
+
         intParams[pos] = value;
+
         setIntParams([...intParams]);
     }
 
