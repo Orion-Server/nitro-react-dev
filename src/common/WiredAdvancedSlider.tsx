@@ -24,7 +24,7 @@ export const WiredAdvancedSlider: FC<WiredAdvancedSliderProps> = props =>
     useEffect(() => {
         if(!trigger) return;
 
-        setShowOptions(trigger.openAdvancedOptions);
+        setShowOptions(alwaysShow || trigger.openAdvancedOptions);
         setAdvancedData((trigger.advancedData.length > 0) ? trigger.advancedData : []);
         setAdvancedOptions((trigger.advancedOptions.length > 0) ? trigger.advancedOptions : []);
     }, []);
