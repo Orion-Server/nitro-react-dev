@@ -1,12 +1,14 @@
-import { useVirtualizer, defaultRangeExtractor } from '@tanstack/react-virtual';
-import React, { FC, Fragment, ReactElement, useEffect, useRef, useState } from 'react';
-import { Base } from './Base';
+import {useVirtualizer, defaultRangeExtractor} from '@tanstack/react-virtual';
+import React, {FC, Fragment, ReactElement, useEffect, useRef, useState} from 'react';
+import {Base} from './Base';
 import {BaseProps} from "./Base";
 import {FlexProps} from "common/Flex";
 import {Flex} from "common/Flex";
 
-interface InfiniteScrollProps<T = any> extends FlexProps
-{
+import {VirtuosoGrid} from "react-virtuoso";
+import {classNames} from "common/classNames";
+
+interface InfiniteScrollProps<T = any> extends FlexProps {
     rows: T[];
     overscan?: number;
     scrollToBottom?: boolean;
@@ -14,89 +16,79 @@ interface InfiniteScrollProps<T = any> extends FlexProps
     fit?: boolean;
 }
 
-export const InfiniteScroll: FC<InfiniteScrollProps> = props =>
-{
-    const { rows = [], overscan = 5, fit = true, scrollToBottom = false, rowRender = null, ...rest } = props;
-    const [ scrollIndex, setScrollIndex ] = useState<number>(rows.length - 1);
-    const elementRef = useRef<HTMLDivElement>(null);
-    const rangeRef = React.useRef(null);
+export const InfiniteScroll: FC<InfiniteScrollProps> = props => {
+    const {rows = [], rowRender, ...rest} = props;
+    const [isScrolling, setIsScrolling] = useState(false);
+    const virtuoso = useRef(null);
 
-    const { getVirtualItems, getTotalSize, scrollToIndex: originalScrollToIndex = null } = useVirtualizer({
-        getScrollElement: () => elementRef.current,
-        count: rows.length,
-        overscan,
-        estimateSize: () => 35,
-        rangeExtractor: React.useCallback((range) => {
-            rangeRef.current = range;
+    function itemContent(index: number, data: object, {isScrolling}: { isScrolling: boolean }) {
+        // if (isScrolling && !viewedItems.includes(index)) {
+        //     return skeleton;
+        // }
+        // if (!viewedItems.includes(index)) viewedItems.push(index);
 
-            return defaultRangeExtractor(range);
-        }, [])
-    });
+        return rowRender(data);
+    }
 
-    const scrollToIndex = (index, ...args) => {
-        originalScrollToIndex(index, ...args);
+    useEffect(() => {
+        if (!virtuoso.current) return;
 
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                if (!rangeRef.current) return;
-                const { startIndex: start, endIndex: end } = rangeRef.current;
+        console.debug(virtuoso.current);
 
-                if ([start, end].some(v => typeof v === "undefined")) return;
-
-                const isVisible = index >= start && index <= end;
-
-                if (!isVisible) {
-                    scrollToIndex(index, ...args);
-                }
-            });
-        });
-    };
-
-    const virtualItems = getVirtualItems() || [];
-    const totalSize = getTotalSize() || 0;
-
-    const paddingTop = (virtualItems.length > 0) ? (virtualItems?.[0]?.start || 0) : 0
-    const paddingBottom = (virtualItems.length > 0) ? (totalSize - (virtualItems?.[virtualItems.length - 1]?.end || 0)) : 0;
-
-    useEffect(() =>
-    {
-        if(!scrollToBottom) {
-            return;
+        const options ={
+            index: rows.length,
+            align: 'end'
         };
 
-        scrollToIndex(scrollIndex, {
-            align: "end"
-        });
-    }, [ ]);
+        console.debug(options)
 
-    return (
-        <Flex fit={fit} innerRef={ elementRef } position="relative" overflow="auto" {...rest}>
-            { (paddingTop > 0) &&
-                <div
-                    style={ { minHeight: `${ paddingTop }px` } } /> }
-            { virtualItems.map(item =>
-            {
-                const row = rows[item.index];
+        virtuoso.current.scrollToIndex(options);
 
-                if (!row) return (
-                    <Fragment
-                        key={ item.key } />
-                );
+        setTimeout(() => {
+            console.debug('calling again');
+            virtuoso.current.scrollToIndex(options);
+        }, 10);
+    }, [virtuoso, virtuoso?.current]);
 
-                return (
-                    <div
-                        key={ item.key }
-                        data-index={ item.index }
-                        style={item.index === 0? {marginTop: "auto"} : {}}
-                        // ref={ item.measureRef }
-                    >
-                        { rowRender(row) }
-                    </div>
-                )
-            }) }
-            { (paddingBottom > 0) &&
-                <div
-                    style={ { minHeight: `${ paddingBottom }px` } } /> }
-        </Flex>
-    );
+    return <VirtuosoGrid
+        ref={virtuoso}
+        data={rows}
+        itemContent={itemContent}
+        context={{isScrolling}}
+        isScrolling={setIsScrolling}
+        itemClassName={classNames('a')}
+        listClassName={'b'}
+        style={{flexGrow: 2, height: '100%'}}
+    />;
+
+    // return (
+    //     <Flex fit={fit} innerRef={ elementRef } position="relative" overflow="auto" {...rest}>
+    //         { (paddingTop > 0) &&
+    //             <div
+    //                 style={ { minHeight: `${ paddingTop }px` } } /> }
+    //         { virtualItems.map(item =>
+    //         {
+    //             const row = rows[item.index];
+    //
+    //             if (!row) return (
+    //                 <Fragment
+    //                     key={ item.key } />
+    //             );
+    //
+    //             return (
+    //                 <div
+    //                     key={ item.key }
+    //                     data-index={ item.index }
+    //                     style={item.index === 0? {marginTop: "auto"} : {}}
+    //                     // ref={ item.measureRef }
+    //                 >
+    //                     { rowRender(row) }
+    //                 </div>
+    //             )
+    //         }) }
+    //         { (paddingBottom > 0) &&
+    //             <div
+    //                 style={ { minHeight: `${ paddingBottom }px` } } /> }
+    //     </Flex>
+    // );
 }

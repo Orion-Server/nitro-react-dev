@@ -87,9 +87,13 @@ export const ChatHistoryView: FC<{}> = props =>
                                                 </div>
                                             </div> }
                                         { (row.type === ChatEntryType.TYPE_ROOM_INFO) &&
-                                            <div className={"py-1"}>
+                                            <div className={"py-1"} style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '2px'
+                                            }}>
                                                 <i className="icon icon-small-room" />
-                                                <Text variant={"danger"} textBreak wrap grow>{ row.name }</Text>
+                                                <div style={{color: "#ff5555"}}>{ row.name }</div>
                                             </div> }
                                     </Flex>
                                 )
