@@ -17,11 +17,24 @@ const iconsMap = {
 
 export const WiredConditionActorDirection: FC<{negative?: boolean}> = props =>
 {
-    const { intParams, setIntParams} = useWired();
+    const { intParams, setIntParams, trigger} = useWired();
+    const [ selectedDirections, setSelectedDirections ] = useState<number[]>([]);
+
+    useEffect(() => {
+        setSelectedDirections(trigger.intData);
+    }, [trigger])
 
     const setIntParamByPos = (index: number, value: boolean) => {
         const newParams = [...intParams];
+
         newParams[index] = value? 1 : 0;
+
+        for(let i = 0; i < newParams.length; i++) {
+            if(Number.isInteger(newParams[i])) continue;
+
+            newParams[i] = 0;
+        }
+
         setIntParams(newParams);
     }
 
@@ -29,7 +42,7 @@ export const WiredConditionActorDirection: FC<{negative?: boolean}> = props =>
         return (
             <label style={{width: '25%'}}>
                 <Flex className={'dynamic-input'} alignItems={'center'} justifyContent={'between'} style={{paddingRight: '12px'}}>
-                    <input type="checkbox" checked={!!intParams[index]} onChange={(e) => setIntParamByPos(index, e.target.checked)}/>
+                    <input type="checkbox" checked={!!selectedDirections[index] || !!intParams[index]} onChange={(e) => setIntParamByPos(index, e.target.checked)}/>
                     <div className="checkmark"></div>
                     <i className={`icon icon-${iconsMap[index]}`}/>
                 </Flex>

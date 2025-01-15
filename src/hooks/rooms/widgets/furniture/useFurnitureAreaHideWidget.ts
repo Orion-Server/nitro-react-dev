@@ -4,7 +4,12 @@ import { CanManipulateFurniture, SendMessageComposer } from '../../../../api';
 import { useNitroEvent } from '../../../events';
 import { useRoom } from '../../useRoom';
 
-const useFurnitureAreaHideWidgetState = () =>
+export enum AreaHideMode {
+    DEFAULT,
+    WIRED_SELECTOR
+}
+
+const useFurnitureAreaHideWidgetState = (mode: AreaHideMode = AreaHideMode.DEFAULT) =>
 {
     const [ objectId, setObjectId ] = useState<number>(-1);
     const [ category, setCategory ] = useState<number>(-1);

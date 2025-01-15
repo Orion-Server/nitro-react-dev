@@ -16,6 +16,6 @@ export const WiredTriggerItemStateUpdated: FC<{}> = props => {
                     }
                 ]
             }
-        ]} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE} hasSpecialInput={true} />
+        ]} requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE} hasSpecialInput={true} advancedSettings={{titles: ['Selecione a fonte do mobi']}} />
     );
 };

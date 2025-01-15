@@ -1,4 +1,4 @@
-import { AddonDefinition, ConditionDefinition, OpenMessageComposer, Triggerable, TriggerDefinition, UpdateActionMessageComposer, UpdateAddonMessageComposer, UpdateConditionMessageComposer, UpdateTriggerMessageComposer, WiredActionDefinition, WiredFurniActionEvent, WiredFurniConditionEvent, WiredFurniTriggerEvent, WiredOpenEvent, WiredSaveSuccessEvent, WiredFurniAddonEvent, WiredFurniSelectorEvent } from '@orion/nitro-renderer';
+import { AddonDefinition, ConditionDefinition, OpenMessageComposer, Triggerable, TriggerDefinition, UpdateActionMessageComposer, UpdateAddonMessageComposer, UpdateConditionMessageComposer, UpdateTriggerMessageComposer, WiredActionDefinition, WiredFurniActionEvent, WiredFurniConditionEvent, WiredFurniTriggerEvent, WiredOpenEvent, WiredSaveSuccessEvent, WiredFurniAddonEvent, WiredFurniSelectorEvent, SelectorDefinition, UpdateSelectorMessageComposer } from '@orion/nitro-renderer';
 import { useEffect, useState } from 'react';
 import { useBetween } from 'use-between';
 import { IsOwnerOfFloorFurniture, LocalizeText, SendMessageComposer, WiredFurniType, WiredSelectionVisualizer } from '../../api';
@@ -42,6 +42,11 @@ const useWiredState = () =>
             else if(trigger instanceof AddonDefinition)
             {
                 SendMessageComposer(new UpdateAddonMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode, advancedData));
+            }
+
+            else if(trigger instanceof SelectorDefinition)
+            {
+                SendMessageComposer(new UpdateSelectorMessageComposer(trigger.id, intParams, stringParam, furniIds, trigger.stuffTypeSelectionCode, advancedData));
             }
         };
 
