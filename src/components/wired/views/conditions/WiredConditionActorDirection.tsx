@@ -25,17 +25,23 @@ export const WiredConditionActorDirection: FC<{negative?: boolean}> = props =>
     }, [trigger])
 
     const setIntParamByPos = (index: number, value: boolean) => {
-        const newParams = [...intParams];
+        const newParams = [...selectedDirections];
 
         newParams[index] = value? 1 : 0;
 
-        for(let i = 0; i < newParams.length; i++) {
+        for(let i = 0; i < 8; i++) {
             if(Number.isInteger(newParams[i])) continue;
 
-            newParams[i] = 0;
+            newParams[i] = intParams[i] ?? 0;
         }
 
         setIntParams(newParams);
+
+        const newSelectedDirections = [...selectedDirections];
+
+        newSelectedDirections[index] = value? 1 : 0;
+
+        setSelectedDirections(newSelectedDirections);
     }
 
     const ArrowCheckbox = ({index}: {index: number}) => {
