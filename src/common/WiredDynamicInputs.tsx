@@ -50,6 +50,10 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
         setStringParam(event.target.value);
     }
 
+    const changeInputTextToStringData = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+        setStringParam(event.target.value);
+    }
+
     const changeInputValueToIntData = (pos: number) => {
         return (event: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLSelectElement>) => {
             const value = Number(event.target.value);
@@ -78,6 +82,18 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                            placeholder={input.placeholder}
                            maxLength={input.maxLength}
                            onChange={changeInputStringToStringData}/>
+                </Flex>;
+                case 'text':
+                if (alreadyHasStringDataInput) return null;
+                alreadyHasStringDataInput = true;
+                return <Flex column gap={1} key={index}>
+                    {input.label && <>
+                        <hr className="m-0 bg-dark"/>
+                        <Text variant={'default'} bold>{input.label}</Text>
+                    </>}
+                    <textarea key={index} className={'form-control'} value={stringParam}
+                              placeholder={input.placeholder}
+                              onChange={changeInputTextToStringData}/>
                 </Flex>;
             case 'autocomplete':
                 if (alreadyHasStringDataInput) return null;

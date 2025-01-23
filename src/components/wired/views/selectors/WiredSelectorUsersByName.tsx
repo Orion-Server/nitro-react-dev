@@ -10,7 +10,7 @@ export const WiredSelectorUsersByName: FC<{}> = props => {
     return (
         <UniversalWiredView
             type={WiredType.SELECTOR}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
             inputs={[
                 {
@@ -18,7 +18,7 @@ export const WiredSelectorUsersByName: FC<{}> = props => {
                     label: 'Digite os nomes:',
                     inputs: [
                         {
-                            type: 'string',
+                            type: 'text',
                         },
                     ]
                 },

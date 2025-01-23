@@ -1,7 +1,8 @@
 import {WiredType} from "common/UniversalWiredView";
-import {FC} from "react";
+import {FC, ReactNode} from "react";
 import {UniversalWiredView} from "common/UniversalWiredView";
 import {WiredFurniType} from "api";
+import { WiredSelectorAreaWidget } from './utils/WiredSelectorAreaWidget';
 
 export const WiredSelectorFurniInArea: FC<{}> = props => {
     const save = () => {
@@ -10,7 +11,8 @@ export const WiredSelectorFurniInArea: FC<{}> = props => {
     return (
         <UniversalWiredView
             type={WiredType.SELECTOR}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+            beforeInputs={<WiredSelectorAreaWidget />}
             save={save}
             inputs={[
                 {

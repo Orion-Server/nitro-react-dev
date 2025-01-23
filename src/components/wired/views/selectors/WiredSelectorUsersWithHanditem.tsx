@@ -10,7 +10,7 @@ export const WiredSelectorUsersWithHanditem: FC<{}> = props => {
     return (
         <UniversalWiredView
             type={WiredType.SELECTOR}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
             inputs={[
                 {

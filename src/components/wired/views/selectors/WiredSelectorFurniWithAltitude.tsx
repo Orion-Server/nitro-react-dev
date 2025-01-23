@@ -10,7 +10,7 @@ export const WiredSelectorFurniWithAltitude: FC<{}> = props => {
     return (
         <UniversalWiredView
             type={WiredType.SELECTOR}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
             save={save}
             inputs={[
                 {
@@ -25,14 +25,13 @@ export const WiredSelectorFurniWithAltitude: FC<{}> = props => {
                     ]
                 },
                 {
-                    type: 'stack',
-                    label: 'Digite a altura:',
-                    inputs: [
-                        {
-                            type: 'number',
-                            intParamIndex: 3
-                        },
-                    ]
+                    type: 'slider',
+                    label: `Selecionar altura:`,
+                    min: 0,
+                    max: 40,
+                    step: 0.01,
+                    showInput: true,
+                    saveAsStringData: true
                 },
                 {
                     type: 'stack',
@@ -51,10 +50,6 @@ export const WiredSelectorFurniWithAltitude: FC<{}> = props => {
                     ]
                 }
             ]}
-            advancedSettings={{
-                alwaysShow: true,
-                titles: ['Selecione a fonte do Mobi:'],
-            }}
         />
     );
 }

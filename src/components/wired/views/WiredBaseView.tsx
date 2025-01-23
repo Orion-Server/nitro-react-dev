@@ -2,7 +2,7 @@ import {GetSessionDataManager} from '@orion/nitro-renderer';
 import {FC, PropsWithChildren, ReactNode, useEffect, useState} from 'react';
 import {LocalizeText, WiredFurniType, WiredSelectionVisualizer} from '../../../api';
 import {Button, Column, Flex, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text} from '../../../common';
-import {useWired} from '../../../hooks';
+import {AreaHideMode, useFurnitureAreaHideWidget, useWired} from '../../../hooks';
 import {WiredFurniSelectorView} from './WiredFurniSelectorView';
 import {WiredType} from "common/UniversalWiredView";
 import {WiredAdvancedSlider} from "../../../common";
@@ -14,6 +14,7 @@ export interface WiredBaseViewProps {
     wiredType: WiredType | string;
     requiresFurni: number;
     hasSpecialInput: boolean;
+    beforeInputs: ReactNode;
     inputs?: [] | WiredInput[],
     advancedSettings?: WiredAdvancedSliderProps,
     extraContent?: ReactNode;
@@ -29,6 +30,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
         requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE,
         save = null,
         validate = null,
+        beforeInputs = null,
         children = null,
         hasSpecialInput = false,
         advancedSettings = null,
@@ -49,8 +51,12 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
         setAllowsFurni = null,
         saveWired = null
     } = useWired();
+    const { onClose: onCloseCallback = null } = useFurnitureAreaHideWidget(AreaHideMode.WIRED_SELECTOR);
 
-    const onClose = () => setTrigger(null);
+    const onClose = () => {
+        setTrigger(null);
+        onCloseCallback()
+    }
 
     const onSave = () => {
         if (validate && !validate()) return;
@@ -65,6 +71,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
 
         saveWired();
 
+        onCloseCallback()
         setNeedsSave(false);
     }, [needsSave, saveWired]);
 
@@ -118,6 +125,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
                         </Flex>
                         <Text medium variant={"default"}>{wiredDescription}</Text>
                     </Column>
+                    {!!beforeInputs && <hr className="my-1 bg-dark 1"/>}
+                    {beforeInputs}
                     {inputs && <WiredDynamicInputs inputs={inputs}/>}
                     {!!children && <hr className="my-1 bg-dark 1"/>}
                     {children}

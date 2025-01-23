@@ -23,11 +23,14 @@ export enum WiredType {
 export type WiredInput = {
     label?: string,
 } & (
-    {
-        type: 'string'
-        placeholder?: string
-        maxLength?: number
-    } | {
+{
+    type: 'string'
+    placeholder?: string
+    maxLength?: number
+} | {
+    type: 'text',
+    placeholder?: string
+} | {
     type: 'checkbox',
     intParamIndex: number
 } | {
@@ -69,6 +72,7 @@ export interface UniversalWiredViewProps {
     inputs?: [] | WiredInput[],
     advancedSettings?: WiredAdvancedSliderProps,
     hasSpecialInput?: boolean,
+    beforeInputs?: ReactNode,
     requiresFurni?: number,
     save?: () => void,
     children?: ReactNode,
@@ -83,6 +87,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         hasSpecialInput = false,
         requiresFurni = WiredFurniType.STUFF_SELECTION_OPTION_NONE,
         inputs = null,
+        beforeInputs = null,
         save = null,
         beforeAdvancedSliders = [],
         afterAdvancedSliders = []
@@ -117,6 +122,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         <WiredBaseView
             wiredType={type}
             requiresFurni={requiresFurni}
+            beforeInputs={beforeInputs}
             inputs={inputs}
             save={save}
             hasSpecialInput={hasSpecialInput}
