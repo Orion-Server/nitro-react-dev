@@ -4,6 +4,7 @@ import { useBetween } from 'use-between';
 import { IsOwnerOfFloorFurniture, LocalizeText, SendMessageComposer, WiredFurniType, WiredSelectionVisualizer } from '../../api';
 import { useMessageEvent } from '../events';
 import { useNotification } from '../notification';
+import { useFurnitureAreaHideWidget } from '../rooms';
 
 const useWiredState = () =>
 {
@@ -17,6 +18,7 @@ const useWiredState = () =>
     const [ matchType, setMatchType ] = useState<number>(0);
     const [ allowsFurni, setAllowsFurni ] = useState<number>(WiredFurniType.STUFF_SELECTION_OPTION_NONE);
     const { showConfirm = null } = useNotification();
+    const { onClose = null } = useFurnitureAreaHideWidget();
 
     const saveWired = () =>
     {
@@ -102,6 +104,8 @@ const useWiredState = () =>
 
     useMessageEvent<WiredSaveSuccessEvent>(WiredSaveSuccessEvent, event =>
     {
+        onClose();
+
         const parser = event.getParser();
 
         setTrigger(null);
@@ -109,6 +113,8 @@ const useWiredState = () =>
 
     useMessageEvent<WiredFurniActionEvent>(WiredFurniActionEvent, event =>
     {
+        onClose();
+
         const parser = event.getParser();
 
         setTrigger(parser.definition);
@@ -116,6 +122,8 @@ const useWiredState = () =>
 
     useMessageEvent<WiredFurniConditionEvent>(WiredFurniConditionEvent, event =>
     {
+        onClose();
+
         const parser = event.getParser();
 
         setTrigger(parser.definition);
@@ -123,6 +131,8 @@ const useWiredState = () =>
 
     useMessageEvent<WiredFurniTriggerEvent>(WiredFurniTriggerEvent, event =>
     {
+        onClose();
+
         const parser = event.getParser();
 
         setTrigger(parser.definition);
@@ -130,6 +140,8 @@ const useWiredState = () =>
 
     useMessageEvent<WiredFurniAddonEvent>(WiredFurniAddonEvent, event =>
     {
+        onClose();
+
         const parser = event.getParser();
 
         setTrigger(parser.definition);
@@ -137,6 +149,8 @@ const useWiredState = () =>
 
     useMessageEvent<WiredFurniSelectorEvent>(WiredFurniSelectorEvent, event =>
     {
+        onClose();
+
         const parser = event.getParser();
 
         setTrigger(parser.definition);

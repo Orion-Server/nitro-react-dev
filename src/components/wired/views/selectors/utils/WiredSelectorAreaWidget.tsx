@@ -1,9 +1,14 @@
 import { FC, useEffect, useState } from "react";
-import { LocalizeText } from '../../../../../api';
+import { LocalizeText, WiredSelectorLayoutCode } from '../../../../../api';
 import { Button, Column, Flex, Text } from '../../../../../common';
 import { AreaHideMode, useFurnitureAreaHideWidget, useWired } from '../../../../../hooks';
+import { SelectorDefinition } from '@orion/nitro-renderer';
 
 export const WiredSelectorAreaWidget: FC<{}> = props => {
+    const { setStringParam, trigger } = useWired();
+
+    if(!(trigger instanceof SelectorDefinition) || (trigger.type != WiredSelectorLayoutCode.FURNI_IN_AREA && trigger.type != WiredSelectorLayoutCode.USERS_IN_AREA)) return null;
+
     const {
         isOn,
         onSelectionButtonClicked,
@@ -15,8 +20,6 @@ export const WiredSelectorAreaWidget: FC<{}> = props => {
         rootY,
         onWiredOpen
     } = useFurnitureAreaHideWidget(AreaHideMode.WIRED_SELECTOR);
-
-    const { setStringParam, trigger } = useWired();
 
     const onClearButtonClickedInternal = () => {
         onClearButtonClicked();

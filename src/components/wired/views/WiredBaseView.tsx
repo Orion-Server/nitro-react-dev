@@ -51,7 +51,7 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
         setAllowsFurni = null,
         saveWired = null
     } = useWired();
-    const { onClose: onCloseCallback = null } = useFurnitureAreaHideWidget(AreaHideMode.WIRED_SELECTOR);
+    const { onClose: onCloseCallback = null } = useFurnitureAreaHideWidget();
 
     const onClose = () => {
         setTrigger(null);
