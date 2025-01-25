@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect } from "react";
 import { LocalizeText, WiredSelectorLayoutCode } from '../../../../../api';
 import { Button, Column, Flex, Text } from '../../../../../common';
 import { AreaHideMode, useFurnitureAreaHideWidget, useWired } from '../../../../../hooks';

@@ -328,6 +328,24 @@
         background-repeat: no-repeat;
         background-position: center;
 
+        &.icon-add {
+            width: 15px;
+            height: 16px;
+            background-image: url('@/flashUI/assets/images/wired/add.png');
+        }
+
+        &.icon-remove {
+            width: 15px;
+            height: 16px;
+            background-image: url('@/flashUI/assets/images/wired/remove.png');
+        }
+
+        &.icon-reference {
+            width: 15px;
+            height: 16px;
+            background-image: url('@/flashUI/assets/images/wired/reference.png');
+        }
+
         &.icon-mv-1 {
             width: 26px;
             height: 13px;

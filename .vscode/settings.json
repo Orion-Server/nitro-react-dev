@@ -11,6 +11,7 @@
         // "source.organizeImports": "explicit"
     },
     "editor.formatOnSave": false,
+    "editor.formatOnPaste": false,
     "git.ignoreLimitWarning": true,
     "files.eol": "\n",
     "files.insertFinalNewline": true,

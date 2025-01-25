@@ -1,11 +1,11 @@
 import { TILE_SIZE } from './Constants';
 
-export const getScreenPositionForTile = (x: number, y: number): [number , number] =>
+export const getScreenPositionForTile = (x: number, y: number, screenHeight: number = 1024, tileSize: number = TILE_SIZE): [number , number] =>
 {
-    let positionX = (x * TILE_SIZE / 2) - (y * TILE_SIZE / 2);
-    const positionY = (x * TILE_SIZE / 4) + (y * TILE_SIZE / 4);
+    let positionX = (x * tileSize / 2) - (y * tileSize / 2);
+    const positionY = (x * tileSize / 4) + (y * tileSize / 4);
 
-    positionX = positionX + 1024; // center the map in the canvas
+    positionX = positionX + screenHeight; // center the map in the canvas
 
     return [ positionX, positionY ];
 };

@@ -78,6 +78,7 @@ export interface UniversalWiredViewProps {
     children?: ReactNode,
     beforeAdvancedSliders?: ReactNode[],
     afterAdvancedSliders?: ReactNode[],
+    customWidth?: number
 }
 
 export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
@@ -90,7 +91,8 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
         beforeInputs = null,
         save = null,
         beforeAdvancedSliders = [],
-        afterAdvancedSliders = []
+        afterAdvancedSliders = [],
+        customWidth = null
     } = props;
 
     const {trigger = null, actionDelay = 0, setActionDelay = null} = useWired();
@@ -130,6 +132,7 @@ export const UniversalWiredView: FC<UniversalWiredViewProps> = (props) => {
             extraContent={extraContent}
             beforeAdvancedSliders={beforeAdvancedSliders}
             afterAdvancedSliders={afterAdvancedSliders}
+            customWidth={customWidth}
         >
             {props.children}
         </WiredBaseView>

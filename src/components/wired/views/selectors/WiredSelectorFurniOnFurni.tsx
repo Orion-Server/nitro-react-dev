@@ -14,6 +14,17 @@ export const WiredSelectorFurniOnFurni: FC<{}> = props => {
             save={save}
             inputs={[
                 {
+                    type: 'radio',
+                    label: 'Opção de seleção de Mobis:',
+                    options: [
+                        'Mobis acima de Mobis',
+                        'Mobis sob Mobis',
+                        'Mobis na mesma altura',
+                        'Todos os mobis do piso'
+                    ],
+                    intParamIndex: 2
+                },
+                {
                     type: 'stack',
                     label: 'Selecione as opções:',
                     inputs: [

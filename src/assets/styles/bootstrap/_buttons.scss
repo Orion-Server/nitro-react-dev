@@ -234,6 +234,10 @@
     color: white;
     border-radius: 5px;
     cursor: pointer;
+
+    &.active {
+        box-shadow: 0 0 0 1px white;
+    }
 }
 
 .infostand-buttons {

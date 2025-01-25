@@ -22,6 +22,7 @@ export interface WiredBaseViewProps {
     validate?: () => boolean;
     beforeAdvancedSliders?: ReactNode[];
     afterAdvancedSliders?: ReactNode[];
+    customWidth?: number;
 }
 
 export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props => {
@@ -37,7 +38,8 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
         extraContent = null,
         inputs = null,
         beforeAdvancedSliders = [],
-        afterAdvancedSliders = []
+        afterAdvancedSliders = [],
+        customWidth = 0
     } = props;
     const [wiredName, setWiredName] = useState<string>(null);
     const [wiredDescription, setWiredDescription] = useState<string>(null);
@@ -114,7 +116,9 @@ export const WiredBaseView: FC<PropsWithChildren<WiredBaseViewProps>> = props =>
     const hasExtraContent = !!extraContent && !(extraContent instanceof Array && !extraContent.length);
 
     return (
-        <NitroCardView uniqueKey="nitro-wired" className="nitro-wired" theme="wired">
+        <NitroCardView uniqueKey="nitro-wired" className="nitro-wired" theme="wired" style={
+            customWidth > 0 ? {width: `${customWidth}px`} : undefined
+        }>
             <NitroCardHeaderView headerText={LocalizeText('wiredfurni.title')} onCloseClick={onClose}/>
             <NitroCardContentView gap={0}>
                 <Column gap={1} style={{paddingLeft: '6px', paddingRight: '6px'}}>

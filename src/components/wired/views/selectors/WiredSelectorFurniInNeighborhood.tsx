@@ -2,6 +2,7 @@ import {WiredType} from "common/UniversalWiredView";
 import {FC} from "react";
 import {UniversalWiredView} from "common/UniversalWiredView";
 import {WiredFurniType} from "api";
+import { WiredSelectorNeighborhoodWidget } from './utils/WiredSelectorNeighborhoodWidget';
 
 export const WiredSelectorFurniInNeighborhood: FC<{}> = props => {
     const save = () => {
@@ -9,8 +10,10 @@ export const WiredSelectorFurniInNeighborhood: FC<{}> = props => {
 
     return (
         <UniversalWiredView
+            customWidth={299}
             type={WiredType.SELECTOR}
-            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_OR_BY_TYPE}
+            requiresFurni={WiredFurniType.STUFF_SELECTION_OPTION_NONE}
+            beforeInputs={<WiredSelectorNeighborhoodWidget />}
             save={save}
             inputs={[
                 {
@@ -32,7 +35,7 @@ export const WiredSelectorFurniInNeighborhood: FC<{}> = props => {
             ]}
             advancedSettings={{
                 alwaysShow: true,
-                titles: ['Selecione a fonte:'],
+                titles: ['Perto de:'],
             }}
         />
     );
