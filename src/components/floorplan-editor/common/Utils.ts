@@ -1,5 +1,15 @@
 import { TILE_SIZE } from './Constants';
 
+export const getScreenPositionForTileNeighborhood = (x: number, y: number, screenHeight: number = 1024, tileSize: number = TILE_SIZE): [number , number] =>
+    {
+        let positionX = (x - y) * (tileSize / 2);
+        const positionY = (x + y) * (tileSize / 4);
+
+        positionX = positionX + screenHeight; // center the map in the canvas
+
+        return [ positionX, positionY ];
+    };
+
 export const getScreenPositionForTile = (x: number, y: number, screenHeight: number = 1024, tileSize: number = TILE_SIZE): [number , number] =>
 {
     let positionX = (x * tileSize / 2) - (y * tileSize / 2);

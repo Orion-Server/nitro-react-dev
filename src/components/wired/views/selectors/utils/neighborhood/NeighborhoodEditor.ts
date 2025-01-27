@@ -39,7 +39,7 @@ export class NeighborhoodEditor {
 
     private tileSize: number = 24;
     private maxNumTilePerAxis: number = 11;
-    private unknow: number = 120;
+    private centerOffset: number = 120;
 
     private _tilemap: string[][];
     private _width: number;
@@ -110,7 +110,7 @@ export class NeighborhoodEditor {
 
         for (let y = 0; y < this._tilemap.length; y++) {
             for (let x = 0; x < this._tilemap[y].length; x++) {
-                const [tileStartX, tileStartY] = getScreenPositionForTile(x, y, this.unknow, this.tileSize);
+                const [tileStartX, tileStartY] = getScreenPositionForTile(x, y, this.centerOffset, this.tileSize);
 
                 const centerX = tileStartX + tileWidth / 2;
                 const centerY = tileStartY + tileHeight / 2;
@@ -196,11 +196,21 @@ export class NeighborhoodEditor {
                         : FloorplanEditor.TILE_DOOR;
                 }
 
-                const [ positionX, positionY ] = getScreenPositionForTile(x, y, this.unknow, this.tileSize);
+                const [ positionX, positionY ] = getScreenPositionForTile(x, y, this.centerOffset, this.tileSize);
 
                 const asset = spritesheet.frames[assetName];
 
-                this.renderer.drawImage(this._image, asset.frame.x, asset.frame.y, asset.frame.w, asset.frame.h, positionX, positionY, asset.frame.w, asset.frame.h);
+                this.renderer.drawImage(
+                    this._image,
+                    asset.frame.x,
+                    asset.frame.y,
+                    asset.frame.w,
+                    asset.frame.h,
+                    positionX,
+                    positionY,
+                    asset.frame.w,
+                    asset.frame.h
+                );
             }
         }
     }

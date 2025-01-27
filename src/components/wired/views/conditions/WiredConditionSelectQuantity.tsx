@@ -23,7 +23,7 @@ export const WiredConditionSelectQuantity: FC<{negative?: boolean}> = props => {
                     type: 'slider',
                     label: 'Escolha a quantidade',
                     min: 0,
-                    max: 100,
+                    max: 1000,
                     showInput: true,
                     intParamIndex: 1
                 },

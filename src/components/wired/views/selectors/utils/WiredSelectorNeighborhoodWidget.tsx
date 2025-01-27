@@ -1,16 +1,14 @@
 import { FC, useEffect, useRef, useState } from 'react';
-import { useWired } from '../../../../../hooks';
 import { FloorAction } from '../../../../floorplan-editor/common/Constants';
 import { NeighborhoodEditor, DefaultFloor } from './neighborhood/NeighborhoodEditor';
 import { Base, Button, Column, Flex, Grid, Text } from '../../../../../common';
-import { FaArrowDown, FaArrowLeft, FaArrowRight, FaArrowUp } from 'react-icons/fa';
 
 interface WiredSelectorNeighborhoodWidgetProps {
     initialMap?: any;
     setCallback?: (callback: any) => void;
 }
 
-export const WiredSelectorNeighborhoodWidget: FC<{}> = (props: WiredSelectorNeighborhoodWidgetProps) => {
+export const WiredSelectorNeighborhoodWidget: FC<WiredSelectorNeighborhoodWidgetProps> = props => {
     const {
         initialMap = DefaultFloor,
         setCallback = () => {},
@@ -21,15 +19,15 @@ export const WiredSelectorNeighborhoodWidget: FC<{}> = (props: WiredSelectorNeig
     const [ reference, setReference ] = useState<{ x: number, y: number }>({ x: 0, y: 0 });
 
     useEffect(() => {
-        NeighborhoodEditor.instance.loadArray(initialMap);
+        if(initialMap == null) return;
 
-        setTimeout(() => {
-            NeighborhoodEditor.instance.renderTiles();
-        }, 100);
+        NeighborhoodEditor.instance.loadArray(initialMap);
+        NeighborhoodEditor.instance.renderTiles();
 
         elementRef.current.scrollTo(NeighborhoodEditor.instance.renderer.canvas.width / 3, 0);
+        updateReference();
 
-        setCallback(() => NeighborhoodEditor.instance.getCurrentTilemapArray())
+        setCallback(() => () => NeighborhoodEditor.instance.getCurrentTilemapArray())
     }, [initialMap, setCallback]);
 
     const setFloorAction = (action: FloorAction) => {
@@ -37,41 +35,33 @@ export const WiredSelectorNeighborhoodWidget: FC<{}> = (props: WiredSelectorNeig
         NeighborhoodEditor.instance.currentAction = action;
     }
 
-    const onReferenceChanged = (event: any, key: string) => {
-        let value = event.target.value;
+    const onDoorLocationChanged = (value: string, key: string) =>
+    {
+        if (value !== '' && isNaN(Number(value))) return
 
-        if(value < -64 || value > 64) return;
+        const realValue = Number(value);
 
-        if (value === '' || !isNaN(Number(value))) {
-            setReference({
-                ...reference,
-                [key]: value === '' ? '' : Number(value)
-            });
-        }
+        if(realValue < -64 || realValue > 64) return;
+
+        setReference({
+            ...reference,
+            [key]: value === '' ? '' : Number(realValue)
+        });
+
+        NeighborhoodEditor.instance.doorLocation = {
+            ...NeighborhoodEditor.instance.doorLocation,
+            [key]: value === '' ? 0 : Number(realValue) + 5
+        };
+
+        NeighborhoodEditor.instance.renderTiles();
     }
 
-    const onClickArrowButton = (scrollDirection: string) =>
-    {
-        const element = elementRef.current;
-
-        if(!element) return;
-
-        switch(scrollDirection)
-        {
-            case 'up':
-                element.scrollBy({ top: -10 });
-                break;
-            case 'down':
-                element.scrollBy({ top: 10 });
-                break;
-            case 'left':
-                element.scrollBy({ left: -10 });
-                break;
-            case 'right':
-                element.scrollBy({ left: 10 });
-                break;
-        }
-    };
+    const updateReference = () => {
+        setReference({
+            x: NeighborhoodEditor.instance.doorLocation.x - 5,
+            y: NeighborhoodEditor.instance.doorLocation.y - 5
+        });
+    }
 
     const onPointerEvent = (event: PointerEvent) =>
     {
@@ -88,6 +78,8 @@ export const WiredSelectorNeighborhoodWidget: FC<{}> = (props: WiredSelectorNeig
                 break;
             case 'pointermove':
                 NeighborhoodEditor.instance.onPointerMove(event);
+
+                updateReference();
                 break;
         }
     };
@@ -146,11 +138,11 @@ export const WiredSelectorNeighborhoodWidget: FC<{}> = (props: WiredSelectorNeig
             <Flex gap={ 2 } justifyContent="end">
                 <Flex gap={ 1 } justifyContent="center" alignItems="center" style={{fontSize: "0.75rem"}}>
                     <Text variant={"default"}>x:</Text>
-                    <input min={-64} max={64} value={reference.x} type="number" className="form-control" style={{width: "30px"}} onChange={event => onReferenceChanged(event, "x")} placeholder="0" step="1" />
+                    <input min={-64} max={64} value={reference.x} type="number" className="form-control" style={{width: "30px"}} onChange={event => onDoorLocationChanged(event.target.value, "x")} placeholder="0" step="1" />
                 </Flex>
                 <Flex gap={ 1 } justifyContent="center" alignItems="center" style={{fontSize: "0.75rem"}}>
                     <Text variant={"default"}>y:</Text>
-                    <input min={-64} max={64} value={reference.y} type="number" className="form-control" style={{width: "30px"}} onChange={event => onReferenceChanged(event, "y")} placeholder="0" step="1" />
+                    <input min={-64} max={64} value={reference.y} type="number" className="form-control" style={{width: "30px"}} onChange={event => onDoorLocationChanged(event.target.value, "y")} placeholder="0" step="1" />
                 </Flex>
             </Flex>
         </Column>
