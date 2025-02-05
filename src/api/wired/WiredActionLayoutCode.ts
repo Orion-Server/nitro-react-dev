@@ -40,4 +40,5 @@ export class WiredActionLayoutCode
     public static ADJUST_COUNTER_TIME: number = 37;
     public static RELATIVE_FURNI_MOVEMENT: number = 38;
     public static SEND_SIGNAL: number = 39;
+    public static NEGATIVE_SEND_SIGNAL: number = 40;
 }

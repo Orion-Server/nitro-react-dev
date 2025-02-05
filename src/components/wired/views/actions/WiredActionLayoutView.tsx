@@ -116,6 +116,7 @@ export const WiredActionLayoutView = (code: number) => {
         case WiredActionLayoutCode.RELATIVE_FURNI_MOVEMENT:
             return <WiredActionRelativeFurniMovement/>;
         case WiredActionLayoutCode.SEND_SIGNAL:
+        case WiredActionLayoutCode.NEGATIVE_SEND_SIGNAL:
             return <WiredActionSendSignal />;
     }
 
