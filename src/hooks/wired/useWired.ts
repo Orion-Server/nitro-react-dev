@@ -95,6 +95,15 @@ const useWiredState = () =>
         });
     };
 
+    const clearSelectionShaderFromFurni = () => {
+        setFurniIds(prevValue =>
+        {
+            if(prevValue && prevValue.length) WiredSelectionVisualizer.clearSelectionShaderFromFurni(prevValue);
+
+            return [];
+        });
+    };
+
     useMessageEvent<WiredOpenEvent>(WiredOpenEvent, event =>
     {
         const parser = event.getParser();
@@ -178,7 +187,7 @@ const useWiredState = () =>
         };
     }, [ trigger ]);
 
-    return { trigger, setTrigger, intParams, setIntParams, stringParam, setStringParam, furniIds, setFurniIds, actionDelay, setActionDelay, setAllowsFurni, saveWired, selectObjectForWired, advancedData, setAdvancedData, advancedOptions, setAdvancedOptions, matchType, setMatchType };
+    return { trigger, setTrigger, intParams, setIntParams, stringParam, setStringParam, furniIds, setFurniIds, actionDelay, setActionDelay, setAllowsFurni, saveWired, selectObjectForWired, advancedData, setAdvancedData, advancedOptions, setAdvancedOptions, matchType, setMatchType, clearSelectionShaderFromFurni };
 };
 
 export const useWired = () => useBetween(useWiredState);

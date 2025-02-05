@@ -21,6 +21,8 @@ export const WiredSelectorNeighborhoodWidget: FC<WiredSelectorNeighborhoodWidget
     useEffect(() => {
         if(initialMap == null) return;
 
+        setFloorAction(FloorAction.SET);
+
         NeighborhoodEditor.instance.loadArray(initialMap);
         NeighborhoodEditor.instance.renderTiles();
 

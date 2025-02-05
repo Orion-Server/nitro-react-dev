@@ -108,7 +108,7 @@ export const WiredDynamicInputs: FC<WiredDynamicInputsProps> = ({inputs}) => {
                             <input key={index} type="checkbox" checked={!!intParams[input.intParamIndex]}
                                    onChange={changeInputCheckedToIntData(input.intParamIndex)}/>
                             <div className={'checkmark'} />
-                            <Text medium variant={'default'}>{input.label}</Text>
+                            <Text medium variant={'default'} style={{ maxWidth: "190px" }}>{input.label}</Text>
                         </Flex>
                     </label>
                 );
