@@ -2,6 +2,7 @@ import { Dispatch, FC, SetStateAction, useEffect, useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
 import { GroupItem, LocalizeText } from '../../../../api';
 import { Button, Flex } from '../../../../common';
+import { useInventoryFurni } from '../../../../hooks';
 
 export interface InventoryFurnitureSearchViewProps
 {
@@ -12,7 +13,7 @@ export interface InventoryFurnitureSearchViewProps
 export const InventoryFurnitureSearchView: FC<InventoryFurnitureSearchViewProps> = props =>
 {
     const { groupItems = [], setGroupItems = null } = props;
-    const [ searchValue, setSearchValue ] = useState('');
+    const { searchValue = '', setSearchValue = null } = useInventoryFurni();
 
     useEffect(() =>
     {

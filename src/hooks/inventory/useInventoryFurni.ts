@@ -16,6 +16,7 @@ const useInventoryFurniState = () =>
     const [ selectedItem, setSelectedItem ] = useState<GroupItem>(null);
     const { isVisible = false, activate = null, deactivate = null } = useSharedVisibility();
     const { isUnseen = null, resetCategory = null } = useInventoryUnseenTracker();
+    const [ searchValue, setSearchValue ] = useState('');
 
     const getItemsByType = (type: number) =>
     {
@@ -292,7 +293,7 @@ const useInventoryFurniState = () =>
         setNeedsUpdate(false);
     }, [ isVisible, needsUpdate ]);
 
-    return { isVisible, groupItems, setGroupItems, selectedItem, setSelectedItem, activate, deactivate, getWallItemById, getFloorItemById, getItemsByType };
+    return { isVisible, groupItems, setGroupItems, selectedItem, setSelectedItem, activate, deactivate, getWallItemById, getFloorItemById, getItemsByType, searchValue, setSearchValue };
 };
 
 export const useInventoryFurni = () => useBetween(useInventoryFurniState);
