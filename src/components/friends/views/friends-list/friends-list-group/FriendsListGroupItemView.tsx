@@ -67,7 +67,7 @@ export const FriendsListGroupItemView: FC<{ friend: MessengerFriend, selected: b
                     <>
                         { friend.followingAllowed &&
                             <Base pointer onClick={ clickFollowFriend } className="nitro-friends-spritesheet icon-follow" title={ LocalizeText('friendlist.tip.follow') } /> }
-                        { friend.online &&
+                        { friend.online || friend.persistedMessageUser &&
                             <Base pointer className="nitro-friends-spritesheet icon-chat" onClick={ openMessengerChat } title={ LocalizeText('friendlist.tip.im') } /> }
                         { (friend.id > 0) &&
                             <Base className={ `nitro-friends-spritesheet icon-${ getCurrentRelationshipName() } cursor-pointer` } onClick={ openRelationship } title={ LocalizeText('infostand.link.relationship') } /> }

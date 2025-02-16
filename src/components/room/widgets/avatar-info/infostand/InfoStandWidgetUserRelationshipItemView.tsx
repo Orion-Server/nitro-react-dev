@@ -21,7 +21,7 @@ export const InfoStandWidgetUserRelationshipsRelationshipItemView: FC<InfoStandW
         <Flex alignItems="center" gap={ 1 }>
             <i className={ `nitro-friends-spritesheet icon-${ relationshipName }` } />
             <Flex alignItems="center" gap={ 0 }>
-                <Text small variant="white" onClick={ event => GetUserProfile(relationship.randomFriendId) }>
+                <Text variant="white" onClick={ event => GetUserProfile(relationship.randomFriendId) }>
                     <u>{ relationship.randomFriendName }</u>
                     { (relationship.friendCount > 1) && (' ' + LocalizeText(`extendedprofile.relstatus.others.${ relationshipName }`, [ 'count' ], [ (relationship.friendCount - 1).toString() ])) }
                 </Text>

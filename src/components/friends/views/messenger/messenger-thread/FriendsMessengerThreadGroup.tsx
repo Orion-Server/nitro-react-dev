@@ -41,6 +41,10 @@ export const FriendsMessengerThreadGroup: FC<{ thread: MessengerThread, group: M
                                         <Base className="messenger-notification-icon flex-shrink-0" />
                                         <Base>{ (LocalizeText('messenger.invitation') + ' ') }{ chat.message }</Base>
                                     </Flex> }
+                                { (chat.type === MessengerThreadChat.STATUS_NOTIFICATION) &&
+                                    <Flex gap={ 2 } alignItems="center" className="mb-2 justify-content-center text-black">
+                                        <Base>{ chat.message }</Base>
+                                    </Flex> }
                             </Base>
                         </Flex>
                     );

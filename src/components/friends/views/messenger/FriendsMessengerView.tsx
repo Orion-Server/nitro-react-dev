@@ -1,9 +1,9 @@
-import { AddLinkEventTracker, FollowFriendMessageComposer, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@orion/nitro-renderer';
+import { AddLinkEventTracker, FollowFriendMessageComposer, FriendListUpdateEvent, GetSessionDataManager, ILinkEventTracker, RemoveLinkEventTracker } from '@orion/nitro-renderer';
 import { FC, KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { FaTimes } from 'react-icons/fa';
-import { GetUserProfile, LocalizeText, ReportType, SendMessageComposer } from '../../../../api';
+import { GetUserProfile, LocalizeText, MessengerThreadChat, ReportType, SendMessageComposer } from '../../../../api';
 import { Base, Button, ButtonGroup, Column, Flex, Grid, LayoutAvatarImageView, LayoutBadgeImageView, LayoutGridItem, LayoutItemCountView, NitroCardContentView, NitroCardHeaderView, NitroCardView, Text } from '../../../../common';
-import { useHelp, useMessenger } from '../../../../hooks';
+import { useHelp, useMessageEvent, useMessenger } from '../../../../hooks';
 import { FriendsMessengerThreadView } from './messenger-thread/FriendsMessengerThreadView';
 
 export const FriendsMessengerView: FC<{}> = props =>
@@ -14,6 +14,7 @@ export const FriendsMessengerView: FC<{}> = props =>
     const { visibleThreads = [], activeThread = null, getMessageThread = null, sendMessage = null, setActiveThreadId = null, closeThread = null } = useMessenger();
     const { report = null } = useHelp();
     const messagesBox = useRef<HTMLDivElement>();
+    const [,setFriendStatus] = useState(new Map);
 
     const followFriend = () => (activeThread && activeThread.participant && SendMessageComposer(new FollowFriendMessageComposer(activeThread.participant.id)));
     const openProfile = () => (activeThread && activeThread.participant && GetUserProfile(activeThread.participant.id));
@@ -33,6 +34,40 @@ export const FriendsMessengerView: FC<{}> = props =>
 
         send();
     };
+
+    useMessageEvent<FriendListUpdateEvent>(FriendListUpdateEvent, e => {
+        const parser = e.getParser();
+
+        setFriendStatus((prevStatus) => {
+            const updatedStatus = new Map(prevStatus);
+
+            for (const friend of parser.updatedFriends) {
+                const thread = visibleThreads.find((t) => t.participant.id === friend.id);
+                const currentStatus = prevStatus.get(friend.id);
+
+                if (friend.online) {
+                    if (currentStatus) continue;
+
+                    updatedStatus.set(friend.id, true);
+
+                    if (thread) {
+                        sendMessage(thread, null, LocalizeText("messenger.notification.online"), 0, null, MessengerThreadChat.STATUS_NOTIFICATION);
+                    }
+                } else {
+                    if (currentStatus === false) continue;
+
+                    updatedStatus.set(friend.id, false);
+
+                    if (thread) {
+                        sendMessage(thread, null, LocalizeText("messenger.notification.offline"), 0, null, MessengerThreadChat.STATUS_NOTIFICATION);
+                    }
+                }
+            }
+
+            return updatedStatus;
+        });
+
+    });
 
     useEffect(() =>
     {

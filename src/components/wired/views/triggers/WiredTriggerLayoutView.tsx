@@ -27,7 +27,7 @@ export const WiredTriggerLayoutView = (code: number) =>
     {
         case WiredTriggerLayout.AVATAR_LEAVES_ROOM:
             return <WiredTriggerAvatarLeavesRoomView />;
-        case WiredTriggerLayout.FURNI_CLICKED:
+        case WiredTriggerLayout.FURNI_STATE_CHANGED:
             return <WiredTriggerFurniClicked />;
         case WiredTriggerLayout.ITEM_STATE_UPDATED:
             return <WiredTriggerItemStateUpdated />;
