@@ -1,4 +1,4 @@
-import { BadgeReceivedEvent, BadgesEvent, RequestBadgesComposer, SetActivatedBadgesComposer } from '@orion/nitro-renderer';
+import { AchievementNotificationMessageEvent, BadgeReceivedEvent, BadgesEvent, RequestBadgesComposer, SetActivatedBadgesComposer } from '@orion/nitro-renderer';
 import { useEffect, useState } from 'react';
 import { useBetween } from 'use-between';
 import { GetConfigurationValue, SendMessageComposer, UnseenItemCategory } from '../../api';
@@ -57,6 +57,78 @@ const useInventoryBadgesState = () =>
 
         return (badgeIds.get(badgeCode) ?? 0);
     };
+
+    const removeBadgeCode = (badgeCode: string) =>
+    {
+        setBadgeCodes(prevValue =>
+        {
+            const newValue = [ ...prevValue ];
+
+            const index = newValue.indexOf(badgeCode);
+
+            if(index === -1) return prevValue;
+
+            newValue.splice(index, 1);
+
+            return newValue;
+        });
+
+        setBadgeIds(prevValue =>
+        {
+            const newValue = new Map(prevValue);
+
+            newValue.delete(badgeCode);
+
+            return newValue;
+        });
+
+        setActiveBadgeCodes(prevValue =>
+        {
+            const newValue = [ ...prevValue ];
+
+            const index = newValue.indexOf(badgeCode);
+
+            if(index === -1) return prevValue;
+
+            newValue.splice(index, 1);
+
+            return newValue;
+        });
+    }
+
+    const updateBadge = (badgeId: number, badgeCode: string) =>
+    {
+        setBadgeIds(prevValue =>
+        {
+            const newValue = new Map(prevValue);
+
+            newValue.set(badgeCode, badgeId);
+
+            return newValue;
+        });
+
+        setBadgeCodes(prevValue =>
+        {
+            const newValue = [ ...prevValue ];
+
+            const index = newValue.indexOf(badgeCode);
+
+            if(index === -1) newValue.push(badgeCode);
+
+            return newValue;
+        });
+    }
+
+    useMessageEvent<AchievementNotificationMessageEvent>(AchievementNotificationMessageEvent, event =>
+    {
+        const parser = event.getParser();
+        const badge = getBadgeId(parser.data.removedBadgeCode);
+
+        if(!badge) return;
+
+        updateBadge(badge, parser.data.badgeCode);
+        removeBadgeCode(parser.data.removedBadgeCode);
+    });
 
     useMessageEvent<BadgesEvent>(BadgesEvent, event =>
     {
@@ -146,7 +218,7 @@ const useInventoryBadgesState = () =>
         setNeedsUpdate(false);
     }, [ isVisible, needsUpdate ]);
 
-    return { badgeCodes, activeBadgeCodes, selectedBadgeCode, setSelectedBadgeCode, isWearingBadge, canWearBadges, toggleBadge, getBadgeId, activate, deactivate };
+    return { badgeCodes, activeBadgeCodes, selectedBadgeCode, setSelectedBadgeCode, isWearingBadge, canWearBadges, toggleBadge, getBadgeId, activate, deactivate, removeBadgeCode, updateBadge };
 };
 
 export const useInventoryBadges = () => useBetween(useInventoryBadgesState);

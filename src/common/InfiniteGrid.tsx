@@ -64,14 +64,15 @@ export const InfiniteGrid: FC<InfiniteGridProps> = props =>
                             } }>
                             { Array.from(Array(columnCount)).map((e,i) =>
                             {
-                                const item = rows[i + (virtualRow.index * columnCount)];
+                                const index = i + (virtualRow.index * columnCount);
+                                const item = rows[index];
 
                                 if(!item) return <Fragment
-                                    key={ virtualRow.index + i + 'b' } />;
+                                    key={ virtualRow.index + index + 'b' } />;
 
                                 return (
-                                    <Fragment key={ i }>
-                                        { itemRender(item, i) }
+                                    <Fragment key={ index }>
+                                        { itemRender(item, index) }
                                     </Fragment>
                                 );
                             }) }
